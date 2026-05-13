@@ -55,16 +55,22 @@
 }
 
 .navbar {
-    -fx-background-color: #7D7F8C;
-    -fx-padding: 5px;
+    -fx-background-color: derive(#7D7F8C, -10%);
+    -fx-border-color: #9CA3AF transparent;
+    -fx-padding: 5;
     -fx-alignment: center_left;
-    -fx-spacing: 10px;
+    -fx-spacing: 5;
+    -fx-font-weight: bold;
 }
 
 .navbar-btn {
-    -fx-background-color: #A2A5B3;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+    -fx-background-color: derive(#1e293b, 20%);
 }
 
 .navbar-btn:hover {
+    -fx-border-color: #bfdcff;
+    -fx-text-fill: #bfdcff;
     -fx-cursor: hand;
 }

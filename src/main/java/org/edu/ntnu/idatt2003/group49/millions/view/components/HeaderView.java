@@ -11,10 +11,11 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
+import org.edu.ntnu.idatt2003.group49.millions.view.PlayerObserver;
 
 import java.util.Objects;
 
-public class HeaderView extends MillionsView {
+public class HeaderView extends MillionsView implements PlayerObserver {
   private final Navigator navigator;
 
   public HeaderView(Navigator navigator) {
@@ -43,9 +44,6 @@ public class HeaderView extends MillionsView {
   }
 
   private VBox title() {
-    VBox titleContainer = new VBox();
-    titleContainer.getStyleClass().add("title-container");
-
     Label title = new Label("Millions");
     title.getStyleClass().add("title");
 
@@ -54,11 +52,74 @@ public class HeaderView extends MillionsView {
     rect.widthProperty().bind(title.widthProperty());
     rect.setHeight(5);
 
+    VBox titleContainer = new VBox();
+    titleContainer.getStyleClass().add("title-container");
     titleContainer.getChildren().addAll(
       title,
       rect
     );
     return titleContainer;
+  }
+
+  private HBox navBar() {
+    HBox nav = new HBox();
+    nav.getStyleClass().add("navbar");
+
+    Button btnDashboard = createNavButton("Dashboard");
+    Button btnTrade = createNavButton("Trade");
+
+    btnDashboard.setOnAction(e -> navigator.goToDashboard());
+
+    // Buttons
+
+    nav.getChildren().addAll(
+      btnDashboard,
+      btnTrade
+    );
+    return nav;
+  }
+
+  private Button createNavButton(String name) {
+    Button navBtn = new Button(name);
+    navBtn.getStyleClass().add("navbar-btn");
+    return navBtn;
+  }
+
+  private HBox userSection() {
+    HBox userSection = new HBox();
+    userSection.getStyleClass().add("user-section");
+
+    VBox stats = new VBox();
+    stats.getStyleClass().add("header-stats");
+
+    VBox info = new VBox();
+    info.getStyleClass().add("header-info");
+
+    Label netWorth = new Label("Cash:");
+    netWorth.getStyleClass().add("header-label");
+
+    Label money = new Label("100 000 000$");
+    money.getStyleClass().add("header-label");
+
+    Circle avatar = new Circle(24);
+    avatar.getStyleClass().add("header-avatar");
+    Image img = new Image(Objects.requireNonNull(getClass().getResource("/images/shrek.png")).toExternalForm());
+    avatar.setFill(new ImagePattern(img));
+
+    stats.getChildren().addAll(
+      netWorth,
+      money
+    );
+
+    info.getChildren().addAll(
+      avatar
+    );
+
+    userSection.getChildren().addAll(
+      stats,
+      info
+    );
+    return userSection;
   }
 
   private HBox searchBar() {
@@ -79,59 +140,8 @@ public class HeaderView extends MillionsView {
     return searchBarContainer;
   }
 
-  private HBox navBar() {
-    HBox nav = new HBox();
-    nav.getStyleClass().add("navbar");
+  @Override
+  public void update() {
 
-    // Buttons
-    Button btnDashboard = new Button("Dashboard");
-    btnDashboard.getStyleClass().add("navbar-btn");
-
-    Button btnStocks = new Button("Stocks");
-    btnStocks.getStyleClass().add("navbar-btn");
-    btnStocks.setOnAction(e -> this.navigator.goToDashboard());
-
-    nav.getChildren().addAll(
-      btnDashboard,
-      btnStocks
-    );
-    return nav;
-  }
-
-  private HBox userSection() {
-    HBox userSection = new HBox();
-    userSection.getStyleClass().add("user-section");
-
-    VBox stats = new VBox();
-    stats.getStyleClass().add("header-stats");
-
-    VBox info = new VBox();
-    info.getStyleClass().add("header-info");
-
-    Label netWorth = new Label("Cash:");
-    netWorth.getStyleClass().add("header-label");
-
-    Label money = new Label("100 000 000$");
-    money.getStyleClass().add("header-label");
-
-    Circle avatar = new Circle(32);
-    avatar.getStyleClass().add("header-avatar");
-    Image img = new Image(Objects.requireNonNull(getClass().getResource("/images/shrek.png")).toExternalForm());
-    avatar.setFill(new ImagePattern(img));
-
-    stats.getChildren().addAll(
-      netWorth,
-      money
-    );
-
-    info.getChildren().addAll(
-      avatar
-    );
-
-    userSection.getChildren().addAll(
-      stats,
-      info
-    );
-    return userSection;
   }
 }
