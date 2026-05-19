@@ -51,10 +51,10 @@ public class Portfolio {
     );
   }
 
-  public void addValue(int week, BigDecimal value) {
-    System.out.println("Value to be added: [week=" + week + ", value=" + value + "]");
-    if (value.compareTo(BigDecimal.ZERO) != 0) {
-      valueMap.put(week, value);
+  public void addValue(int week) {
+    System.out.println("Value to be added: [week=" + week + ", value=" + getValue() + "]");
+    if (getValue().compareTo(BigDecimal.ZERO) != 0) {
+      valueMap.put(week, getValue());
     }
   }
 

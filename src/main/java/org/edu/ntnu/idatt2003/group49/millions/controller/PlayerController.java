@@ -31,7 +31,7 @@ public class PlayerController {
   }
 
   public void addValue(int week) {
-    player.getPortfolio().addValue(week, player.getPortfolio().getValue());
+    player.getPortfolio().addValue(week);
   }
 
   public List<Share> getOwnedShares() {
