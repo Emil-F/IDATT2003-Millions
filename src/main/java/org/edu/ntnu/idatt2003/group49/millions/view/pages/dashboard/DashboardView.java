@@ -17,6 +17,7 @@ import org.edu.ntnu.idatt2003.group49.millions.view.MillionsChart.MillionsChart;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.SharesTable;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.SharesColumnFactory;
+import org.edu.ntnu.idatt2003.group49.millions.view.popups.SellSharePopup;
 
 import java.math.BigDecimal;
 import java.util.Map;
@@ -39,13 +40,14 @@ public class DashboardView extends MillionsView implements StockObserver {
     this.exchangeController = exchangeController;
     this.playerController = playerController;
 
+    SellSharePopup sellSharePopup = new SellSharePopup(playerController);
     this.chart = new MillionsChart();
-    this.table = new SharesTable(new SharesColumnFactory(), new TableSelectionModel<>());
+    this.table = new SharesTable(new SharesColumnFactory(exchangeController, playerController, sellSharePopup), new TableSelectionModel<>());
 
     getStylesheets().add(Objects.requireNonNull(
       getClass().getResource("/styles/dashboard.css")
     ).toExternalForm());
-    getChildren().add(build());
+    getChildren().addAll(build(), sellSharePopup);
   }
 
   @Override

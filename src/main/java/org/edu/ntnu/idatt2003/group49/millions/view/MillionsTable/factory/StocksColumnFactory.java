@@ -183,25 +183,4 @@ public class StocksColumnFactory extends TableColumnFactory {
 
     return buyColumn;
   }
-
-  public TableColumn<Stock, String> createSellColumn() {
-    TableColumn<Stock, String> sellColumn = createTableColumn(
-      new TableColumn<>(""),
-      (stock, value) -> {
-        System.out.println("Clicked stock: " + stock);
-        System.out.println("Clicked value: " + value);
-      },
-
-      (cell, stock, value) -> {
-        cell.getStyleClass().remove("");
-        cell.getStyleClass().add("sell-cell");
-      }
-    );
-
-    sellColumn.setCellValueFactory(cellData ->
-      new SimpleStringProperty("SELL")
-    );
-
-    return sellColumn;
-  }
 }

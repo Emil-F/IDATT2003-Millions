@@ -31,7 +31,8 @@ public class SharesTable extends MillionsTable<Share> {
       columnFactory.createQuantityColumn(),
       columnFactory.createSymbolColumn(),
       columnFactory.createPriceColumn(),
-      columnFactory.createChangeColumn()
+      columnFactory.createChangeColumn(),
+      columnFactory.createSellColumn()
     );
   }
 }
