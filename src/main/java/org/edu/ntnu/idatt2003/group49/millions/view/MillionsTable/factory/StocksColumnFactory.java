@@ -6,6 +6,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.ObservableList;
 import javafx.scene.control.TableColumn;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
+import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.view.popups.BuySharePopup;
 
@@ -13,11 +14,13 @@ import java.util.logging.Logger;
 
 public class StocksColumnFactory extends TableColumnFactory {
   static Logger logger = Logger.getLogger(StocksColumnFactory.class.getName());
+  private final PlayerController playerController;
   private final ExchangeController exchangeController;
   private BuySharePopup buyStockPopup;
 
-  public StocksColumnFactory(ExchangeController exchangeController, BuySharePopup buyStockPopup) {
+  public StocksColumnFactory(ExchangeController exchangeController, PlayerController playerController, BuySharePopup buyStockPopup) {
     this.exchangeController = exchangeController;
+    this.playerController = playerController;
     this.buyStockPopup = buyStockPopup;
   }
 
@@ -153,8 +156,12 @@ public class StocksColumnFactory extends TableColumnFactory {
             exchangeController.buy(request);
             logger.info("Player [" + request.player().getName() + "] successfully purchased [" + request.quantity() + "] shares of [" + stock.getCompany() + "] stock");
             request.player().getTransactionArchive().getPurchases(exchangeController.getWeek()).forEach(System.out::println);
+
+            playerController.addValue(exchangeController.getWeek());
           } catch (NullPointerException | IllegalArgumentException | IllegalStateException e) {
             logger.severe("Could not continue with purchase! " + e.getMessage());
+            System.out.println("Total: " + exchangeController.getStock(request.symbol()).getSalesPrice().multiply(request.quantity()));
+            System.out.println("QTY: " + request.quantity());
           }
 
           System.out.println(request.player().getMoney());

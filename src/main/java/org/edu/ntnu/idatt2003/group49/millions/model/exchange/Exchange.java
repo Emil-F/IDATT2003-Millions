@@ -6,7 +6,6 @@ import org.edu.ntnu.idatt2003.group49.millions.model.transaction.SaleAllocation;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.TransactionFactory;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.CSVWriter;
-import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.StocksColumnFactory;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -92,6 +91,7 @@ public class Exchange extends StockSubject {
     Stock stock = getStock(symbol);
     Transaction purchase  = transactionFactory.createPurchase(stock, quantity, getWeek());
     purchase.commit(player);
+    notifyObservers(stockMap, week);
     return purchase;
   }
 
@@ -135,6 +135,7 @@ public class Exchange extends StockSubject {
   }
 
   public void advance() {
+
     double maxPercentage = 0.11;
 
     stockMap.forEach((symbol, stock) -> {
@@ -148,8 +149,8 @@ public class Exchange extends StockSubject {
             .add(stock.getSalesPrice().multiply(BigDecimal.valueOf(random.nextDouble(maxPercentage))).setScale(2, RoundingMode.HALF_UP)));
       }
     });
-    notifyObservers(stockMap, week);
     week++;
+    notifyObservers(stockMap, week);
   }
 
   public List<Stock> getGainers(int limit) {

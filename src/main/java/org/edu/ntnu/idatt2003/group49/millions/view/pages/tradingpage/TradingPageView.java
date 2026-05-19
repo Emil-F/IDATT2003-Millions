@@ -19,11 +19,11 @@ public class TradingPageView extends MillionsView {
   private final StockInfo stockInfo;
   private final TableSelectionModel<Stock> selectionModel;
 
-  public TradingPageView(ExchangeController exchangeController, PlayerController playerController, TableSelectionModel<Stock> selectionModel) {
+  public TradingPageView(ExchangeController exchangeController, PlayerController playerController) {
     this.exchangeController = exchangeController;
-    this.selectionModel = selectionModel;
+    this.selectionModel = new TableSelectionModel<>();
     BuySharePopup buyStockPopup = new BuySharePopup(playerController);
-    this.tradingTable = new TradingTable(new StocksColumnFactory(exchangeController, buyStockPopup),  selectionModel);
+    this.tradingTable = new TradingTable(new StocksColumnFactory(exchangeController, playerController, buyStockPopup),  selectionModel);
     this.stockInfo = new StockInfo();
 
     getStylesheets().add(Objects.requireNonNull(
@@ -44,6 +44,7 @@ public class TradingPageView extends MillionsView {
     tradingTable.setItems(stocks);
 
     stockInfo.updateStockInfo();
+    stockInfo.setMaxHeight(Double.MAX_VALUE);
 
     // Outer TradingTable wrapper
     tradingTable.setMinHeight(0);
@@ -70,7 +71,6 @@ public class TradingPageView extends MillionsView {
 
     // Width behavior for right side
     rightBody.setMinWidth(400);
-    rightBody.setPrefWidth(400);
     rightBody.setMaxWidth(Double.MAX_VALUE);
 
     HBox body = new HBox(leftBody, rightBody);
@@ -80,6 +80,8 @@ public class TradingPageView extends MillionsView {
     // Let both participate in horizontal growth
     HBox.setHgrow(leftBody, Priority.ALWAYS);
     HBox.setHgrow(rightBody, Priority.ALWAYS);
+
+    VBox.setVgrow(stockInfo, Priority.ALWAYS);
 
     return body;
   }

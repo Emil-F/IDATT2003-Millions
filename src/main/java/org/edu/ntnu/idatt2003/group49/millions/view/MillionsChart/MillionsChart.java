@@ -23,10 +23,9 @@ public class MillionsChart extends MillionsView {
   private NumberAxis yAxis;
   private ChartMode chartMode = ChartMode.MAX;
 
-  private List<Button> filterButtons;
+  private double xStartPos = 1;
 
-  private BigDecimal highestPrice;
-  private BigDecimal lowestPrice;
+  private List<Button> filterButtons;
 
   public MillionsChart() {
     getStylesheets().add(Objects.requireNonNull(
@@ -40,27 +39,22 @@ public class MillionsChart extends MillionsView {
 
   @Override
   protected Pane build() {
-    return createChartContainer();
-  }
-
-  public void setYBounds(BigDecimal highestPrice, BigDecimal lowestPrice) {
-    this.highestPrice = highestPrice;
-    this.lowestPrice = lowestPrice;
-  }
-
-  private VBox createChartContainer() {
-    VBox chartContainer = new VBox();
+    VBox chartContainer = new VBox(filters(), createChart());
     chartContainer.getStyleClass().add("chart-container");
-    chartContainer.getChildren().addAll(
-      filters(),
-      createChart()
-    );
 
     return chartContainer;
   }
 
+  public void setXStartPos(double x) {
+    xStartPos = x;
+  }
+
+  public AreaChart<Number, Number> getChart() {
+    return chart;
+  }
+
   private AreaChart<Number, Number> createChart() {
-    this.xAxis = new NumberAxis(0, 1, 1);
+    this.xAxis = new NumberAxis(1, 2, 1);
 
     this.yAxis = new NumberAxis();
     yAxis.setSide(Side.RIGHT);
@@ -79,6 +73,8 @@ public class MillionsChart extends MillionsView {
 
     this.chart = new AreaChart<>(xAxis, yAxis);
     chart.setAnimated(false);
+    xAxis.setAnimated(false);
+    yAxis.setAnimated(false);
     chart.setCreateSymbols(false);
     chart.setLegendVisible(false);
 
@@ -104,7 +100,7 @@ public class MillionsChart extends MillionsView {
     this.series.getData().clear();
   }
 
-  public void updateYAxis() {
+  public void updateYAxis(BigDecimal highestPrice, BigDecimal lowestPrice) {
     yAxis.setAutoRanging(false);
 
     double high = highestPrice.doubleValue();
@@ -112,16 +108,25 @@ public class MillionsChart extends MillionsView {
 
     double range = high - low;
 
-    // Normal padding
-    double padding = Math.max(range * 0.05, 1);
+    if (range == 0) {
+      double padding = Math.abs(high) * 0.05;
+
+      if (padding == 0) {
+        padding = 0.01;
+      }
+
+      low = high - padding;
+      high = high + padding;
+      range = high - low;
+    }
+
+    double padding = range * 0.05;
 
     double rawLowerBound = low - padding;
     double rawUpperBound = high + padding;
 
-    // Tick unit based on padded range
     double tickUnit = calculateRoundTickUnit(rawUpperBound - rawLowerBound, 5);
 
-    // Round outward, not inward
     double lowerBound = Math.floor(rawLowerBound / tickUnit) * tickUnit;
     double upperBound = Math.ceil(rawUpperBound / tickUnit) * tickUnit;
 
@@ -131,11 +136,11 @@ public class MillionsChart extends MillionsView {
   }
 
   private double calculateRoundTickUnit(double range, int targetTickCount) {
-    if (range <= 0) {
+    if (range <= 0 || Double.isNaN(range) || Double.isInfinite(range)) {
       return 1;
     }
 
-    double roughTickUnit = Math.ceil(range / targetTickCount);
+    double roughTickUnit = range / targetTickCount;
 
     double exponent = Math.floor(Math.log10(roughTickUnit));
     double base = Math.pow(10, exponent);
@@ -156,7 +161,7 @@ public class MillionsChart extends MillionsView {
     return niceFraction * base;
   }
 
-  private void updateChartBasedOnMode() {
+  public void updateChartBasedOnMode() {
     switch (chartMode) {
       case ONE_MONTH -> {
         if (this.xAxis.getUpperBound() > TimeConstants.ONE_MONTH_IN_WEEKS) {
@@ -183,7 +188,7 @@ public class MillionsChart extends MillionsView {
         xAxis.setTickUnit(Math.round((double) TimeConstants.ONE_YEAR_IN_WEEKS / 10));
       }
       case MAX -> {
-        xAxis.setLowerBound(0);
+        xAxis.setLowerBound(xStartPos);
         if (xAxis.getUpperBound() >= TimeConstants.THREE_MONTHS_IN_WEEKS) {
           xAxis.setTickUnit(Math.round(xAxis.getUpperBound() / 10));
         }

@@ -5,11 +5,15 @@ import org.edu.ntnu.idatt2003.group49.millions.controller.GameController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.model.GameSession;
+import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.HeaderView;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.dashboard.DashboardView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.landingpage.LandingPageView;
+import org.edu.ntnu.idatt2003.group49.millions.view.pages.playerpage.PlayerPageView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.tradingpage.TradingPageView;
+
 
 public class ViewFactory {
   private final Navigator navigator;
@@ -29,7 +33,7 @@ public class ViewFactory {
   public DashboardView createDashboardView() {
     GameSession session = gameController.getActiveSession()
             .orElseThrow(() -> new IllegalStateException("No active game session"));
-    DashboardView dashboard = new DashboardView(navigator, new ExchangeController(session.getExchange()), new PlayerController(session.getPlayer()), new TableSelectionModel<>());
+    DashboardView dashboard = new DashboardView(new ExchangeController(session.getExchange()), new PlayerController(session.getPlayer()));
     session.getExchange().addObserver(dashboard);
     return dashboard;
   }
@@ -37,12 +41,21 @@ public class ViewFactory {
   public LandingPageView createLandingPageView() {
     LandingPageView landingpage = new LandingPageView(navigator, gameController);
 
-    return  landingpage;
+    return landingpage;
   }
 
   public TradingPageView createTradingPageView() {
     GameSession session = gameController.getActiveSession()
       .orElseThrow(() -> new IllegalStateException("No active game session"));
-    return new TradingPageView(new ExchangeController(session.getExchange()), new PlayerController(session.getPlayer()), new TableSelectionModel<>());
+    return new TradingPageView(new ExchangeController(session.getExchange()), new PlayerController(session.getPlayer()));
+  }
+
+  public PlayerPageView createPlayerPageView() {
+    GameSession session = gameController.getActiveSession()
+            .orElseThrow(() -> new IllegalStateException("No active game session"));
+
+    Player player = session.getPlayer();
+
+    return new PlayerPageView(new PlayerController(player), new TableSelectionModel<>());
   }
 }
