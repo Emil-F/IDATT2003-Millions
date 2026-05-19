@@ -33,6 +33,7 @@ public class TradingTable extends MillionsTable<Stock> {
       columnFactory.createIndexColumn(getList()),
       columnFactory.createCompanyColumn(),
       columnFactory.createSymbolColumn(),
+      columnFactory.createSectorColumn(),
       columnFactory.createPriceColumn(),
       columnFactory.createChangeColumn(),
       columnFactory.createBuyColumn()

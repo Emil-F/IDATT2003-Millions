@@ -67,7 +67,7 @@ public class CSVReader {
       String symbol = stocksArray[0].trim();
       String company = stocksArray[1].trim();
       String price = stocksArray[2].trim();
-      String sector = "Unknown";
+      String sector = "-";
 
       if (stocksArray.length >= 4) {
         sector = stocksArray[3].trim();

@@ -22,10 +22,10 @@ class CSVReaderTest {
   }
 
   @Test
-  void convertCSVFileToStocksList_setsUnknownSectorWhenCsvHasNoSector() {
+  void convertCSVFileToStocksList_setsDashSectorWhenCsvHasNoSector() {
     List<Stock> data = CSVReader.convertCSVToStocksList(Path.of("src/main/resources/sp500.csv"));
 
-    assertEquals("Unknown", data.getFirst().getSector());
+    assertEquals("-", data.getFirst().getSector());
   }
 
   @Test

@@ -137,10 +137,10 @@ class StockTest {
   }
 
   @Test
-  void constructor_SetsSectorToUnknownWhenNoSectorIsProvided() {
+  void constructor_SetsSectorToDashWhenNoSectorIsProvided() {
     Stock stock = new Stock("AAPL", "Apple", new BigDecimal("263.88"));
 
-    assertEquals("Unknown", stock.getSector());
+    assertEquals("-", stock.getSector());
   }
 
   @Test
@@ -151,10 +151,10 @@ class StockTest {
   }
 
   @Test
-  void constructor_SetsSectorToUnknownWhenSectorIsBlank() {
+  void constructor_SetsSectorToDashWhenSectorIsBlank() {
     Stock stock = new Stock("AAPL", "Apple", new BigDecimal("263.88"), " ");
 
-    assertEquals("Unknown", stock.getSector());
+    assertEquals("-", stock.getSector());
   }
 
 }

@@ -11,7 +11,7 @@ import java.util.Objects;
  * Represents a stock.
  * A stock has a unique symbol, company name, sector and price history.
  * The most recent price in history is the current sales price.
- * If no sector is provided, the stock uses "Unknown" as its sector.
+ * If no sector is provided, the stock uses "-" as its sector.
  */
 public class Stock {
   private final String symbol;
@@ -21,7 +21,7 @@ public class Stock {
 
   /**
    * Constructs a Stock object with a specified symbol, company name,
-   * and initial sales price. The sector is set to "Unknown".
+   * and initial sales price. The sector is set to "-".
    *
    * @param symbol the unique symbol representing the stock (cannot be null or blank)
    * @param company the company name (cannot be null or blank)
@@ -31,7 +31,7 @@ public class Stock {
    */
 
   public Stock(String symbol, String company, BigDecimal salesPrice) {
-    this(symbol, company, salesPrice, "Unknown");
+    this(symbol, company, salesPrice, "-");
   }
 
   /**
@@ -41,7 +41,7 @@ public class Stock {
    * @param symbol the unique symbol representing the stock (cannot be null or blank)
    * @param company the company name (cannot be null or blank)
    * @param salesPrice the initial sales price (cannot be null)
-   * @param sector the stock sector; set to "Unknown" if null or blank
+   * @param sector the stock sector; set to "-" if null or blank
    * @throws NullPointerException if symbol, company or salesPrice is null
    * @throws IllegalArgumentException if symbol or company is blank
    */
@@ -59,7 +59,7 @@ public class Stock {
     }
 
     if (sector == null || sector.isBlank()) {
-      this.sector = "Unknown";
+      this.sector = "-";
     } else {
       this.sector = sector.trim();
     }
