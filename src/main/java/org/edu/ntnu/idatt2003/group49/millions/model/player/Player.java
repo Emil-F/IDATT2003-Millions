@@ -39,6 +39,10 @@ public class Player {
     return money;
   }
 
+  public BigDecimal getStartingMoney() {
+    return startingMoney;
+  }
+
   public Status getStatus() {
     BigDecimal netWorth = getNetWorth();
     int weeksTraded = transactionArchive.countDistinctWeeks();

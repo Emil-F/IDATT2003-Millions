@@ -40,12 +40,26 @@ public class StockInfo extends MillionsView {
 
   @Override
   protected Pane build() {
-    VBox stockInfo = new VBox();
+    HBox infoSection = createInfoSection();
+    VBox chartSection = new VBox(title(), chart);
+
+    VBox stockInfo = new VBox(chartSection, infoSection);
     stockInfo.getStyleClass().add("stock-info");
-    stockInfo.getChildren().addAll(
-      new VBox(title(), chart),
-      createInfoSection()
-    );
+
+    stockInfo.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+    chartSection.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+
+    chart.setMaxHeight(Double.MAX_VALUE);
+    chart.getChart().setMaxHeight(Double.MAX_VALUE);
+
+    chartSection.setMinHeight(0);
+
+    VBox.setVgrow(chart.getChart(), Priority.ALWAYS);
+    VBox.setVgrow(chart, Priority.ALWAYS);
+    VBox.setVgrow(chartSection, Priority.ALWAYS);
+
+    // Usually do NOT let this grow if it should only take its natural height
+    VBox.setVgrow(infoSection, Priority.NEVER);
 
     return stockInfo;
   }
@@ -82,20 +96,16 @@ public class StockInfo extends MillionsView {
     highestLabel.setMaxWidth(Double.MAX_VALUE);
     lowestLabel.setMaxWidth(Double.MAX_VALUE);
 
-    HBox infoSection = new HBox();
-
     VBox identifierBox = createIdentifierBox();
     VBox infoBox = createInfoBox();
 
     HBox.setHgrow(identifierBox, Priority.ALWAYS);
     HBox.setHgrow(infoBox, Priority.ALWAYS);
 
+    HBox infoSection = new HBox(identifierBox, infoBox);
     infoSection.getStyleClass().add("info-section");
 
-    infoSection.getChildren().addAll(
-      identifierBox,
-      infoBox
-    );
+    infoSection.setMaxHeight(Double.MAX_VALUE);
 
     return infoSection;
   }
@@ -158,16 +168,15 @@ public class StockInfo extends MillionsView {
     highestLabel.setText(stock.getHighestPrice().toString());
     lowestLabel.setText(stock.getLowestPrice().toString());
 
-    MillionsStyler.updateChangeStyle(stock.getCurrentChange(), changeLabel);
+    MillionsStyler.updateChangeStyle(stock.getCurrentChange().doubleValue(), changeLabel);
 
     chart.clearData();
-    int week = 0;
+    int week = 1;
     for (BigDecimal price : stock.getPrices()) {
       chart.addData(week, price);
       week++;
     }
 
-    chart.setYBounds(stock.getHighestPrice(), stock.getLowestPrice());
-    chart.updateYAxis();
+    chart.updateYAxis(stock.getHighestPrice(), stock.getLowestPrice());
   }
 }

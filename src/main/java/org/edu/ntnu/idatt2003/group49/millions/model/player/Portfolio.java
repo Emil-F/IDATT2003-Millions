@@ -1,32 +1,31 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.player;
 
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.PurchaseCalculator;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.model.calculator.SaleCalculator;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.SaleAllocation;
-import org.edu.ntnu.idatt2003.group49.millions.utils.io.CSVReader;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Logger;
 
 public class Portfolio {
   static Logger logger = Logger.getLogger(Portfolio.class.getName());
 
   private final List<Share> shares;
-  private final List<BigDecimal> values;
+  private final Map<Integer, BigDecimal> valueMap;
 
   public Portfolio() {
     shares = new ArrayList<>();
-    values = new ArrayList<>();
+    valueMap = new LinkedHashMap<>();
   }
 
   public boolean addShare(Share share) {
-    return shares.add(
-        Objects.requireNonNull(share, "'share' cannot be null")
-    );
+    Objects.requireNonNull(share, "'share' cannot be null");
+
+    return shares.add(share);
   }
 
   public boolean removeShare(Share share) {
@@ -52,35 +51,82 @@ public class Portfolio {
     );
   }
 
+  public void addValue(int week) {
+    System.out.println("Value to be added: [week=" + week + ", value=" + getValue() + "]");
+    if (getValue().compareTo(BigDecimal.ZERO) != 0) {
+      valueMap.put(week, getValue());
+    }
+  }
+
+  public Map<Integer, BigDecimal> getValueMap() {
+    return valueMap;
+  }
+
   public BigDecimal getValue() {
     return shares.stream()
             .map(share -> new SaleCalculator(share).calculateGross())
             .reduce(BigDecimal.ZERO, BigDecimal::add);
   }
 
+  /**
+   * returns the highest price of the portfolio
+   *
+   * @return the highest value
+   */
+  public BigDecimal getHighestValue() {
+    return valueMap.values().stream().max(BigDecimal::compareTo)
+      .orElse(BigDecimal.ZERO);
+  }
+
+  /**
+   * returns the lowest value of the portfolio
+   *
+   * @return the lowest value
+   */
+  public BigDecimal getLowestValue() {
+    return valueMap.values().stream().min(BigDecimal::compareTo)
+      .orElse(BigDecimal.ZERO);
+  }
+
   // TODO: make test for this
-  public BigDecimal getCurrentChange() {
-    if (values.isEmpty()) {
-      logger.warning("No values in the Portfolio");
+  public BigDecimal getChange(BigDecimal playerStartingMoney, BigDecimal playerMoney) {
+    if (shares.isEmpty()) {
+      logger.warning("No shares in Portfolio");
       return BigDecimal.ZERO;
     }
 
-    return calculatePriceChange(
-      values.getFirst(),
-      values.getLast()
+    List<BigDecimal> values = valueMap
+      .values()
+      .stream()
+      .filter(v -> (v.compareTo(BigDecimal.ZERO) != 0))
+      .toList();
+
+    if (values.isEmpty()) {
+      return BigDecimal.ZERO;
+    }
+
+    return ChangeCalculator.calculatePercentageChange(
+      playerStartingMoney,
+      getCurrentPortfolioValue(playerMoney)
     );
   }
 
-  // TODO: make tests for this
-  public BigDecimal calculatePriceChange(BigDecimal startPrice, BigDecimal currentPrice) {
-    return (currentPrice.subtract(startPrice))
-      .divide(startPrice, 4, RoundingMode.HALF_UP)
-      .multiply(new BigDecimal("100"))
-      .setScale(2, RoundingMode.HALF_UP);
+  public BigDecimal getCurrentPortfolioValue(BigDecimal playerMoney) {
+    BigDecimal total = playerMoney;
+
+    for (Share share : shares) {
+      BigDecimal shareValue = share.getStock()
+        .getSalesPrice()
+        .multiply(share.getQuantity());
+
+      total = total.add(shareValue);
+    }
+
+    return total;
   }
 
   public void reduceShare(Share share, BigDecimal quantityToSell) {
-    Objects.requireNonNull(share, "share cnnot be null");
+    Objects.requireNonNull(share, "share cannot be null");
     Objects.requireNonNull(quantityToSell, "quantityToSell cannot be null");
 
     if (quantityToSell.compareTo(BigDecimal.ZERO) <= 0) {
