@@ -32,7 +32,6 @@ public class PlayerInfoPanel extends MillionsView {
         createInfoRow("Portfolio", "$" + playerController.getPortfolioValue()),
         createInfoRow("Net Worth", "$" + playerController.getNetWorth()),
         createInfoRow("Status", playerController.getStatus().toString())
-
     );
 
     return panel;

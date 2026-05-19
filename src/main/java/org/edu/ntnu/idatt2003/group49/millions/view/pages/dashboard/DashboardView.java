@@ -103,7 +103,7 @@ public class DashboardView extends MillionsView implements StockObserver {
 
   private HBox createInfoBar() {
     nameLabel = new Label("Portfolio");
-    valueLabel = new Label(playerController.getCurrentPortfolioValue().toString());
+    valueLabel = new Label(playerController.getPortfolioValue().toString());
     changeLabel = new Label(playerController.getPortfolioChange().toString() + "%");
 
     nameLabel.getStyleClass().add("name");
@@ -149,15 +149,15 @@ public class DashboardView extends MillionsView implements StockObserver {
 
   public void updateInfoBar() {
     nameLabel.setText("Portfolio");
-    valueLabel.setText(playerController.getCurrentPortfolioValue().toString());
+    valueLabel.setText(playerController.getPortfolioValue().toString());
     changeLabel.setText(playerController.getPortfolioChange().toString() + "%");
 
     MillionsStyler.updateChangeStyle(playerController.getPortfolioChange().doubleValue(), changeLabel);
   }
 
   private void updateChart(int week) {
-    if (playerController.getCurrentPortfolioValue().compareTo(BigDecimal.ZERO) != 0) {
-      chart.addData(week, playerController.getCurrentPortfolioValue());
+    if (playerController.getPortfolioValue().compareTo(BigDecimal.ZERO) != 0) {
+      chart.addData(week, playerController.getPortfolioValue());
       chart.updateYAxis(playerController.getHighestPortfolioValue(), playerController.getLowestPortfolioValue());
 
       if (!playerController.getPortfolioValueMap().isEmpty()) {

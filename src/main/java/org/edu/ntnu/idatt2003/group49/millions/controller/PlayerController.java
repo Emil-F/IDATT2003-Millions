@@ -44,7 +44,7 @@ public class PlayerController {
     return player.getPortfolio().getChange(player.getStartingMoney(), player.getMoney());
   }
 
-  public BigDecimal getCurrentPortfolioValue() {
+  public BigDecimal getPortfolioValue() {
     return player.getPortfolio().getValue();
   }
 
