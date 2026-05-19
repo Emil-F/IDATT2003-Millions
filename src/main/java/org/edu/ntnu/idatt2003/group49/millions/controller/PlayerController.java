@@ -26,6 +26,10 @@ public class PlayerController {
     return player.getMoney();
   }
 
+  public BigDecimal getStartingMoney() {
+    return player.getStartingMoney();
+  }
+
   public void addValue(int week) {
     player.getPortfolio().addValue(week, player.getPortfolio().getValue());
   }
@@ -35,7 +39,7 @@ public class PlayerController {
   }
 
   public BigDecimal getPortfolioChange() {
-    return player.getPortfolio().getChangeSinceFirstPurchase();
+    return player.getPortfolio().getChange(player.getStartingMoney(), player.getMoney());
   }
 
   public BigDecimal getCurrentPortfolioValue() {

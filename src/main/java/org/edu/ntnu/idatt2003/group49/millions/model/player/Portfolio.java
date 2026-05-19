@@ -1,12 +1,14 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.player;
 
 import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.PurchaseCalculator;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.model.calculator.SaleCalculator;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.SaleAllocation;
 
 import java.math.BigDecimal;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Logger;
 
 public class Portfolio {
@@ -87,7 +89,7 @@ public class Portfolio {
   }
 
   // TODO: make test for this
-  public BigDecimal getChangeSinceFirstPurchase() {
+  public BigDecimal getChange(BigDecimal playerStartingMoney, BigDecimal playerMoney) {
     if (shares.isEmpty()) {
       logger.warning("No shares in Portfolio");
       return BigDecimal.ZERO;
@@ -104,9 +106,23 @@ public class Portfolio {
     }
 
     return ChangeCalculator.calculatePercentageChange(
-      values.getFirst(),
-      values.getLast()
+      playerStartingMoney,
+      getCurrentPortfolioValue(playerMoney)
     );
+  }
+
+  public BigDecimal getCurrentPortfolioValue(BigDecimal playerMoney) {
+    BigDecimal total = playerMoney;
+
+    for (Share share : shares) {
+      BigDecimal shareValue = share.getStock()
+        .getSalesPrice()
+        .multiply(share.getQuantity());
+
+      total = total.add(shareValue);
+    }
+
+    return total;
   }
 
   public void reduceShare(Share share, BigDecimal quantityToSell) {

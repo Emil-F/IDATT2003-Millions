@@ -78,6 +78,7 @@ public class DashboardView extends MillionsView implements StockObserver {
 
       updateChart(exchangeController.getWeek());
       updateInfoBar();
+      updateOwnedShares();
     });
 
     HBox controls = new HBox(advanceBtn);
@@ -142,6 +143,10 @@ public class DashboardView extends MillionsView implements StockObserver {
     return vBox;
   }
 
+  private void updateOwnedShares() {
+    table.setItems(playerController.getOwnedShares());
+  }
+
   public void updateInfoBar() {
     nameLabel.setText("Portfolio");
     valueLabel.setText(playerController.getCurrentPortfolioValue().toString());
@@ -167,6 +172,5 @@ public class DashboardView extends MillionsView implements StockObserver {
 
   @Override
   public void update(Map<String, Stock> stockMap, int week) {
-
   }
 }
