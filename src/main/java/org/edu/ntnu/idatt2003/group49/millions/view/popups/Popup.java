@@ -13,7 +13,7 @@ import java.util.Objects;
 public abstract class Popup extends MillionsView {
   private final BorderPane popupPane = new BorderPane();
   private final Label title = new Label();
-  private final Button exitButton = new Button("\uD83D\uDDD9");
+  private final Button exitButton = new Button("X");
 
   public Popup() {
     title.getStyleClass().add("title-label");

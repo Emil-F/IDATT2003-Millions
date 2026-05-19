@@ -156,6 +156,8 @@ public class StocksColumnFactory extends TableColumnFactory {
             request.player().getTransactionArchive().getPurchases(exchangeController.getWeek()).forEach(System.out::println);
           } catch (NullPointerException | IllegalArgumentException | IllegalStateException e) {
             logger.severe("Could not continue with purchase! " + e.getMessage());
+            System.out.println("Total: " + exchangeController.getStock(request.symbol()).getSalesPrice().multiply(request.quantity()));
+            System.out.println("QTY: " + request.quantity());
           }
 
           System.out.println(request.player().getMoney());

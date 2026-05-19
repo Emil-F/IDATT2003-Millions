@@ -5,6 +5,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.PurchaseCalculator;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.PurchaseRequest;
 
@@ -144,10 +146,6 @@ public class BuySharePopup extends Popup {
     return new VBox(totalBox);
   }
 
-  private BigDecimal calculateTotal(BigDecimal quantity) {
-    return price.multiply(quantity).setScale(3, RoundingMode.HALF_UP);
-  }
-
   private void validateInput() {
     if (quantityField.getText().isBlank()) {
       buyButton.setDisable(true);
@@ -158,7 +156,8 @@ public class BuySharePopup extends Popup {
 
     try {
       BigDecimal quantity = new BigDecimal(quantityField.getText());
-      totalLabel.setText("$" + calculateTotal(quantity).toEngineeringString());
+      BigDecimal total = new PurchaseCalculator(new Share(stock, quantity, stock.getSalesPrice())).calculateTotal();
+      totalLabel.setText("$" + total.toEngineeringString());
 
       if (quantity.signum() <= 0) {
         showError("Quantity must be greater than 0");
@@ -166,7 +165,7 @@ public class BuySharePopup extends Popup {
         return;
       }
 
-      if (playerController.getMoney().compareTo(calculateTotal(quantity)) < 0) {
+      if (playerController.getMoney().compareTo(total) < 0) {
         showError("Insufficient funds");
         buyButton.setDisable(true);
         return;
