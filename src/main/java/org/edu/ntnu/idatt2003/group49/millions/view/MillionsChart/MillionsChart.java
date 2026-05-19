@@ -106,6 +106,10 @@ public class MillionsChart extends MillionsView {
     double high = highestPrice.doubleValue();
     double low = lowestPrice.doubleValue();
 
+    // Do not allow negative input values to affect the axis
+    high = Math.max(0, high);
+    low = Math.max(0, low);
+
     double range = high - low;
 
     if (range == 0) {
@@ -115,7 +119,7 @@ public class MillionsChart extends MillionsView {
         padding = 0.01;
       }
 
-      low = high - padding;
+      low = Math.max(0, high - padding);
       high = high + padding;
       range = high - low;
     }
@@ -129,6 +133,14 @@ public class MillionsChart extends MillionsView {
 
     double lowerBound = Math.floor(rawLowerBound / tickUnit) * tickUnit;
     double upperBound = Math.ceil(rawUpperBound / tickUnit) * tickUnit;
+
+    // Prevent negative y-axis
+    lowerBound = Math.max(0, lowerBound);
+
+    // Safety: avoid lower == upper
+    if (upperBound <= lowerBound) {
+      upperBound = lowerBound + tickUnit;
+    }
 
     yAxis.setLowerBound(lowerBound);
     yAxis.setUpperBound(upperBound);
