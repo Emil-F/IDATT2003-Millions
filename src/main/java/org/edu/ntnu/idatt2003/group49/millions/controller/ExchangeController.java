@@ -46,4 +46,29 @@ public class ExchangeController {
   public int getWeek() {
     return exchange.getWeek();
   }
+
+  public List<Stock> getGainers(int limit) {
+    if (limit <= 0) {
+      return List.of();
+    }
+
+    int availableGainers = (int) exchange.getStockMap().values().stream()
+        .filter(stock -> stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) > 0)
+        .count();
+
+    return exchange.getGainers(Math.min(limit, availableGainers));
+  }
+
+  public List<Stock> getLosers(int limit) {
+    if (limit <= 0) {
+      return List.of();
+    }
+
+    int availableLosers = (int) exchange.getStockMap().values().stream()
+        .filter(stock -> stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) < 0)
+        .count();
+
+    return exchange.getLosers(Math.min(limit, availableLosers));
+  }
+
 }
