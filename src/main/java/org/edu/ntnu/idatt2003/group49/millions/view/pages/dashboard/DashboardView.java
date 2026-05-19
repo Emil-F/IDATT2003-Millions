@@ -25,6 +25,7 @@ import java.util.Objects;
 public class DashboardView extends MillionsView implements StockObserver {
   private final ExchangeController exchangeController;
   private final PlayerController playerController;
+  private final MarketMovers marketMovers;
 
   private final MillionsChart chart;
   private final MillionsTable<Share> table;
@@ -41,6 +42,7 @@ public class DashboardView extends MillionsView implements StockObserver {
 
     this.chart = new MillionsChart();
     this.table = new SharesTable(new SharesColumnFactory(), new TableSelectionModel<>());
+    this.marketMovers = new MarketMovers(exchangeController);
 
     getStylesheets().add(Objects.requireNonNull(
       getClass().getResource("/styles/dashboard.css")
@@ -79,12 +81,13 @@ public class DashboardView extends MillionsView implements StockObserver {
       updateChart(exchangeController.getWeek());
       updateInfoBar();
       updateOwnedShares();
+      marketMovers.update();
     });
 
     HBox controls = new HBox(advanceBtn);
     controls.getStyleClass().add("controls");
 
-    VBox leftBody = new VBox(createInfoBar(), chart, controls);
+    VBox leftBody = new VBox(createInfoBar(), chart, marketMovers, controls);
     leftBody.getStyleClass().add("body-left");
 
     HBox.setHgrow(leftBody, Priority.ALWAYS);

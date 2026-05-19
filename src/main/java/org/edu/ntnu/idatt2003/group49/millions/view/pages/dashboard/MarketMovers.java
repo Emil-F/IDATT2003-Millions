@@ -1,0 +1,96 @@
+package org.edu.ntnu.idatt2003.group49.millions.view.pages.dashboard;
+
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
+import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
+import org.edu.ntnu.idatt2003.group49.millions.view.MillionsStyler;
+import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
+
+import java.util.List;
+import java.util.Objects;
+
+public class MarketMovers extends MillionsView {
+  private static final int LIMIT = 5;
+
+  private final ExchangeController exchangeController;
+  private final VBox gainersList;
+  private final VBox losersList;
+
+  public MarketMovers(ExchangeController exchangeController) {
+    this.exchangeController = Objects.requireNonNull(exchangeController, "exchangeController requires non null");
+    this.gainersList = new VBox();
+    this.losersList = new VBox();
+
+    getChildren().add(build());
+    update();
+  }
+
+  @Override
+  protected HBox build() {
+    VBox gainersPanel = createPanel("Top Gainers", gainersList);
+    VBox losersPanel = createPanel("Top Losers", losersList);
+
+    HBox container = new HBox(gainersPanel, losersPanel);
+    container.getStyleClass().add("market-movers");
+
+    return container;
+  }
+
+  private VBox createPanel(String titleText, VBox list) {
+    Label titleLabel = new Label(titleText);
+    titleLabel.getStyleClass().add("market-movers-title-label");
+
+    HBox title = new HBox(titleLabel);
+    title.getStyleClass().add("market-movers-title");
+
+    list.getStyleClass().add("market-movers-list");
+
+    VBox panel = new VBox(title, list);
+    panel.getStyleClass().add("market-movers-panel");
+
+    return panel;
+  }
+
+  public void update() {
+    updateList(gainersList, exchangeController.getGainers(LIMIT), "No gainers this week");
+    updateList(losersList, exchangeController.getLosers(LIMIT), "No losers this week");
+  }
+
+  private void updateList(VBox list, List<Stock> stocks, String emptyText) {
+    list.getChildren().clear();
+
+    if (stocks.isEmpty()) {
+      Label emptyLabel = new Label(emptyText);
+      emptyLabel.getStyleClass().add("market-movers-empty");
+      list.getChildren().add(emptyLabel);
+      return;
+    }
+
+    stocks.forEach(stock -> list.getChildren().add(createRow(stock)));
+  }
+
+  private HBox createRow(Stock stock) {
+    Label symbolLabel = new Label(stock.getSymbol());
+    Label companyLabel = new Label(stock.getCompany());
+    Label changeLabel = new Label();
+    Label priceLabel = new Label(stock.getSalesPrice().toString());
+
+    symbolLabel.getStyleClass().add("market-mover-symbol");
+    companyLabel.getStyleClass().add("market-mover-company");
+    changeLabel.getStyleClass().add("market-mover-change");
+    priceLabel.getStyleClass().add("market-mover-price");
+
+    MillionsStyler.updateChangeStyle(stock.getChangeInWeekRange(2).doubleValue(), changeLabel);
+
+    HBox row = new HBox(symbolLabel, companyLabel, changeLabel, priceLabel);
+    row.getStyleClass().add("market-mover-row");
+
+    companyLabel.setMaxWidth(Double.MAX_VALUE);
+    HBox.setHgrow(companyLabel, Priority.ALWAYS);
+
+    return row;
+  }
+}
