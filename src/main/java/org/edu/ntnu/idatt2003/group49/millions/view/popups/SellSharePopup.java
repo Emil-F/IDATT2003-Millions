@@ -6,9 +6,9 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.model.calculator.PurchaseCalculator;
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.SaleCalculator;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
-import org.edu.ntnu.idatt2003.group49.millions.model.transaction.PurchaseRequest;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Request;
 
 import java.math.BigDecimal;
 import java.util.Objects;
@@ -19,15 +19,17 @@ public class SellSharePopup extends Popup {
 
   private final Label errorLabel = new Label();
   private final TextField quantityField = new TextField();
-  private final Button buyButton = new Button("Buy");
+  private final Button sellButton = new Button("Sell");
 
   private final Label symbolLabel = new Label("Milli");
   private final Label cashLabel = new Label("0");
   private final Label priceLabel = new Label("0");
+  private final Label quantityLabel = new Label("0");
+
   private final Label totalLabel = new Label("0");
 
   private Share share;
-  private Consumer<PurchaseRequest> onBuy;
+  private Consumer<Request> onBuy;
   private BigDecimal price = new BigDecimal("1");
 
   public SellSharePopup(PlayerController playerController) {
@@ -39,14 +41,14 @@ public class SellSharePopup extends Popup {
     quantityField.getStyleClass().add("quantity-field");
     errorLabel.getStyleClass().add("error-label");
 
-    buyButton.getStyleClass().addAll("button-reset", "buy-button");
-    buyButton.setMaxHeight(Double.MAX_VALUE);
-    buyButton.setMaxWidth(Double.MAX_VALUE);
+    sellButton.getStyleClass().addAll("button-reset", "sell-button");
+    sellButton.setMaxHeight(Double.MAX_VALUE);
+    sellButton.setMaxWidth(Double.MAX_VALUE);
 
-    buyButton.setOnAction(event -> {
+    sellButton.setOnAction(event -> {
       BigDecimal quantity = new BigDecimal(quantityField.getText());
 
-      PurchaseRequest request = new PurchaseRequest(share.getStock().getSymbol(), quantity, playerController.getPlayer());
+      Request request = new Request(share.getStock().getSymbol(), quantity, playerController.getPlayer());
 
       if (onBuy != null) {
         onBuy.accept(request);
@@ -61,7 +63,7 @@ public class SellSharePopup extends Popup {
     HBox spacerBox = new HBox();
     VBox inputBox = createInputBox();
     VBox totalBox = createTotalBox();
-    HBox buyBox = new HBox(buyButton);
+    HBox buyBox = new HBox(sellButton);
 
     infoBox.getStyleClass().add("info-box");
     inputBox.getStyleClass().add("input-box");
@@ -75,7 +77,7 @@ public class SellSharePopup extends Popup {
 
     HBox.setHgrow(inputBox, Priority.ALWAYS);
     HBox.setHgrow(infoBox, Priority.ALWAYS);
-    HBox.setHgrow(buyButton, Priority.ALWAYS);
+    HBox.setHgrow(sellButton, Priority.ALWAYS);
 
     VBox content = new VBox(infoBox, spacerBox, inputBox, totalBox, buyBox);
     content.getStyleClass().add("content");
@@ -87,17 +89,18 @@ public class SellSharePopup extends Popup {
     return content;
   }
 
-  public void show(Share share, Consumer<PurchaseRequest> onBuy) {
+  public void show(Share share, Consumer<Request> onBuy) {
     this.share = Objects.requireNonNull(share);
     this.onBuy = Objects.requireNonNull(onBuy);
     this.price = share.getStock().getSalesPrice();
 
-    setTitle("Buy " + share.getStock().getCompany() + " Shares");
+    setTitle("Sell " + share.getStock().getCompany() + " Shares");
     quantityField.clear();
 
     symbolLabel.setText(share.getStock().getSymbol());
     cashLabel.setText("$" + playerController.getMoney().toEngineeringString());
     priceLabel.setText("$" + price.toEngineeringString());
+    quantityLabel.setText(playerController.getSumOfQuantities(share.getStock().getSymbol()).toString());
 
     validateInput();
 
@@ -109,10 +112,11 @@ public class SellSharePopup extends Popup {
     Label idSymbolLabel = new Label("Symbol:");
     Label idCashLabel = new Label("Cash:");
     Label idPriceLabel = new Label("Price:");
+    Label idQuantityLabel = new Label("Quantity:");
 
-    VBox identifiers = new VBox(idSymbolLabel, idCashLabel, idPriceLabel);
+    VBox identifiers = new VBox(idSymbolLabel, idCashLabel, idPriceLabel, idQuantityLabel);
 
-    VBox info = new VBox(symbolLabel, cashLabel, priceLabel);
+    VBox info = new VBox(symbolLabel, cashLabel, priceLabel, quantityLabel);
 
     return new HBox(identifiers, info);
   }
@@ -124,7 +128,7 @@ public class SellSharePopup extends Popup {
     errorLabel.setVisible(false);
     errorLabel.setManaged(false);
 
-    buyButton.setDisable(true);
+    sellButton.setDisable(true);
 
     quantityField.textProperty().addListener((obs, oldValue, newValue) -> validateInput());
 
@@ -147,7 +151,7 @@ public class SellSharePopup extends Popup {
 
   private void validateInput() {
     if (quantityField.getText().isBlank()) {
-      buyButton.setDisable(true);
+      sellButton.setDisable(true);
       totalLabel.setText("0");
       hideError();
       return;
@@ -155,27 +159,28 @@ public class SellSharePopup extends Popup {
 
     try {
       BigDecimal quantity = new BigDecimal(quantityField.getText());
-      BigDecimal total = new PurchaseCalculator(new Share(share.getStock(), quantity, share.getStock().getSalesPrice())).calculateTotal();
+      BigDecimal total = new SaleCalculator(new Share(share.getStock(), quantity, share.getStock().getSalesPrice())).calculateTotal();
       totalLabel.setText("$" + total.toEngineeringString());
 
       if (quantity.signum() <= 0) {
         showError("Quantity must be greater than 0");
-        buyButton.setDisable(true);
+        totalLabel.setText("0");
+        sellButton.setDisable(true);
         return;
       }
 
-      if (playerController.getMoney().compareTo(total) < 0) {
-        showError("Insufficient funds");
-        buyButton.setDisable(true);
+      if (quantity.compareTo(playerController.getSumOfQuantities(share.getStock().getSymbol())) > 0) {
+        showError("Quantity exceeds total number of shares");
+        sellButton.setDisable(true);
         return;
       }
 
       hideError();
-      buyButton.setDisable(false);
+      sellButton.setDisable(false);
 
     } catch (NumberFormatException e) {
       showError("Quantity must be a number");
-      buyButton.setDisable(true);
+      sellButton.setDisable(true);
     }
   }
 

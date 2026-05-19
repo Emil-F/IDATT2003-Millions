@@ -117,13 +117,13 @@ public class SharesColumnFactory extends TableColumnFactory {
         sellSharePopup.show(share, request -> {
           logger.info("Trying to purchase " + share.getStock().getCompany() + " shares");
           try {
-            exchangeController.buy(request);
-            logger.info("Player [" + request.player().getName() + "] successfully purchased [" + request.quantity() + "] shares of [" + share.getStock().getCompany() + "] stock");
-            request.player().getTransactionArchive().getPurchases(exchangeController.getWeek()).forEach(System.out::println);
+            exchangeController.sell(request);
+            logger.info("Player [" + request.player().getName() + "] successfully sold [" + request.quantity() + "] shares of [" + share.getStock().getCompany() + "] stock");
+            request.player().getTransactionArchive().getSales(exchangeController.getWeek()).forEach(System.out::println);
 
             playerController.addValue(exchangeController.getWeek());
           } catch (NullPointerException | IllegalArgumentException | IllegalStateException e) {
-            logger.severe("Could not continue with purchase! " + e.getMessage());
+            logger.severe("Could not continue with sale! " + e.getMessage());
             System.out.println("Total: " + exchangeController.getStock(request.symbol()).getSalesPrice().multiply(request.quantity()));
             System.out.println("QTY: " + request.quantity());
           }
