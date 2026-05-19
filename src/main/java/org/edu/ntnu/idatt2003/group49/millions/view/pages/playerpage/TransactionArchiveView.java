@@ -18,9 +18,10 @@ public class TransactionArchiveView extends MillionsView {
   private final PlayerController playerController;
   private final TableSelectionModel<Transaction> selectionModel;
 
-  public TransactionArchiveView(PlayerController playerController) {
+
+  public TransactionArchiveView(PlayerController playerController, TableSelectionModel<Transaction> selectionModel) {
     this.playerController = Objects.requireNonNull(playerController, "playerController cannot be null");
-    this.selectionModel = new TableSelectionModel<>();
+    this.selectionModel = Objects.requireNonNull(selectionModel, "selectionModel cannot be null");
 
     getChildren().add(build());
   }

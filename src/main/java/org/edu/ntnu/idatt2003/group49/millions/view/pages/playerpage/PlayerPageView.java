@@ -7,15 +7,19 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Label;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
+import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 
 import java.util.Objects;
 
 public class PlayerPageView extends MillionsView {
   private final PlayerController playerController;
+  private final TableSelectionModel<Transaction> selectionModel;
 
-  public PlayerPageView(PlayerController playerController) {
+  public PlayerPageView(PlayerController playerController, TableSelectionModel<Transaction> selectionModel)  {
     this.playerController = Objects.requireNonNull(playerController, "playerController cannot be null");
+    this.selectionModel = Objects.requireNonNull(selectionModel, "selectionModel cannot be null");
 
     getStylesheets().add(Objects.requireNonNull(
             getClass().getResource("/styles/playerpage.css")
@@ -39,7 +43,7 @@ public class PlayerPageView extends MillionsView {
   }
 
   private Pane createArchiveSection() {
-    return new TransactionArchiveView(playerController);
+    return new TransactionArchiveView(playerController, selectionModel);
   }
 
   private VBox createSidePanel() {
@@ -51,8 +55,9 @@ public class PlayerPageView extends MillionsView {
     sidePanel.setMaxWidth(420);
 
     PlayerInfoPanel playerInfoPanel = new PlayerInfoPanel(playerController);
+    TransactionDetailView transactionDetailView = new TransactionDetailView(selectionModel);
 
-    sidePanel.getChildren().add(playerInfoPanel);
+    sidePanel.getChildren().addAll(playerInfoPanel, transactionDetailView);
     return sidePanel;
   }
 }

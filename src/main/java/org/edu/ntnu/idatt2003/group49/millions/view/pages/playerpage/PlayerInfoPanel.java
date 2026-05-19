@@ -4,6 +4,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
@@ -54,6 +55,9 @@ public class PlayerInfoPanel extends MillionsView {
 
     Label value = new Label(valueText);
     value.getStyleClass().add("info-value");
+    value.setMaxWidth(Double.MAX_VALUE);
+
+    HBox.setHgrow(value, Priority.ALWAYS);
 
     row.getChildren().addAll(label, value);
     return row;
