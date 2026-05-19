@@ -8,7 +8,6 @@ import javafx.scene.control.TableColumn;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
-import org.edu.ntnu.idatt2003.group49.millions.model.player.Portfolio;
 import org.edu.ntnu.idatt2003.group49.millions.view.popups.BuySharePopup;
 
 import java.util.logging.Logger;
@@ -204,4 +203,22 @@ public class StocksColumnFactory extends TableColumnFactory {
 
     return sellColumn;
   }
+
+  public TableColumn<Stock, String> createSectorColumn() {
+    TableColumn<Stock, String> sectorCol = createTableColumn(
+        new TableColumn<>("Sector"),
+        (stock, value) -> {
+          System.out.println("Clicked sector for stock: " + stock.getSymbol());
+        },
+        (cell, stock, value) -> {
+        }
+    );
+
+    sectorCol.setCellValueFactory(cellData ->
+        new SimpleStringProperty(cellData.getValue().getSector())
+    );
+
+    return sectorCol;
+  }
+
 }
