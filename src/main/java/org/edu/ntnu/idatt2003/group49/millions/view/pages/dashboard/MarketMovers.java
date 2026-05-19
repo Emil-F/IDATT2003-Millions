@@ -1,9 +1,11 @@
 package org.edu.ntnu.idatt2003.group49.millions.view.pages.dashboard;
 
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsStyler;
@@ -30,11 +32,14 @@ public class MarketMovers extends MillionsView {
 
   @Override
   protected HBox build() {
-    VBox gainersPanel = createPanel("Top Gainers", gainersList);
-    VBox losersPanel = createPanel("Top Losers", losersList);
+    VBox gainersPanel = createPanel("This Week's Gainers", gainersList);
+    VBox losersPanel = createPanel("This Week's Losers", losersList);
 
     HBox container = new HBox(gainersPanel, losersPanel);
     container.getStyleClass().add("market-movers");
+
+    HBox.setHgrow(gainersPanel, Priority.ALWAYS);
+    HBox.setHgrow(losersPanel, Priority.ALWAYS);
 
     return container;
   }
@@ -43,6 +48,7 @@ public class MarketMovers extends MillionsView {
     Label titleLabel = new Label(titleText);
     titleLabel.getStyleClass().add("market-movers-title-label");
 
+
     HBox title = new HBox(titleLabel);
     title.getStyleClass().add("market-movers-title");
 
@@ -50,6 +56,7 @@ public class MarketMovers extends MillionsView {
 
     VBox panel = new VBox(title, list);
     panel.getStyleClass().add("market-movers-panel");
+    panel.setMaxWidth(Double.MAX_VALUE);
 
     return panel;
   }
@@ -76,7 +83,14 @@ public class MarketMovers extends MillionsView {
     Label symbolLabel = new Label(stock.getSymbol());
     Label companyLabel = new Label(stock.getCompany());
     Label changeLabel = new Label();
-    Label priceLabel = new Label(stock.getSalesPrice().toString());
+    Label priceLabel = new Label("$" + stock.getSalesPrice());
+
+    Tooltip companyTooltip = new Tooltip(stock.getCompany());
+    companyTooltip.setShowDelay(Duration.millis(100));
+    companyTooltip.setShowDuration(Duration.seconds(10));
+    companyTooltip.setHideDelay(Duration.millis(100));
+
+    companyLabel.setTooltip(companyTooltip);
 
     symbolLabel.getStyleClass().add("market-mover-symbol");
     companyLabel.getStyleClass().add("market-mover-company");
