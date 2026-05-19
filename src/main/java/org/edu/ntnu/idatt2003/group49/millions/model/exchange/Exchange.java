@@ -6,7 +6,6 @@ import org.edu.ntnu.idatt2003.group49.millions.model.transaction.SaleAllocation;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.TransactionFactory;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.CSVWriter;
-import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.StocksColumnFactory;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

@@ -2,6 +2,8 @@ package org.edu.ntnu.idatt2003.group49.millions.controller;
 
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
+import org.edu.ntnu.idatt2003.group49.millions.model.player.Status;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -56,5 +58,17 @@ public class PlayerController {
 
   public BigDecimal getLowestPortfolioValue() {
     return player.getPortfolio().getLowestValue();
+  }
+  
+  public BigDecimal getNetWorth() {
+    return player.getNetWorth();
+  }
+
+  public Status getStatus() {
+    return player.getStatus();
+  }
+
+  public List<Transaction> getTransactions() {
+    return player.getTransactionArchive().getAllTransactions();
   }
 }
