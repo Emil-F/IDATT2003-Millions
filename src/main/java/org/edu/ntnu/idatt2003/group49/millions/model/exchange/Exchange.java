@@ -92,6 +92,7 @@ public class Exchange extends StockSubject {
     Stock stock = getStock(symbol);
     Transaction purchase  = transactionFactory.createPurchase(stock, quantity, getWeek());
     purchase.commit(player);
+    notifyObservers(stockMap, week);
     return purchase;
   }
 
@@ -135,6 +136,7 @@ public class Exchange extends StockSubject {
   }
 
   public void advance() {
+
     double maxPercentage = 0.11;
 
     stockMap.forEach((symbol, stock) -> {
@@ -148,8 +150,8 @@ public class Exchange extends StockSubject {
             .add(stock.getSalesPrice().multiply(BigDecimal.valueOf(random.nextDouble(maxPercentage))).setScale(2, RoundingMode.HALF_UP)));
       }
     });
-    notifyObservers(stockMap, week);
     week++;
+    notifyObservers(stockMap, week);
   }
 
   public List<Stock> getGainers(int limit) {

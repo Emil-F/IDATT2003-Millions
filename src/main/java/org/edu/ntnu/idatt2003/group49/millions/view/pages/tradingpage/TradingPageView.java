@@ -23,7 +23,7 @@ public class TradingPageView extends MillionsView {
     this.exchangeController = exchangeController;
     this.selectionModel = new TableSelectionModel<>();
     BuySharePopup buyStockPopup = new BuySharePopup(playerController);
-    this.tradingTable = new TradingTable(new StocksColumnFactory(exchangeController, buyStockPopup),  selectionModel);
+    this.tradingTable = new TradingTable(new StocksColumnFactory(exchangeController, playerController, buyStockPopup),  selectionModel);
     this.stockInfo = new StockInfo();
 
     getStylesheets().add(Objects.requireNonNull(

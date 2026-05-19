@@ -171,7 +171,7 @@ public class StockInfo extends MillionsView {
     MillionsStyler.updateChangeStyle(stock.getCurrentChange().doubleValue(), changeLabel);
 
     chart.clearData();
-    int week = 0;
+    int week = 1;
     for (BigDecimal price : stock.getPrices()) {
       chart.addData(week, price);
       week++;

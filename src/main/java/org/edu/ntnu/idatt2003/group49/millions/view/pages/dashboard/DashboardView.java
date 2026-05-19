@@ -19,8 +19,6 @@ import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelection
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.SharesColumnFactory;
 
 import java.math.BigDecimal;
-import java.util.Collection;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -56,21 +54,16 @@ public class DashboardView extends MillionsView implements StockObserver {
     body.getStyleClass().add("dashboard");
 
     Map<Integer, BigDecimal> valueMap = playerController.getPortfolioValueMap();
-    valueMap.forEach(chart::addData);
 
-    List<Integer> keys = playerController.getPortfolioValueMap().keySet().stream().toList();
-    keys.forEach(key -> {
-      chart.addData(key, playerController.getPortfolioValueMap().get(key));
-    });
-
-    Collection<BigDecimal> values = playerController.getPortfolioValueMap().values();
-    List<BigDecimal> filteredValues = values.stream().filter(v -> v.compareTo(BigDecimal.ZERO) != 0).toList();
-
-    if (!filteredValues.isEmpty()) {
-      valueMap.forEach(chart::addData);
+    if (!valueMap.isEmpty()) {
+      Integer startX = valueMap.keySet().stream().toList().getFirst();
+      chart.setXStartPos(startX);
     }
 
     chart.updateYAxis(playerController.getHighestPortfolioValue(), playerController.getLowestPortfolioValue());
+    valueMap.forEach(chart::addData);
+
+    chart.updateChartBasedOnMode();
 
     return body;
   }
@@ -80,8 +73,11 @@ public class DashboardView extends MillionsView implements StockObserver {
     advanceBtn.getStyleClass().add("advance-btn");
 
     advanceBtn.setOnAction(e -> {
-      playerController.addValue(exchangeController.getWeek());
       exchangeController.advance();
+      playerController.addValue(exchangeController.getWeek());
+
+      updateChart(exchangeController.getWeek());
+      updateInfoBar();
     });
 
     HBox controls = new HBox(advanceBtn);
@@ -147,17 +143,30 @@ public class DashboardView extends MillionsView implements StockObserver {
   }
 
   public void updateInfoBar() {
-    nameLabel = new Label("Portfolio");
-    valueLabel = new Label(playerController.getCurrentPortfolioValue().toString());
-    changeLabel = new Label(playerController.getPortfolioChange().toString() + "%");
+    nameLabel.setText("Portfolio");
+    valueLabel.setText(playerController.getCurrentPortfolioValue().toString());
+    changeLabel.setText(playerController.getPortfolioChange().toString() + "%");
 
     MillionsStyler.updateChangeStyle(playerController.getPortfolioChange().doubleValue(), changeLabel);
   }
 
+  private void updateChart(int week) {
+    if (playerController.getCurrentPortfolioValue().compareTo(BigDecimal.ZERO) != 0) {
+      chart.addData(week, playerController.getCurrentPortfolioValue());
+      chart.updateYAxis(playerController.getHighestPortfolioValue(), playerController.getLowestPortfolioValue());
+
+      if (!playerController.getPortfolioValueMap().isEmpty()) {
+        Integer startX = playerController.getPortfolioValueMap().keySet().stream().toList().getFirst();
+        chart.setXStartPos(startX);
+      }
+
+      chart.updateChartBasedOnMode();
+
+    }
+  }
+
   @Override
   public void update(Map<String, Stock> stockMap, int week) {
-    chart.addData(week, playerController.getCurrentPortfolioValue());
-    chart.updateYAxis(playerController.getHighestPortfolioValue(), playerController.getLowestPortfolioValue());
-    updateInfoBar();
+
   }
 }

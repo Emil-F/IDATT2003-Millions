@@ -17,7 +17,7 @@ public class Portfolio {
 
   public Portfolio() {
     shares = new ArrayList<>();
-    valueMap = new HashMap<>();
+    valueMap = new LinkedHashMap<>();
   }
 
   public boolean addShare(Share share) {
@@ -50,8 +50,10 @@ public class Portfolio {
   }
 
   public void addValue(int week, BigDecimal value) {
-    System.out.println("[week=" + week + ", value=" + value + "]");
-    valueMap.put(week, value);
+    System.out.println("Value to be added: [week=" + week + ", value=" + value + "]");
+    if (value.compareTo(BigDecimal.ZERO) != 0) {
+      valueMap.put(week, value);
+    }
   }
 
   public Map<Integer, BigDecimal> getValueMap() {

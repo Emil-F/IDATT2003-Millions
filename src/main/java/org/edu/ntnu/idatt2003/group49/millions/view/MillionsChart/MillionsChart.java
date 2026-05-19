@@ -23,6 +23,8 @@ public class MillionsChart extends MillionsView {
   private NumberAxis yAxis;
   private ChartMode chartMode = ChartMode.MAX;
 
+  private double xStartPos = 1;
+
   private List<Button> filterButtons;
 
   public MillionsChart() {
@@ -41,6 +43,10 @@ public class MillionsChart extends MillionsView {
     chartContainer.getStyleClass().add("chart-container");
 
     return chartContainer;
+  }
+
+  public void setXStartPos(double x) {
+    xStartPos = x;
   }
 
   public AreaChart<Number, Number> getChart() {
@@ -67,6 +73,8 @@ public class MillionsChart extends MillionsView {
 
     this.chart = new AreaChart<>(xAxis, yAxis);
     chart.setAnimated(false);
+    xAxis.setAnimated(false);
+    yAxis.setAnimated(false);
     chart.setCreateSymbols(false);
     chart.setLegendVisible(false);
 
@@ -100,16 +108,25 @@ public class MillionsChart extends MillionsView {
 
     double range = high - low;
 
-    // Normal padding
-    double padding = Math.max(range * 0.05, 1);
+    if (range == 0) {
+      double padding = Math.abs(high) * 0.05;
+
+      if (padding == 0) {
+        padding = 0.01;
+      }
+
+      low = high - padding;
+      high = high + padding;
+      range = high - low;
+    }
+
+    double padding = range * 0.05;
 
     double rawLowerBound = low - padding;
     double rawUpperBound = high + padding;
 
-    // Tick unit based on padded range
     double tickUnit = calculateRoundTickUnit(rawUpperBound - rawLowerBound, 5);
 
-    // Round outward, not inward
     double lowerBound = Math.floor(rawLowerBound / tickUnit) * tickUnit;
     double upperBound = Math.ceil(rawUpperBound / tickUnit) * tickUnit;
 
@@ -119,11 +136,11 @@ public class MillionsChart extends MillionsView {
   }
 
   private double calculateRoundTickUnit(double range, int targetTickCount) {
-    if (range <= 0) {
+    if (range <= 0 || Double.isNaN(range) || Double.isInfinite(range)) {
       return 1;
     }
 
-    double roughTickUnit = Math.ceil(range / targetTickCount);
+    double roughTickUnit = range / targetTickCount;
 
     double exponent = Math.floor(Math.log10(roughTickUnit));
     double base = Math.pow(10, exponent);
@@ -144,7 +161,7 @@ public class MillionsChart extends MillionsView {
     return niceFraction * base;
   }
 
-  private void updateChartBasedOnMode() {
+  public void updateChartBasedOnMode() {
     switch (chartMode) {
       case ONE_MONTH -> {
         if (this.xAxis.getUpperBound() > TimeConstants.ONE_MONTH_IN_WEEKS) {
@@ -171,7 +188,7 @@ public class MillionsChart extends MillionsView {
         xAxis.setTickUnit(Math.round((double) TimeConstants.ONE_YEAR_IN_WEEKS / 10));
       }
       case MAX -> {
-        xAxis.setLowerBound(1);
+        xAxis.setLowerBound(xStartPos);
         if (xAxis.getUpperBound() >= TimeConstants.THREE_MONTHS_IN_WEEKS) {
           xAxis.setTickUnit(Math.round(xAxis.getUpperBound() / 10));
         }
