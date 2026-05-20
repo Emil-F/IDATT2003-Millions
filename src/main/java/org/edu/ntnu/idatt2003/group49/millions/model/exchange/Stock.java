@@ -10,25 +10,43 @@ import java.util.Objects;
 
 /**
  * Represents a stock.
- * A stock has a unique symbol, company name and price history.
- * The most recent price in history is the current sales price
+ * A stock has a unique symbol, company name, sector and price history.
+ * The most recent price in history is the current sales price.
+ * If no sector is provided, the stock uses "-" as its sector.
  */
 public class Stock {
   private final String symbol;
   private final String company;
   private final List<BigDecimal> prices;
+  private final String sector;
 
   /**
    * Constructs a Stock object with a specified symbol, company name,
-   * and initial sales price.
+   * and initial sales price. The sector is set to "-".
    *
-   * @param symbol      the unique symbol representing the stock (cannot be null or blank)
-   * @param company     the company name (cannot be null or blank)
-   * @param salesPrice  the initial sales price (cannot be null)
-   * @throws NullPointerException     if any of the parameters are null
+   * @param symbol the unique symbol representing the stock (cannot be null or blank)
+   * @param company the company name (cannot be null or blank)
+   * @param salesPrice the initial sales price (cannot be null)
+   * @throws NullPointerException if symbol, company or salesPrice is null
    * @throws IllegalArgumentException if symbol or company is blank
    */
+
   public Stock(String symbol, String company, BigDecimal salesPrice) {
+    this(symbol, company, salesPrice, "-");
+  }
+
+  /**
+   * Constructs a Stock object with a specified symbol, company name,
+   * initial sales price and sector.
+   *
+   * @param symbol the unique symbol representing the stock (cannot be null or blank)
+   * @param company the company name (cannot be null or blank)
+   * @param salesPrice the initial sales price (cannot be null)
+   * @param sector the stock sector; set to "-" if null or blank
+   * @throws NullPointerException if symbol, company or salesPrice is null
+   * @throws IllegalArgumentException if symbol or company is blank
+   */
+  public Stock(String symbol, String company, BigDecimal salesPrice, String sector) {
     this.symbol = Objects.requireNonNull(symbol, "symbol cannot be null");
     this.company = Objects.requireNonNull(company, "company cannot be null");
     this.prices = new ArrayList<>();
@@ -39,6 +57,12 @@ public class Stock {
     }
     if (company.isBlank()) {
       throw new IllegalArgumentException("Company cannot be blank");
+    }
+
+    if (sector == null || sector.isBlank()) {
+      this.sector = "-";
+    } else {
+      this.sector = sector.trim();
     }
   }
   /**
@@ -70,6 +94,10 @@ public class Stock {
    */
   public String getCompany() {
     return company;
+  }
+
+  public String getSector() {
+    return sector;
   }
 
   /**

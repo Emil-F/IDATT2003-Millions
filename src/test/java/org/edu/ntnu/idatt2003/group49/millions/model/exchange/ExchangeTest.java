@@ -291,8 +291,9 @@ class ExchangeTest {
     List<Stock> gainers = exchange.getGainers(2);
 
     assertAll(
-            () -> assertEquals(2, gainers.size()),
-            () -> assertEquals(microsoftStock, gainers.getFirst())
+        () -> assertEquals(2, gainers.size()),
+        () -> assertEquals(nvidiaStock, gainers.getFirst()),
+        () -> assertEquals(appleStock, gainers.get(1))
     );
   }
 

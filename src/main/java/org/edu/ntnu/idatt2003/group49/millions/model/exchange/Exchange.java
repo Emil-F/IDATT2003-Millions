@@ -159,10 +159,12 @@ public class Exchange extends StockSubject {
     }
 
     List<Stock> gainerList = stockMap.values().stream()
-            .filter(stock -> stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) > 0)
-            .sorted(Comparator.comparing(Stock::getLatestPriceChange).reversed())
-            .limit(limit)
-            .toList();
+        .filter(stock -> stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) > 0)
+        .sorted(Comparator.comparing(
+            (Stock stock) -> stock.getChangeInWeekRange(2)
+        ).reversed())
+        .limit(limit)
+        .toList();
 
     if (limit > gainerList.size()) {
       throw new IllegalArgumentException("limit cannot be greater than gainerList size");
@@ -177,13 +179,15 @@ public class Exchange extends StockSubject {
     }
 
     List<Stock> loserList = stockMap.values().stream()
-            .filter(stock -> stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) < 0)
-            .sorted(Comparator.comparing(Stock::getLatestPriceChange))
-            .limit(limit)
-            .toList();
+        .filter(stock -> stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) < 0)
+        .sorted(Comparator.comparing(
+            (Stock stock) -> stock.getChangeInWeekRange(2)
+        ))
+        .limit(limit)
+        .toList();
 
     if (limit > loserList.size()) {
-      throw new IllegalArgumentException("limit cannot be greater than gainerList size");
+      throw new IllegalArgumentException("limit cannot be greater than loserList size");
     }
 
     return loserList;

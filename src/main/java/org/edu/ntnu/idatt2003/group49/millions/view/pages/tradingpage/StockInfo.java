@@ -19,6 +19,7 @@ public class StockInfo extends MillionsView {
 
   private Label symbolLabel;
   private Label companyLabel;
+  private Label sectorLabel;
   private Label priceLabel;
   private Label changeLabel;
   private Label highestLabel;
@@ -79,18 +80,21 @@ public class StockInfo extends MillionsView {
 
   private HBox createInfoSection() {
     this.symbolLabel = new Label(stock.getSymbol());
+    this.sectorLabel = new Label(stock.getSector());
     this.priceLabel = new Label(stock.getSalesPrice().toString());
     this.changeLabel = new Label(stock.getCurrentChange().toString());
     this.highestLabel = new Label(stock.getHighestPrice().toString());
     this.lowestLabel = new Label(stock.getLowestPrice().toString());
 
     symbolLabel.getStyleClass().addAll("info-label", "symbol-label");
+    sectorLabel.getStyleClass().addAll("info-label", "sector-label");
     priceLabel.getStyleClass().addAll("info-label", "price-label");
     changeLabel.getStyleClass().addAll("info-label", "change-label");
     highestLabel.getStyleClass().addAll("info-label", "highest-label");
     lowestLabel.getStyleClass().addAll("info-label", "lowest-label");
 
     symbolLabel.setMaxWidth(Double.MAX_VALUE);
+    sectorLabel.setMaxWidth(Double.MAX_VALUE);
     priceLabel.setMaxWidth(Double.MAX_VALUE);
     changeLabel.setMaxWidth(Double.MAX_VALUE);
     highestLabel.setMaxWidth(Double.MAX_VALUE);
@@ -112,18 +116,21 @@ public class StockInfo extends MillionsView {
 
   private VBox createIdentifierBox() {
     Label symbolIDLabel = new Label("Symbol:");
+    Label sectorIDLabel = new Label("Sector: ");
     Label priceIDLabel = new Label("Current price:");
     Label changeIDLabel = new Label("Change:");
     Label highestIDLabel = new Label("Highest price:");
     Label lowestIDLabel = new Label("Lowest price:");
 
     symbolIDLabel.getStyleClass().addAll("identifier-label");
+    sectorIDLabel.getStyleClass().addAll("identifier-label");
     priceIDLabel.getStyleClass().addAll("identifier-label");
     changeIDLabel.getStyleClass().addAll("identifier-label");
     highestIDLabel.getStyleClass().addAll("identifier-label");
     lowestIDLabel.getStyleClass().addAll("identifier-label");
 
     symbolIDLabel.setMaxWidth(Double.MAX_VALUE);
+    sectorIDLabel.setMaxWidth(Double.MAX_VALUE);
     priceIDLabel.setMaxWidth(Double.MAX_VALUE);
     changeIDLabel.setMaxWidth(Double.MAX_VALUE);
     highestIDLabel.setMaxWidth(Double.MAX_VALUE);
@@ -135,6 +142,7 @@ public class StockInfo extends MillionsView {
 
     identifierBox.getChildren().addAll(
       symbolIDLabel,
+      sectorIDLabel,
       priceIDLabel,
       changeIDLabel,
       highestIDLabel,
@@ -151,6 +159,7 @@ public class StockInfo extends MillionsView {
 
     infoBox.getChildren().addAll(
       symbolLabel,
+      sectorLabel,
       priceLabel,
       changeLabel,
       highestLabel,
@@ -163,6 +172,7 @@ public class StockInfo extends MillionsView {
   public void updateStockInfo() {
     companyLabel.setText(stock.getCompany());
     symbolLabel.setText(stock.getSymbol());
+    sectorLabel.setText(stock.getSector());
     priceLabel.setText(stock.getSalesPrice().toString());
     changeLabel.setText(stock.getCurrentChange().toString());
     highestLabel.setText(stock.getHighestPrice().toString());

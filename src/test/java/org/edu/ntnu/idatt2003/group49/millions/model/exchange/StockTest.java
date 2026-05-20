@@ -135,4 +135,26 @@ class StockTest {
     BigDecimal change = stock.getChangeInWeekRange(TimeConstants.ONE_MONTH_IN_WEEKS);
     System.out.println(change);
   }
+
+  @Test
+  void constructor_SetsSectorToDashWhenNoSectorIsProvided() {
+    Stock stock = new Stock("AAPL", "Apple", new BigDecimal("263.88"));
+
+    assertEquals("-", stock.getSector());
+  }
+
+  @Test
+  void constructor_SetsSectorWhenSectorIsProvided() {
+    Stock stock = new Stock("AAPL", "Apple", new BigDecimal("263.88"), "Technology");
+
+    assertEquals("Technology", stock.getSector());
+  }
+
+  @Test
+  void constructor_SetsSectorToDashWhenSectorIsBlank() {
+    Stock stock = new Stock("AAPL", "Apple", new BigDecimal("263.88"), " ");
+
+    assertEquals("-", stock.getSector());
+  }
+
 }
