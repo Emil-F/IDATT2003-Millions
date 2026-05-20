@@ -59,7 +59,19 @@ public class PlayerController {
   public BigDecimal getLowestPortfolioValue() {
     return player.getPortfolio().getLowestValue();
   }
-  
+
+  public BigDecimal getSumOfQuantities(String symbol) {
+    BigDecimal sumOfQuantites = BigDecimal.ZERO;
+
+    List<Share> shares = player.getPortfolio().getShares(symbol);
+
+    for(Share share : shares) {
+      sumOfQuantites = sumOfQuantites.add(share.getQuantity());
+    }
+
+    return sumOfQuantites;
+  }
+
   public BigDecimal getNetWorth() {
     return player.getNetWorth();
   }

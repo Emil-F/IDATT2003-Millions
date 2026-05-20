@@ -10,21 +10,21 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.edu.ntnu.idatt2003.group49.millions.helper.ViewFactory;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.CSVMillionsFileReader;
-import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsFileReader;
 
 import java.util.Objects;
 
 public class MillionsApp extends Application {
-  private Stage mainStage;
+  private GameController gameController;
+  private Scene scene;
   private BorderPane root;
   private NavController nav;
 
   @Override
   public void start(Stage stage) {
-    this.mainStage = stage;
     nav.goToLandingPage();
 
-    Scene scene = new Scene(root, 1024, 768);
+    this.scene = new Scene(root, 1024, 768);
+    gameController.setScene(scene);
     stage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResource("/images/shrek.png")).toExternalForm()));
 
     stage.setTitle("Millions");
@@ -34,7 +34,7 @@ public class MillionsApp extends Application {
 
   @Override
   public void init() {
-    GameController gameController = new GameController(new CSVMillionsFileReader());
+    this.gameController = new GameController(new CSVMillionsFileReader());
     this.root = new BorderPane();
     this.nav = new NavController(root);
 

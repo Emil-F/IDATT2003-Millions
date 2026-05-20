@@ -16,16 +16,16 @@ public abstract class Popup extends MillionsView {
   private final Button exitButton = new Button("X");
 
   public Popup() {
+    getStylesheets().add(Objects.requireNonNull(
+      getClass().getResource("/styles/popup.css")
+    ).toExternalForm());
+
     title.getStyleClass().add("title-label");
     exitButton.getStyleClass().addAll("button-reset", "exit-button");
 
     getStyleClass().add("popup-overlay");
     setVisible(false);
     setManaged(false);
-
-    getStylesheets().add(Objects.requireNonNull(
-      getClass().getResource("/styles/popup.css")
-    ).toExternalForm());
 
     exitButton.setOnAction(e -> {
       hide();
@@ -36,7 +36,7 @@ public abstract class Popup extends MillionsView {
 
   @Override
   protected Pane build() {
-    popupPane.getStyleClass().add("buy-popup");
+    popupPane.getStyleClass().add("popup");
 
     popupPane.setMaxWidth(350);
     popupPane.setMaxHeight(300);

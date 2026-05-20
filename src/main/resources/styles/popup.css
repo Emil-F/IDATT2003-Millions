@@ -1,4 +1,4 @@
-.buy-popup {
+.popup {
     -fx-text-fill: white;
     -fx-border-color: #9CA3AF;
     -fx-background-color: #1E293B;
@@ -47,6 +47,23 @@
     -fx-cursor: hand;
 }
 
+.sell-button {
+    -fx-text-fill: white;
+    -fx-background-color: #E57373;
+    -fx-border-color: transparent;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+    -fx-padding: 10;
+    -fx-font-size: 14px;
+}
+
+.sell-button:hover {
+    -fx-text-fill: white;
+    -fx-background-color: derive(#E57373, -10%);
+    -fx-border-color: #859BB4;
+    -fx-cursor: hand;
+}
+
 .button-reset {
     -fx-background-radius: 0;
     -fx-background-insets: 0;
@@ -66,6 +83,7 @@
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-padding: 5;
+    -fx-alignment: CENTER_LEFT;
 }
 
 .total-box {
