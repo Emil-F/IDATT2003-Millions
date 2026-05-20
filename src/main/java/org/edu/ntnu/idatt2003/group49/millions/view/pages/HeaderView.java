@@ -14,17 +14,23 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
+import org.edu.ntnu.idatt2003.group49.millions.view.ExchangeObserver;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 
+import java.math.RoundingMode;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-public class HeaderView extends MillionsView {
+public class HeaderView extends MillionsView implements ExchangeObserver {
   private final ExchangeController exchangeController;
   private final Navigator navigator;
   private final Player player;
+
+  private final Label playerMoneyLabel = new Label("0");
 
   public HeaderView(ExchangeController exchangeController, Navigator navigator, Player player) {
     this.exchangeController = exchangeController;
@@ -39,11 +45,12 @@ public class HeaderView extends MillionsView {
 
   @Override
   protected Pane build() {
-    HBox topSection = new HBox(createTitle(), navBar(), createUserSection());
+    HBox navbar = createNavBar();
+    HBox topSection = new HBox(createTitle(), navbar, createUserSection());
     topSection.getStyleClass().add("header");
 
-    VBox body = new VBox(topSection, createControls());
-    return body;
+    HBox.setHgrow(navbar, Priority.ALWAYS);
+    return new VBox(topSection, createControls());
   }
 
   private VBox createTitle() {
@@ -61,7 +68,7 @@ public class HeaderView extends MillionsView {
     return titleContainer;
   }
 
-  private HBox navBar() {
+  private HBox createNavBar() {
     Button buttonDashboard = createNavButton("Dashboard");
     buttonDashboard.setOnAction(e -> navigator.goToDashboard());
 
@@ -78,18 +85,18 @@ public class HeaderView extends MillionsView {
   }
 
   private HBox createUserSection() {
-    Label netWorth = new Label("Cash:");
-    netWorth.getStyleClass().add("header-label");
+    Label idPlayerMoneyLabel = new Label("Cash:");
+    idPlayerMoneyLabel.getStyleClass().add("header-label");
 
-    Label money = new Label("$" + player.getMoney());
-    money.getStyleClass().add("header-label");
+    playerMoneyLabel.getStyleClass().add("header-label");
+    updateUserSection();
 
-    Circle avatar = new Circle(32);
+    Circle avatar = new Circle(24);
     avatar.getStyleClass().add("header-avatar");
     Image img = new Image(Objects.requireNonNull(getClass().getResource("/images/shrek.png")).toExternalForm());
     avatar.setFill(new ImagePattern(img));
 
-    VBox stats = new VBox(netWorth, money);
+    VBox stats = new VBox(idPlayerMoneyLabel, playerMoneyLabel);
     stats.getStyleClass().add("header-stats");
 
     VBox info = new VBox(avatar);
@@ -115,5 +122,14 @@ public class HeaderView extends MillionsView {
     navButton.getStyleClass().add("navbar-btn");
 
     return navButton;
+  }
+
+  private void updateUserSection() {
+    playerMoneyLabel.setText("$" + player.getMoney().setScale(2, RoundingMode.HALF_UP));
+  }
+
+  @Override
+  public void update(Map<String, Stock> stockMap, int week) {
+    updateUserSection();
   }
 }

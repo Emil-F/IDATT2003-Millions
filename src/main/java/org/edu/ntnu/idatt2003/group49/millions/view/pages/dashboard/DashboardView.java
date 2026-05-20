@@ -2,7 +2,6 @@ package org.edu.ntnu.idatt2003.group49.millions.view.pages.dashboard;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
@@ -11,7 +10,7 @@ import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsStyler;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.MillionsTable;
-import org.edu.ntnu.idatt2003.group49.millions.view.StockObserver;
+import org.edu.ntnu.idatt2003.group49.millions.view.ExchangeObserver;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsChart.MillionsChart;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.SharesTable;
@@ -23,7 +22,7 @@ import java.math.BigDecimal;
 import java.util.Map;
 import java.util.Objects;
 
-public class DashboardView extends MillionsView implements StockObserver {
+public class DashboardView extends MillionsView implements ExchangeObserver {
   private final ExchangeController exchangeController;
   private final PlayerController playerController;
   private final MarketMovers marketMovers;

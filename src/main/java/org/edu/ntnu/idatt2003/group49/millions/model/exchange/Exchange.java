@@ -1,6 +1,6 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.exchange;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.StockSubject;
+import org.edu.ntnu.idatt2003.group49.millions.model.ExchangeSubject;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.SaleAllocation;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
@@ -13,7 +13,7 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.logging.Logger;
 
-public class Exchange extends StockSubject {
+public class Exchange extends ExchangeSubject {
   static Logger logger = Logger.getLogger(Exchange.class.getName());
 
   private final String name;
@@ -92,6 +92,7 @@ public class Exchange extends StockSubject {
     Transaction purchase  = transactionFactory.createPurchase(stock, quantity, getWeek());
     purchase.commit(player);
     notifyObservers(stockMap, week);
+
     return purchase;
   }
 
@@ -131,6 +132,8 @@ public class Exchange extends StockSubject {
 
     Transaction sale = transactionFactory.createAggregatedSale(allocations, quantityToSell, getWeek());
     sale.commit(player);
+    notifyObservers(stockMap, week);
+
     return sale;
   }
 

@@ -8,14 +8,14 @@ import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TradingTable;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.StocksColumnFactory;
-import org.edu.ntnu.idatt2003.group49.millions.view.StockObserver;
+import org.edu.ntnu.idatt2003.group49.millions.view.ExchangeObserver;
 import org.edu.ntnu.idatt2003.group49.millions.view.popups.BuySharePopup;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-public class TradingPageView extends MillionsView implements StockObserver {
+public class TradingPageView extends MillionsView implements ExchangeObserver {
   private final ExchangeController exchangeController;
   private final TradingTable tradingTable;
   private final StockInfo stockInfo;
