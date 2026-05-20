@@ -71,4 +71,46 @@ public class ExchangeController {
     return exchange.getLosers(Math.min(limit, availableLosers));
   }
 
+  public List<Stock> filterStocks(String searchText, String sector, StockFilterValues changeFilter) {
+    String normalizedSearch = normalizeText(searchText);
+    String normalizedSector = normalizeText(sector);
+
+    return exchange.getStockMap().values().stream()
+        .filter(stock -> matchesSearch(stock, normalizedSearch))
+        .filter(stock -> matchesSector(stock, normalizedSector))
+        .filter(stock -> matchesChangeFilter(stock, changeFilter))
+        .toList();
+  }
+
+  private String normalizeText(String text) {
+    if (text == null) {
+      return "";
+    }
+
+    return text.trim().toLowerCase();
+  }
+
+  private boolean matchesSearch(Stock stock, String searchText) {
+    return searchText.isEmpty()
+        || stock.getSymbol().toLowerCase().contains(searchText)
+        || stock.getCompany().toLowerCase().contains(searchText);
+  }
+
+  private boolean matchesSector(Stock stock, String sector) {
+    return sector.isEmpty()
+        || stock.getSector().toLowerCase().equals(sector);
+  }
+
+  private boolean matchesChangeFilter(Stock stock, StockFilterValues changeFilter) {
+    if (changeFilter == null) {
+      return true;
+    }
+
+    return switch (changeFilter) {
+      case ALL -> true;
+      case GAINERS -> stock.getCurrentChange().signum() > 0;
+      case LOSERS -> stock.getCurrentChange().signum() < 0;
+    };
+  }
 }
+

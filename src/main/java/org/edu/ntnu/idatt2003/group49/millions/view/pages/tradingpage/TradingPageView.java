@@ -1,8 +1,12 @@
 package org.edu.ntnu.idatt2003.group49.millions.view.pages.tradingpage;
 
+import javafx.collections.FXCollections;
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
+import org.edu.ntnu.idatt2003.group49.millions.controller.StockFilterValues;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
@@ -10,6 +14,8 @@ import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TradingTable;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.StocksColumnFactory;
 import org.edu.ntnu.idatt2003.group49.millions.view.popups.BuySharePopup;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
@@ -18,6 +24,16 @@ public class TradingPageView extends MillionsView {
   private final TradingTable tradingTable;
   private final StockInfo stockInfo;
   private final TableSelectionModel<Stock> selectionModel;
+
+  private static final String ALL_SECTORS = "All sectors";
+
+  private final TextField searchField = new TextField();
+  private final ComboBox<String> sectorComboBox = new ComboBox<>();
+  private final ToggleGroup changeFilterGroup = new ToggleGroup();
+  private final ToggleButton allButton = new ToggleButton("All");
+  private final ToggleButton gainersButton = new ToggleButton("Gainers");
+  private final ToggleButton losersButton = new ToggleButton("Losers");
+  private final Label resultStatusLabel = new Label();
 
   public TradingPageView(ExchangeController exchangeController, PlayerController playerController) {
     this.exchangeController = exchangeController;
@@ -30,6 +46,11 @@ public class TradingPageView extends MillionsView {
       getClass().getResource("/styles/tradingpage.css")
     ).toExternalForm());
     getChildren().addAll(build(), buyStockPopup);
+
+    getStylesheets().add(Objects.requireNonNull(
+        getClass().getResource("/styles/filterbar.css")
+    ).toExternalForm());
+
   }
 
   @Override
@@ -50,7 +71,7 @@ public class TradingPageView extends MillionsView {
     tradingTable.setMinHeight(0);
     tradingTable.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
 
-    VBox leftBody = new VBox(tradingTable);
+    VBox leftBody = new VBox(createFilterBar(), tradingTable);
     leftBody.getStyleClass().add("left-body");
 
     leftBody.setMinHeight(0);
@@ -83,6 +104,104 @@ public class TradingPageView extends MillionsView {
 
     VBox.setVgrow(stockInfo, Priority.ALWAYS);
 
+    applyFilters();
+
     return body;
+  }
+
+  private FlowPane createFilterBar() {
+    FlowPane filterBar = new FlowPane();
+    filterBar.getStyleClass().add("filter-bar");
+    filterBar.setAlignment(Pos.CENTER_LEFT);
+
+    searchField.setPromptText("Search symbol or company");
+    searchField.getStyleClass().addAll("filter-field", "filter-search-field");
+
+    sectorComboBox.setItems(FXCollections.observableArrayList(createSectorOptions()));
+    sectorComboBox.setValue(ALL_SECTORS);
+    sectorComboBox.getStyleClass().addAll("filter-field", "filter-sector-combo");
+
+    allButton.setToggleGroup(changeFilterGroup);
+    gainersButton.setToggleGroup(changeFilterGroup);
+    losersButton.setToggleGroup(changeFilterGroup);
+
+    allButton.setUserData(StockFilterValues.ALL);
+    gainersButton.setUserData(StockFilterValues.GAINERS);
+    losersButton.setUserData(StockFilterValues.LOSERS);
+
+    allButton.setSelected(true);
+
+    Button clearButton = new Button("Clear");
+    clearButton.getStyleClass().add("filter-clear-button");
+
+    resultStatusLabel.getStyleClass().add("filter-status");
+
+    searchField.textProperty().addListener((obs, oldValue, newValue) -> applyFilters());
+    sectorComboBox.valueProperty().addListener((obs, oldValue, newValue) -> applyFilters());
+    changeFilterGroup.selectedToggleProperty().addListener((obs, oldValue, newValue) -> applyFilters());
+    clearButton.setOnAction(event -> resetFilters());
+
+    filterBar.getChildren().addAll(
+        searchField,
+        sectorComboBox,
+        allButton,
+        gainersButton,
+        losersButton,
+        clearButton,
+        resultStatusLabel
+    );
+
+    return filterBar;
+  }
+
+  private List<String> createSectorOptions() {
+    List<String> sectors = exchangeController.getStockMap().values().stream()
+        .map(Stock::getSector)
+        .distinct()
+        .sorted()
+        .toList();
+
+    List<String> sectorOptions = new ArrayList<>();
+    sectorOptions.add(ALL_SECTORS);
+    sectorOptions.addAll(sectors);
+
+    return sectorOptions;
+  }
+
+  private void applyFilters() {
+    String selectedSector= sectorComboBox.getValue();
+
+    if (ALL_SECTORS.equals(selectedSector)) {
+      selectedSector = "";
+    }
+
+    StockFilterValues changeFilter = StockFilterValues.ALL;
+
+    if (changeFilterGroup.getSelectedToggle() != null) {
+      changeFilter = (StockFilterValues) changeFilterGroup.getSelectedToggle().getUserData();
+    }
+
+    List<Stock> filteredStocks = exchangeController.filterStocks(
+        searchField.getText(),
+        selectedSector,
+        changeFilter
+    );
+
+    tradingTable.setItems(filteredStocks);
+
+    int totalStocks = exchangeController.getStockMap().size();
+
+    if (filteredStocks.isEmpty()) {
+      resultStatusLabel.setText("No stocks found");
+    } else {
+      resultStatusLabel.setText("Showing " + filteredStocks.size() + " out of " + totalStocks + " stocks");
+    }
+  }
+
+  private void resetFilters() {
+    searchField.clear();
+    sectorComboBox.setValue(ALL_SECTORS);
+    allButton.setSelected(true);
+    applyFilters();
   }
 }

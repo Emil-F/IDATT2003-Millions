@@ -1,0 +1,71 @@
+.filter-bar {
+    -fx-padding: 6;
+    -fx-hgap: 8;
+    -fx-vgap: 8;
+    -fx-background-color: #1e293b;
+    -fx-border-color: #9CA3AF;
+    -fx-alignment: center-left;
+}
+
+.filter-field {
+    -fx-pref-height: 30px;
+    -fx-background-color: derive(#1e293b, 20%);
+    -fx-border-color: #9CA3AF;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: derive(#bfdcff, -10%);
+}
+
+.filter-search-field {
+    -fx-pref-width: 300px;
+}
+
+.filter-sector-combo {
+    -fx-pref-width: 220px;
+}
+
+.filter-status {
+    -fx-text-fill: derive(#bfdcff, 30%);
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.filter-error {
+    -fx-text-fill: #E57373;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.filter-clear-button,
+.filter-bar .toggle-button {
+    -fx-pref-height: 30px;
+    -fx-background-color: derive(#1e293b, 20%);
+    -fx-border-color: #9CA3AF;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.filter-clear-button:hover,
+.filter-bar .toggle-button:hover {
+    -fx-background-color: derive(#1e293b, 35%);
+}
+
+.filter-bar .toggle-button:selected {
+    -fx-background-color: #244861;
+    -fx-text-fill: #bfdcff;
+    -fx-border-color: #bfdcff;
+}
+
+.filter-sector-combo .list-cell {
+    -fx-text-fill: white;
+    -fx-background-color: transparent;
+}
+
+.filter-sector-combo .list-view .list-cell {
+    -fx-text-fill: white;
+    -fx-background-color: #1e293b;
+}
+
+.filter-sector-combo .list-view .list-cell:hover {
+    -fx-background-color: #244861;
+}
