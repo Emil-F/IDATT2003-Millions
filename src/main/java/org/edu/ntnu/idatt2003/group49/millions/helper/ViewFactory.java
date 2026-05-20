@@ -47,6 +47,7 @@ public class ViewFactory {
     GameSession session = gameController.getActiveSession()
       .orElseThrow(() -> new IllegalStateException("No active game session"));
     TradingPageView tradingPageView = new TradingPageView(
+      session,
       new ExchangeController(session.getExchange()),
       new PlayerController(session.getPlayer())
     );

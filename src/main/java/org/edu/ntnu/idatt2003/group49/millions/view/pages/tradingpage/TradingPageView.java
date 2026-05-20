@@ -3,6 +3,7 @@ package org.edu.ntnu.idatt2003.group49.millions.view.pages.tradingpage;
 import javafx.scene.layout.*;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
+import org.edu.ntnu.idatt2003.group49.millions.model.GameSession;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
@@ -16,17 +17,20 @@ import java.util.Map;
 import java.util.Objects;
 
 public class TradingPageView extends MillionsView implements ExchangeObserver {
+  private final GameSession session;
   private final ExchangeController exchangeController;
   private final TradingTable tradingTable;
   private final StockInfo stockInfo;
   private final TableSelectionModel<Stock> selectionModel;
 
-  public TradingPageView(ExchangeController exchangeController, PlayerController playerController) {
+  public TradingPageView(GameSession session, ExchangeController exchangeController, PlayerController playerController) {
+    this.session = session;
     this.exchangeController = exchangeController;
     this.selectionModel = new TableSelectionModel<>();
     BuySharePopup buyStockPopup = new BuySharePopup(playerController);
     this.tradingTable = new TradingTable(new StocksColumnFactory(exchangeController, playerController, buyStockPopup),  selectionModel);
     this.stockInfo = new StockInfo();
+    stockInfo.setStock(session.getSelectedStock());
 
     getStylesheets().add(Objects.requireNonNull(
       getClass().getResource("/styles/tradingpage.css")
@@ -39,6 +43,7 @@ public class TradingPageView extends MillionsView implements ExchangeObserver {
     selectionModel.selectedItemProperty().addListener((obs, oldStock, newStock) -> {
       stockInfo.setStock(newStock);
       stockInfo.updateStockInfo();
+      session.setSelectedStock(newStock);
       System.out.println("updated from: " + oldStock + " to " + newStock);
     });
 
