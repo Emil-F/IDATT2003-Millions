@@ -1,5 +1,7 @@
 package org.edu.ntnu.idatt2003.group49.millions.controller;
 
+import javafx.scene.Scene;
+import org.edu.ntnu.idatt2003.group49.millions.helper.KeyboardInputHandler;
 import org.edu.ntnu.idatt2003.group49.millions.model.GameSession;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
@@ -20,6 +22,7 @@ import java.util.Optional;
 public class GameController {
   private GameSession activeSession;
   private final MillionsFileReader fileReader;
+  private Scene scene;
 
   /**
    * Creates a game controller with the file reader used to load stock data.
@@ -29,6 +32,10 @@ public class GameController {
    */
   public GameController(MillionsFileReader fileReader) {
     this.fileReader = Objects.requireNonNull(fileReader, "fileReader requires non null");
+  }
+
+  public void setScene(Scene scene) {
+    this.scene = scene;
   }
 
   /**
@@ -53,6 +60,7 @@ public class GameController {
       Player player = new Player(name, startingMoney);
       List<Stock> stocks = fileReader.readStocks(csvPath);
       Exchange exchange = new Exchange("S&P 500", stocks);
+      KeyboardInputHandler keyboardInputHandler = new KeyboardInputHandler(scene, new ExchangeController(exchange));
 
       activeSession = new GameSession(player, exchange);
 

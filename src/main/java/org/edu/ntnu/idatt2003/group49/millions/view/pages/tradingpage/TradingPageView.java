@@ -8,12 +8,14 @@ import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TradingTable;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.StocksColumnFactory;
+import org.edu.ntnu.idatt2003.group49.millions.view.StockObserver;
 import org.edu.ntnu.idatt2003.group49.millions.view.popups.BuySharePopup;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
-public class TradingPageView extends MillionsView {
+public class TradingPageView extends MillionsView implements StockObserver {
   private final ExchangeController exchangeController;
   private final TradingTable tradingTable;
   private final StockInfo stockInfo;
@@ -40,8 +42,7 @@ public class TradingPageView extends MillionsView {
       System.out.println("updated from: " + oldStock + " to " + newStock);
     });
 
-    List<Stock> stocks = exchangeController.getStockMap().values().stream().toList();
-    tradingTable.setItems(stocks);
+    updateTable();
 
     stockInfo.updateStockInfo();
     stockInfo.setMaxHeight(Double.MAX_VALUE);
@@ -84,5 +85,16 @@ public class TradingPageView extends MillionsView {
     VBox.setVgrow(stockInfo, Priority.ALWAYS);
 
     return body;
+  }
+
+  private void updateTable() {
+    List<Stock> stocks = exchangeController.getStockMap().values().stream().toList();
+    tradingTable.setItems(stocks);
+  }
+
+  @Override
+  public void update(Map<String, Stock> stockMap, int week) {
+    stockInfo.updateStockInfo();
+    updateTable();
   }
 }

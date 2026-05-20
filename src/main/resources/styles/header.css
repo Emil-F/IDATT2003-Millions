@@ -74,3 +74,12 @@
     -fx-text-fill: #bfdcff;
     -fx-cursor: hand;
 }
+
+.controls-box {
+    -fx-background-color: derive(#7D7F8C, -10%);
+    -fx-border-color: #9CA3AF transparent;
+    -fx-padding: 5;
+    -fx-alignment: CENTER;
+    -fx-spacing: 5;
+    -fx-font-weight: bold;
+}
