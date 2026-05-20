@@ -40,7 +40,7 @@
 
 
 
-.filter-sector-combo {
+.filter-type-combo {
     -fx-pref-width: 300px;
 }
 
@@ -77,16 +77,20 @@
     -fx-border-color: #bfdcff;
 }
 
-.filter-sector-combo .list-cell {
+.filter-type-combo .list-cell {
     -fx-text-fill: white;
     -fx-background-color: transparent;
 }
 
-.filter-sector-combo .list-view .list-cell {
+.filter-type-combo .list-view .list-cell {
     -fx-text-fill: white;
     -fx-background-color: #1e293b;
 }
 
-.filter-sector-combo .list-view .list-cell:hover {
+.filter-type-combo .list-view .list-cell:hover {
     -fx-background-color: #244861;
+}
+
+.filter-week-field {
+    -fx-pref-width: 90px;
 }

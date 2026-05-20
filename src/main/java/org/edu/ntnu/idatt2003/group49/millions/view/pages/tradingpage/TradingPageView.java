@@ -134,7 +134,7 @@ public class TradingPageView extends MillionsView {
 
     sectorComboBox.setItems(FXCollections.observableArrayList(createSectorOptions()));
     sectorComboBox.setValue(ALL_SECTORS);
-    sectorComboBox.getStyleClass().addAll("filter-field", "filter-sector-combo");
+    sectorComboBox.getStyleClass().addAll("filter-field", "filter-type-combo");
     sectorComboBox.setMaxWidth(Double.MAX_VALUE);
 
     HBox.setHgrow(searchBox, Priority.ALWAYS);

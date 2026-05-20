@@ -25,6 +25,10 @@ public class PlayerPageView extends MillionsView {
             getClass().getResource("/styles/playerpage.css")
     ).toExternalForm());
 
+    getStylesheets().add(Objects.requireNonNull(
+        getClass().getResource("/styles/filterbar.css")
+    ).toExternalForm());
+
     getChildren().add(build());
   }
 

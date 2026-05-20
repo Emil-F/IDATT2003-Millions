@@ -101,4 +101,26 @@
     -fx-border-color: #9CA3AF;
 }
 
+.archive-section .filter-bar {
+    -fx-max-width: Infinity;
+}
+
+.archive-section .filter-week-field {
+    -fx-pref-width: 90px;
+    -fx-max-width: 110px;
+}
+
+.archive-section .filter-type-combo {
+    -fx-pref-width: 150px;
+    -fx-max-width: 180px;
+}
+
+.archive-section .filter-status {
+    -fx-padding: 0 0 0 4;
+}
+
+.archive-section .filter-error {
+    -fx-padding: 0 0 0 4;
+}
+
 
