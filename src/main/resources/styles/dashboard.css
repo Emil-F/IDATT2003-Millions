@@ -4,24 +4,24 @@
 }
 
 .body-left {
-    -fx-padding: 10 0 10 10;
+    -fx-padding: 5 0 5 5;
 }
 
 .body-right {
-    -fx-padding: 10 10 0 10;
+    -fx-padding: 5 5 0 5;
 }
 
-.owned-stocks {
+.owned-shares {
     -fx-alignment: center;
 }
 
-.owned-stocks-title {
+.owned-shares-title {
     -fx-alignment: center;
     -fx-background-color: #1F2937;
     -fx-border-color: #9CA3AF;
 }
 
-.owned-stocks-label {
+.owned-shares-label {
     -fx-padding: 5px;
     -fx-text-fill: white;
     -fx-font-size: 16px;
@@ -34,7 +34,6 @@
 }
 
 .advance-btn {
-    -fx-alignment: right;
     -fx-text-fill: white;
     -fx-font-size: 16px;
     -fx-font-weight: bold;
@@ -46,4 +45,129 @@
     -fx-border-color: #bfdcff;
     -fx-text-fill: #bfdcff;
     -fx-cursor: hand;
+}
+
+.info-bar {
+    -fx-padding: 10;
+    -fx-border-color: #9CA3AF;
+    -fx-background-color: #1e293b;
+}
+
+.value-section {
+}
+
+.name {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-min-width: 100px;
+    -fx-alignment: center;
+    -fx-border-color: #9CA3AF;
+    -fx-padding: 2.5;
+    -fx-background-color: derive(#1e293b, 20%);
+}
+
+.price {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-min-width: 100px;
+    -fx-alignment: center;
+    -fx-border-color: #9CA3AF;
+    -fx-padding: 2.5;
+    -fx-background-color: derive(#1e293b, 20%);
+}
+
+.change {
+    -fx-font-size: 14px;
+    -fx-min-width: 100px;
+    -fx-font-weight: bold;
+    -fx-border-color: #9CA3AF;
+    -fx-alignment: center;
+    -fx-padding: 2.5;
+    -fx-background-color: derive(#1e293b, 20%);
+}
+
+.positive-change {
+    -fx-text-fill: #4CAF50;
+}
+
+.negative-change {
+    -fx-text-fill: #E57373;
+}
+
+.zero-change {
+    -fx-text-fill: #515151;
+}
+
+.market-movers {
+    -fx-spacing: 5;
+    -fx-padding: 5 0;
+}
+
+.market-movers-panel {
+    -fx-spacing: 5;
+    -fx-background-color: #1e293b;
+    -fx-border-color: #9CA3AF;
+}
+
+.market-movers-title {
+    -fx-alignment: center;
+    -fx-background-color: #1F2937;
+    -fx-border-color: #9CA3AF;
+}
+
+.market-movers-title-label {
+    -fx-padding: 5px;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.market-movers-list {
+    -fx-spacing: 4;
+    -fx-padding: 5;
+}
+
+.market-mover-row {
+    -fx-spacing: 8;
+    -fx-padding: 5;
+    -fx-alignment: center-left;
+    -fx-background-color: derive(#1F2937, 5%);
+    -fx-border-color: rgba(156, 163, 175, 0.45);
+}
+
+.market-mover-symbol {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-min-width: 55px;
+}
+
+.market-mover-company {
+    -fx-text-fill: #d1d5db;
+    -fx-font-size: 12px;
+    -fx-min-width: 120px;
+}
+
+.market-mover-change {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-min-width: 70px;
+    -fx-alignment: center-right;
+}
+
+.market-mover-price {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-min-width: 70px;
+    -fx-alignment: center-right;
+}
+
+.market-movers-empty {
+    -fx-text-fill: #9CA3AF;
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+    -fx-padding: 8;
 }

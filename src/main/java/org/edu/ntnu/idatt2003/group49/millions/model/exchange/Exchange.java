@@ -2,14 +2,20 @@ package org.edu.ntnu.idatt2003.group49.millions.model.exchange;
 
 import org.edu.ntnu.idatt2003.group49.millions.model.StockSubject;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.SaleAllocation;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.TransactionFactory;
+import org.edu.ntnu.idatt2003.group49.millions.utils.io.CSVWriter;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.nio.file.Path;
 import java.util.*;
+import java.util.logging.Logger;
 
 public class Exchange extends StockSubject {
+  static Logger logger = Logger.getLogger(Exchange.class.getName());
+
   private final String name;
   private int week = 1;
   private final Map<String, Stock> stockMap;
@@ -33,9 +39,11 @@ public class Exchange extends StockSubject {
             "transactionFactory cannot be null"
     );
 
-    this.stockMap = new HashMap<>();
+    this.stockMap = new LinkedHashMap<>();
     stocks.forEach(stock -> stockMap.put(stock.getSymbol(), stock));
     this.random = new Random();
+
+    CSVWriter.writeStockDataToFile(Path.of("data/stock_data.csv"), stockMap);
   }
 
   public String getName() {
@@ -83,6 +91,7 @@ public class Exchange extends StockSubject {
     Stock stock = getStock(symbol);
     Transaction purchase  = transactionFactory.createPurchase(stock, quantity, getWeek());
     purchase.commit(player);
+    notifyObservers(stockMap, week);
     return purchase;
   }
 
@@ -105,7 +114,28 @@ public class Exchange extends StockSubject {
     return sale;
   }
 
+  public Transaction sell(String symbol, BigDecimal quantityToSell, Player player) {
+    Objects.requireNonNull(symbol, "symbol cannot be null");
+    Objects.requireNonNull(quantityToSell, "quantityToSell cannot be null");
+    Objects.requireNonNull(player, "player cannot be null");
+
+    if (!hasStock(symbol)) {
+      throw new IllegalArgumentException("Cannot sell a share that does not exist");
+    }
+
+    if (quantityToSell.compareTo(BigDecimal.ZERO) <= 0) {
+      throw new IllegalArgumentException("quantityToSell must be greater than zero");
+    }
+
+    List<SaleAllocation> allocations = player.getPortfolio().planSale(symbol, quantityToSell);
+
+    Transaction sale = transactionFactory.createAggregatedSale(allocations, quantityToSell, getWeek());
+    sale.commit(player);
+    return sale;
+  }
+
   public void advance() {
+
     double maxPercentage = 0.11;
 
     stockMap.forEach((symbol, stock) -> {
@@ -119,8 +149,8 @@ public class Exchange extends StockSubject {
             .add(stock.getSalesPrice().multiply(BigDecimal.valueOf(random.nextDouble(maxPercentage))).setScale(2, RoundingMode.HALF_UP)));
       }
     });
-    notifyObservers(stockMap, week);
     week++;
+    notifyObservers(stockMap, week);
   }
 
   public List<Stock> getGainers(int limit) {
@@ -129,10 +159,12 @@ public class Exchange extends StockSubject {
     }
 
     List<Stock> gainerList = stockMap.values().stream()
-            .filter(stock -> stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) > 0)
-            .sorted(Comparator.comparing(Stock::getLatestPriceChange).reversed())
-            .limit(limit)
-            .toList();
+        .filter(stock -> stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) > 0)
+        .sorted(Comparator.comparing(
+            (Stock stock) -> stock.getChangeInWeekRange(2)
+        ).reversed())
+        .limit(limit)
+        .toList();
 
     if (limit > gainerList.size()) {
       throw new IllegalArgumentException("limit cannot be greater than gainerList size");
@@ -147,13 +179,15 @@ public class Exchange extends StockSubject {
     }
 
     List<Stock> loserList = stockMap.values().stream()
-            .filter(stock -> stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) < 0)
-            .sorted(Comparator.comparing(Stock::getLatestPriceChange))
-            .limit(limit)
-            .toList();
+        .filter(stock -> stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) < 0)
+        .sorted(Comparator.comparing(
+            (Stock stock) -> stock.getChangeInWeekRange(2)
+        ))
+        .limit(limit)
+        .toList();
 
     if (limit > loserList.size()) {
-      throw new IllegalArgumentException("limit cannot be greater than gainerList size");
+      throw new IllegalArgumentException("limit cannot be greater than loserList size");
     }
 
     return loserList;

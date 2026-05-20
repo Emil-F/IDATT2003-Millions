@@ -24,12 +24,23 @@ public class Player {
     this.transactionArchive = new TransactionArchive();
   }
 
+  @Override
+  public String toString() {
+    return "Player [name=" + name +
+      ", startingMoney=" + startingMoney +
+      ", money=" + money + "]";
+  }
+
   public String getName() {
     return name;
   }
 
   public BigDecimal getMoney() {
     return money;
+  }
+
+  public BigDecimal getStartingMoney() {
+    return startingMoney;
   }
 
   public Status getStatus() {
@@ -81,7 +92,7 @@ public class Player {
   }
 
   public BigDecimal getNetWorth() {
-    return money.add(portfolio.getNetWorth());
+    return money.add(portfolio.getValue());
   }
 }
 

@@ -2,15 +2,18 @@ package org.edu.ntnu.idatt2003.group49.millions.controller;
 
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Request;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.CSVWriter;
 
-import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
 
 public class ExchangeController {
+  static Logger logger = Logger.getLogger(ExchangeController.class.getName());
+
   private final Exchange exchange;
 
   public ExchangeController(Exchange exchange) {
@@ -18,8 +21,8 @@ public class ExchangeController {
   }
 
   public void advance() {
-    System.out.println("Advance clicked");
     exchange.advance();
+    logger.info("Advanced to week " + exchange.getWeek());
 
     CSVWriter.appendStockPricesToFile(Path.of("data/stock_data.csv"), getStockMap());
   }
@@ -31,4 +34,45 @@ public class ExchangeController {
   public List<BigDecimal> getStockPrices(String symbol) {
     return exchange.getStock(symbol).getHistoricalPrices();
   }
+
+  public Stock getStock(String symbol) {
+    return exchange.getStock(symbol);
+  }
+
+  public void buy(Request request) {
+    exchange.buy(request.symbol(), request.quantity(), request.player());
+  }
+
+  public void sell(Request request) {
+    exchange.sell(request.symbol(), request.quantity(), request.player());
+  }
+
+  public int getWeek() {
+    return exchange.getWeek();
+  }
+
+  public List<Stock> getGainers(int limit) {
+    if (limit <= 0) {
+      return List.of();
+    }
+
+    int availableGainers = (int) exchange.getStockMap().values().stream()
+        .filter(stock -> stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) > 0)
+        .count();
+
+    return exchange.getGainers(Math.min(limit, availableGainers));
+  }
+
+  public List<Stock> getLosers(int limit) {
+    if (limit <= 0) {
+      return List.of();
+    }
+
+    int availableLosers = (int) exchange.getStockMap().values().stream()
+        .filter(stock -> stock.getLatestPriceChange().compareTo(BigDecimal.ZERO) < 0)
+        .count();
+
+    return exchange.getLosers(Math.min(limit, availableLosers));
+  }
+
 }

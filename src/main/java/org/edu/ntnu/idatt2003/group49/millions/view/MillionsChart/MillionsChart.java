@@ -1,10 +1,8 @@
-package org.edu.ntnu.idatt2003.group49.millions.view.components.MillionsChart;
+package org.edu.ntnu.idatt2003.group49.millions.view.MillionsChart;
 
 import javafx.geometry.Side;
 import javafx.scene.chart.*;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -22,107 +20,43 @@ public class MillionsChart extends MillionsView {
   private AreaChart<Number, Number> chart;
   private final XYChart.Series<Number, Number> series;
   private NumberAxis xAxis;
+  private NumberAxis yAxis;
   private ChartMode chartMode = ChartMode.MAX;
 
-  private String name;
-  private BigDecimal value;
-  private BigDecimal change;
-
-  private Label nameLabel;
-  private Label valueLabel;
-  private Label changeLabel;
+  private double xStartPos = 1;
 
   private List<Button> filterButtons;
 
-  public MillionsChart(String name, BigDecimal value, BigDecimal change) {
+  public MillionsChart() {
     getStylesheets().add(Objects.requireNonNull(
       getClass().getResource("/styles/chart.css")
     ).toExternalForm());
 
     this.series = new XYChart.Series<>();
-    this.name = name;
-    this.value = value;
-    this.change = change;
 
     getChildren().add(build());
   }
 
   @Override
   protected Pane build() {
-    return createChartContainer();
-  }
-
-  private VBox createChartContainer() {
-    VBox chartContainer = new VBox();
+    VBox chartContainer = new VBox(filters(), createChart());
     chartContainer.getStyleClass().add("chart-container");
-    chartContainer.getChildren().addAll(
-      createInfoBar(),
-      filters(),
-      createChart()
-    );
 
     return chartContainer;
   }
 
-  private BorderPane createInfoBar() {
-    nameLabel = new Label(name);
-    valueLabel = new Label(value.toString());
-    changeLabel = new Label(change.toString() + "%");
-
-    nameLabel.getStyleClass().add("name");
-    valueLabel.getStyleClass().add("price");
-    changeLabel.getStyleClass().add("change");
-
-    updateChange();
-
-    HBox valueSection = new HBox();
-    valueSection.getStyleClass().add("value-section");
-    valueSection.getChildren().addAll(
-      valueLabel,
-      changeLabel
-    );
-
-    BorderPane infoBar = new BorderPane();
-    infoBar.getStyleClass().add("info-bar");
-    infoBar.setLeft(nameLabel);
-    infoBar.setRight(valueSection);
-
-    return infoBar;
+  public void setXStartPos(double x) {
+    xStartPos = x;
   }
 
-  public void updateInfoBar(String name, BigDecimal value, BigDecimal change) {
-    this.name = name;
-    this.value = value;
-    this.change = change;
-
-    nameLabel.setText(name);
-    valueLabel.setText(value.toString());
-    changeLabel.setText(change + "%");
-
-    updateChange();
-  }
-
-  private void updateChange() {
-    changeLabel.getStyleClass().removeAll("positive-change", "negative-change", "zero-change");
-
-    if (change.signum() > 0) {
-      changeLabel.setText("+" + change + "%");
-      changeLabel.getStyleClass().add("positive-change");
-    }
-    else if (change.signum() < 0) {
-      changeLabel.setText(change + "%");
-      changeLabel.getStyleClass().add("negative-change");
-    }
-    else {
-      changeLabel.setText(change + "%");
-      changeLabel.getStyleClass().add("zero-change");
-    }
+  public AreaChart<Number, Number> getChart() {
+    return chart;
   }
 
   private AreaChart<Number, Number> createChart() {
-    this.xAxis = new NumberAxis(0, 1, 1);
+    this.xAxis = new NumberAxis(1, 2, 1);
 
-    NumberAxis yAxis = new NumberAxis();
+    this.yAxis = new NumberAxis();
     yAxis.setSide(Side.RIGHT);
 
     yAxis.setTickLabelFormatter(new StringConverter<Number>() {
@@ -139,10 +73,14 @@ public class MillionsChart extends MillionsView {
 
     this.chart = new AreaChart<>(xAxis, yAxis);
     chart.setAnimated(false);
+    xAxis.setAnimated(false);
+    yAxis.setAnimated(false);
     chart.setCreateSymbols(false);
     chart.setLegendVisible(false);
 
     chart.getData().add(series);
+
+    updateChartBasedOnMode();
 
     return chart;
   }
@@ -162,7 +100,80 @@ public class MillionsChart extends MillionsView {
     this.series.getData().clear();
   }
 
-  private void updateChartBasedOnMode() {
+  public void updateYAxis(BigDecimal highestPrice, BigDecimal lowestPrice) {
+    yAxis.setAutoRanging(false);
+
+    double high = highestPrice.doubleValue();
+    double low = lowestPrice.doubleValue();
+
+    // Do not allow negative input values to affect the axis
+    high = Math.max(0, high);
+    low = Math.max(0, low);
+
+    double range = high - low;
+
+    if (range == 0) {
+      double padding = Math.abs(high) * 0.05;
+
+      if (padding == 0) {
+        padding = 0.01;
+      }
+
+      low = Math.max(0, high - padding);
+      high = high + padding;
+      range = high - low;
+    }
+
+    double padding = range * 0.05;
+
+    double rawLowerBound = low - padding;
+    double rawUpperBound = high + padding;
+
+    double tickUnit = calculateRoundTickUnit(rawUpperBound - rawLowerBound, 5);
+
+    double lowerBound = Math.floor(rawLowerBound / tickUnit) * tickUnit;
+    double upperBound = Math.ceil(rawUpperBound / tickUnit) * tickUnit;
+
+    // Prevent negative y-axis
+    lowerBound = Math.max(0, lowerBound);
+
+    // Safety: avoid lower == upper
+    if (upperBound <= lowerBound) {
+      upperBound = lowerBound + tickUnit;
+    }
+
+    yAxis.setLowerBound(lowerBound);
+    yAxis.setUpperBound(upperBound);
+    yAxis.setTickUnit(tickUnit);
+  }
+
+  private double calculateRoundTickUnit(double range, int targetTickCount) {
+    if (range <= 0 || Double.isNaN(range) || Double.isInfinite(range)) {
+      return 1;
+    }
+
+    double roughTickUnit = range / targetTickCount;
+
+    double exponent = Math.floor(Math.log10(roughTickUnit));
+    double base = Math.pow(10, exponent);
+    double fraction = roughTickUnit / base;
+
+    double niceFraction;
+
+    if (fraction <= 1) {
+      niceFraction = 1;
+    } else if (fraction <= 2) {
+      niceFraction = 2;
+    } else if (fraction <= 5) {
+      niceFraction = 5;
+    } else {
+      niceFraction = 10;
+    }
+
+    return niceFraction * base;
+  }
+
+  public void updateChartBasedOnMode() {
     switch (chartMode) {
       case ONE_MONTH -> {
         if (this.xAxis.getUpperBound() > TimeConstants.ONE_MONTH_IN_WEEKS) {
@@ -189,7 +200,7 @@ public class MillionsChart extends MillionsView {
         xAxis.setTickUnit(Math.round((double) TimeConstants.ONE_YEAR_IN_WEEKS / 10));
       }
       case MAX -> {
-        xAxis.setLowerBound(0);
+        xAxis.setLowerBound(xStartPos);
         if (xAxis.getUpperBound() >= TimeConstants.THREE_MONTHS_IN_WEEKS) {
           xAxis.setTickUnit(Math.round(xAxis.getUpperBound() / 10));
         }

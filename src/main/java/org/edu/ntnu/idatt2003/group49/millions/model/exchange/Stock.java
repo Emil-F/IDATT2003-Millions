@@ -1,7 +1,8 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.exchange;
 
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
+
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -9,25 +10,43 @@ import java.util.Objects;
 
 /**
  * Represents a stock.
- * A stock has a unique symbol, company name and price history.
- * The most recent price in history is the current sales price
+ * A stock has a unique symbol, company name, sector and price history.
+ * The most recent price in history is the current sales price.
+ * If no sector is provided, the stock uses "-" as its sector.
  */
 public class Stock {
   private final String symbol;
   private final String company;
   private final List<BigDecimal> prices;
+  private final String sector;
 
   /**
    * Constructs a Stock object with a specified symbol, company name,
-   * and initial sales price.
+   * and initial sales price. The sector is set to "-".
    *
-   * @param symbol      the unique symbol representing the stock (cannot be null or blank)
-   * @param company     the company name (cannot be null or blank)
-   * @param salesPrice  the initial sales price (cannot be null)
-   * @throws NullPointerException     if any of the parameters are null
+   * @param symbol the unique symbol representing the stock (cannot be null or blank)
+   * @param company the company name (cannot be null or blank)
+   * @param salesPrice the initial sales price (cannot be null)
+   * @throws NullPointerException if symbol, company or salesPrice is null
    * @throws IllegalArgumentException if symbol or company is blank
    */
+
   public Stock(String symbol, String company, BigDecimal salesPrice) {
+    this(symbol, company, salesPrice, "-");
+  }
+
+  /**
+   * Constructs a Stock object with a specified symbol, company name,
+   * initial sales price and sector.
+   *
+   * @param symbol the unique symbol representing the stock (cannot be null or blank)
+   * @param company the company name (cannot be null or blank)
+   * @param salesPrice the initial sales price (cannot be null)
+   * @param sector the stock sector; set to "-" if null or blank
+   * @throws NullPointerException if symbol, company or salesPrice is null
+   * @throws IllegalArgumentException if symbol or company is blank
+   */
+  public Stock(String symbol, String company, BigDecimal salesPrice, String sector) {
     this.symbol = Objects.requireNonNull(symbol, "symbol cannot be null");
     this.company = Objects.requireNonNull(company, "company cannot be null");
     this.prices = new ArrayList<>();
@@ -39,6 +58,12 @@ public class Stock {
     if (company.isBlank()) {
       throw new IllegalArgumentException("Company cannot be blank");
     }
+
+    if (sector == null || sector.isBlank()) {
+      this.sector = "-";
+    } else {
+      this.sector = sector.trim();
+    }
   }
   /**
    * Returns a string representation of the stock.
@@ -47,7 +72,10 @@ public class Stock {
    */
   @Override
   public String toString() {
-    return "Stock [symbol=" + symbol + ", company=" + company + ", prices=" + getSalesPrice() + "]";
+    return "Stock [symbol=" + symbol +
+      ", company=" + company +
+      ", prices=" + getSalesPrice() +
+      ", change=" + getCurrentChange() + "]";
   }
 
   /**
@@ -68,6 +96,10 @@ public class Stock {
     return company;
   }
 
+  public String getSector() {
+    return sector;
+  }
+
   /**
    * Returns the most recent sales price of the stock.
    *
@@ -76,6 +108,10 @@ public class Stock {
 
   public BigDecimal getSalesPrice() {
     return prices.getLast();
+  }
+
+  public List<BigDecimal> getPrices() {
+    return prices;
   }
 
   /**
@@ -141,7 +177,7 @@ public class Stock {
   }
 
   // TODO: make tests for this
-  public BigDecimal getPriceChangeInPercentInWeekRange(int weekRange) {
+  public BigDecimal getChangeInWeekRange(int weekRange) {
     if (weekRange < 0) {
       throw new IllegalArgumentException("weekRange cannot be less than 0");
     }
@@ -150,27 +186,19 @@ public class Stock {
 
     if (prices.size() > weekRange) {
       BigDecimal startPrice = prices.get(prices.size() - weekRange);
-      return calculatePriceChange(startPrice, currentPrice);
+      return ChangeCalculator.calculatePercentageChange(startPrice, currentPrice);
     }
 
     BigDecimal startPrice = prices.getFirst();
 
-    return calculatePriceChange(startPrice, currentPrice);
+    return ChangeCalculator.calculatePercentageChange(startPrice, currentPrice);
   }
 
   // TODO: make test for this
-  public BigDecimal getPriceChangeInPercent() {
-    return calculatePriceChange(
+  public BigDecimal getCurrentChange() {
+    return ChangeCalculator.calculatePercentageChange(
       prices.getFirst(),
       prices.getLast()
     );
-  }
-
-  // TODO: make tests for this
-  public BigDecimal calculatePriceChange(BigDecimal startPrice, BigDecimal currentPrice) {
-    return (currentPrice.subtract(startPrice))
-      .divide(startPrice, 4, RoundingMode.HALF_UP)
-      .multiply(new BigDecimal("100"))
-      .setScale(2, RoundingMode.HALF_UP);
   }
 }

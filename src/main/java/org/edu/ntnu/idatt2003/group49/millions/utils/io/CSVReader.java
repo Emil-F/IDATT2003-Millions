@@ -59,11 +59,26 @@ public class CSVReader {
     List<String[]> data = readCSV(path);
     List<Stock> stocks = new ArrayList<>();
     for (String[] stocksArray : data) {
-      String symbol = stocksArray[0];
-      String company = stocksArray[1];
-      String price = stocksArray[2];
+      if (stocksArray.length < 3) {
+        logger.warning("Skipping row because it has fewer than 3 columns");
+        continue;
+      }
 
-      stocks.add(new Stock(symbol, company, new BigDecimal(price)));
+      String symbol = stocksArray[0].trim();
+      String company = stocksArray[1].trim();
+      String price = stocksArray[2].trim();
+      String sector = "-";
+
+      if (stocksArray.length >= 4) {
+        sector = stocksArray[3].trim();
+      }
+
+      try {
+        stocks.add(new Stock(symbol, company, new BigDecimal(price), sector));
+      } catch (NumberFormatException e) {
+        logger.warning("Invalid price for stock " + symbol + ": " + price);
+      }
+
     }
     return stocks;
   }
