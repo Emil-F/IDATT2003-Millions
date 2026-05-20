@@ -49,6 +49,8 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
     HBox topSection = new HBox(createTitle(), navbar, createUserSection());
     topSection.getStyleClass().add("header");
 
+    topSection.setSpacing(10);
+
     HBox.setHgrow(navbar, Priority.ALWAYS);
     return new VBox(topSection, createControls());
   }
@@ -64,6 +66,7 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
 
     VBox titleContainer = new VBox(title, rect);
     titleContainer.getStyleClass().add("title-container");
+    titleContainer.setOnMouseClicked(e -> navigator.goToDashboard());
 
     return titleContainer;
   }
@@ -109,7 +112,10 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
   }
 
   private HBox createControls() {
-    Button advanceButton = createNavButton("Advance");
+    Button advanceButton = createNavButton("Press SPACE to Advance");
+    advanceButton.getStyleClass().removeAll();
+    advanceButton.getStyleClass().add("advance-btn");
+    advanceButton.setOnAction(e -> exchangeController.advance());
 
     HBox controls = new HBox(advanceButton);
     controls.getStyleClass().add("controls-box");

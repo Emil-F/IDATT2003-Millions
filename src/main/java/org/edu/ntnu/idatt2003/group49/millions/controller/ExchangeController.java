@@ -74,5 +74,4 @@ public class ExchangeController {
 
     return exchange.getLosers(Math.min(limit, availableLosers));
   }
-
 }
