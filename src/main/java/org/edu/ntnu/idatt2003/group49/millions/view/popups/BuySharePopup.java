@@ -11,6 +11,7 @@ import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Request;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -155,7 +156,10 @@ public class BuySharePopup extends Popup {
 
     try {
       BigDecimal quantity = new BigDecimal(quantityField.getText());
-      BigDecimal total = new PurchaseCalculator(new Share(stock, quantity, stock.getSalesPrice())).calculateTotal();
+      BigDecimal total = new PurchaseCalculator(new Share(stock, quantity, stock.getSalesPrice()))
+        .calculateTotal()
+        .setScale(2, RoundingMode.HALF_UP);
+
       totalLabel.setText("$" + total.toEngineeringString());
 
       if (quantity.signum() <= 0) {

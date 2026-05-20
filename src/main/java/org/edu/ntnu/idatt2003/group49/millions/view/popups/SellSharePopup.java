@@ -11,6 +11,7 @@ import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Request;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -69,6 +70,8 @@ public class SellSharePopup extends Popup {
     inputBox.getStyleClass().add("input-box");
     totalBox.getStyleClass().add("purchase-box");
     buyBox.getStyleClass().add("buy-box");
+
+    infoBox.setSpacing(5);
 
     infoBox.setMaxWidth(Double.MAX_VALUE);
     spacerBox.setMaxHeight(Double.MAX_VALUE);
@@ -159,7 +162,11 @@ public class SellSharePopup extends Popup {
 
     try {
       BigDecimal quantity = new BigDecimal(quantityField.getText());
-      BigDecimal total = new SaleCalculator(new Share(share.getStock(), quantity, share.getStock().getSalesPrice())).calculateTotal();
+      BigDecimal total = new SaleCalculator(
+        new Share(share.getStock(), quantity, share.getStock().getSalesPrice()))
+        .calculateTotal()
+        .setScale(2, RoundingMode.HALF_UP);
+
       totalLabel.setText("$" + total.toEngineeringString());
 
       if (quantity.signum() <= 0) {

@@ -112,13 +112,19 @@ public class DashboardView extends MillionsView implements StockObserver {
     valueLabel.getStyleClass().add("price");
     changeLabel.getStyleClass().add("change");
 
+    valueLabel.setMaxHeight(Double.MAX_VALUE);
+    changeLabel.setMaxHeight(Double.MAX_VALUE);
+
     MillionsStyler.updateChangeStyle(playerController.getPortfolioChange().doubleValue(), changeLabel);
 
     HBox valueSection = new HBox(valueLabel, changeLabel);
     valueSection.getStyleClass().add("value-section");
 
+    valueSection.setMaxHeight(Double.MAX_VALUE);
+
     HBox infoBar = new HBox(nameLabel, valueSection);
     infoBar.getStyleClass().add("info-bar");
+    infoBar.setSpacing(5);
 
     nameLabel.setMaxWidth(Double.MAX_VALUE);
 

@@ -1,4 +1,4 @@
-.buy-popup {
+.popup {
     -fx-text-fill: white;
     -fx-border-color: #9CA3AF;
     -fx-background-color: #1E293B;
@@ -83,6 +83,7 @@
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-padding: 5;
+    -fx-alignment: CENTER_LEFT;
 }
 
 .total-box {
