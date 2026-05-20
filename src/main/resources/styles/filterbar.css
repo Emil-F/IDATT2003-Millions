@@ -1,9 +1,12 @@
 .filter-bar {
-    -fx-padding: 6;
-    -fx-hgap: 8;
-    -fx-vgap: 8;
+    -fx-padding: 8;
+    -fx-spacing: 8;
     -fx-background-color: #1e293b;
     -fx-border-color: #9CA3AF;
+}
+
+.filter-row {
+    -fx-spacing: 12;
     -fx-alignment: center-left;
 }
 
@@ -16,11 +19,29 @@
 }
 
 .filter-search-field {
-    -fx-pref-width: 300px;
+    -fx-pref-width: 420px;
+    -fx-padding: 0 34 0 12;
 }
 
+.filter-search-clear-button {
+    -fx-min-width: 24px;
+    -fx-pref-width: 24px;
+    -fx-max-width: 24px;
+    -fx-min-height: 24px;
+    -fx-pref-height: 24px;
+    -fx-max-height: 24px;
+    -fx-background-color: transparent;
+    -fx-text-fill: #bfdcff;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 0;
+    -fx-translate-x: -8;
+}
+
+
+
 .filter-sector-combo {
-    -fx-pref-width: 220px;
+    -fx-pref-width: 300px;
 }
 
 .filter-status {
