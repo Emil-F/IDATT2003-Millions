@@ -1,8 +1,11 @@
 package org.edu.ntnu.idatt2003.group49.millions.controller;
 
+import org.edu.ntnu.idatt2003.group49.millions.controller.filters.TransactionFilterValues;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Status;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Purchase;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Sale;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 
 import java.math.BigDecimal;
@@ -71,4 +74,46 @@ public class PlayerController {
   public List<Transaction> getTransactions() {
     return player.getTransactionArchive().getAllTransactions();
   }
+
+  public List<Transaction> filterTransactions(String searchText, TransactionFilterValues typeFilter, Integer week) {
+    String normalizedSearch = normalizeText(searchText);
+
+    return player.getTransactionArchive().getAllTransactions().stream()
+        .filter(transaction -> matchesSearch(transaction, normalizedSearch))
+        .filter(transaction -> matchesTypeFilter(transaction, typeFilter))
+        .filter(transaction -> matchesWeek(transaction, week))
+        .toList();
+  }
+
+  private String normalizeText(String text) {
+    if (text == null) {
+      return "";
+    }
+
+    return text.trim().toLowerCase();
+  }
+
+  private boolean matchesSearch(Transaction transaction, String searchText) {
+    return searchText.isEmpty()
+        || transaction.getShare().getStock().getSymbol().toLowerCase().contains(searchText)
+        || transaction.getShare().getStock().getCompany().toLowerCase().contains(searchText);
+  }
+
+  private boolean matchesTypeFilter(Transaction transaction, TransactionFilterValues typeFilter) {
+    if (typeFilter == null) {
+      return true;
+    }
+
+    return switch (typeFilter) {
+      case ALL -> true;
+      case PURCHASES -> transaction instanceof Purchase;
+      case SALES -> transaction instanceof Sale;
+    };
+  }
+
+  private boolean matchesWeek(Transaction transaction, Integer week) {
+    return week == null || transaction.getWeek() == week;
+  }
+
+
 }

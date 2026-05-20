@@ -1,5 +1,6 @@
 package org.edu.ntnu.idatt2003.group49.millions.controller;
 
+import org.edu.ntnu.idatt2003.group49.millions.controller.filters.StockFilterValues;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.PurchaseRequest;
