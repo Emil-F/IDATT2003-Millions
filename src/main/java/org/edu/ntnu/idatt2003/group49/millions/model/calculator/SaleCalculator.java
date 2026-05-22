@@ -58,4 +58,9 @@ public class SaleCalculator implements TransactionCalculator {
             .subtract(calculateCommission())
             .subtract(calculateTax());
   }
+
+  @Override
+  public BigDecimal calculateUnitPrice() {
+    return salesPrice;
+  }
 }

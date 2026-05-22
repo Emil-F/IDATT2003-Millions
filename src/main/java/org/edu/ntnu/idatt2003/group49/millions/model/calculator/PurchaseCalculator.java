@@ -63,4 +63,9 @@ public class PurchaseCalculator implements TransactionCalculator {
             .add(calculateCommission())
                     .add(calculateTax());
   }
+
+  @Override
+  public BigDecimal calculateUnitPrice() {
+    return purchasePrice;
+  }
 }
