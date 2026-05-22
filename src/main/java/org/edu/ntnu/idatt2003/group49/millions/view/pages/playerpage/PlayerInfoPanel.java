@@ -13,9 +13,13 @@ import java.util.Objects;
 
 public class PlayerInfoPanel extends MillionsView {
   private final PlayerController playerController;
+  private final Label nameValue = new Label("-");
+  private final Label cashValue = new Label("-");
+  private final Label portfolioValue = new Label("-");
+  private final Label netWorthValue = new Label("-");
+  private final Label statusValue = new Label("-");
 
   public PlayerInfoPanel(PlayerController playerController) {
-
     this.playerController = Objects.requireNonNull(playerController, "playerController cannot be null");
 
     getChildren().add(build());
@@ -28,12 +32,14 @@ public class PlayerInfoPanel extends MillionsView {
 
     panel.getChildren().addAll(
         createTitle(),
-        createInfoRow("Name", playerController.getName()),
-        createInfoRow("Cash", "$" + playerController.getMoney()),
-        createInfoRow("Portfolio", "$" + playerController.getPortfolioValue()),
-        createInfoRow("Net Worth", "$" + playerController.getNetWorth()),
-        createInfoRow("Status", playerController.getStatus().toString())
+        createInfoRow("Name", nameValue),
+        createInfoRow("Cash", cashValue),
+        createInfoRow("Portfolio", portfolioValue ),
+        createInfoRow("Net Worth", netWorthValue  ),
+        createInfoRow("Status", statusValue)
     );
+
+    updateInfo();
 
     return panel;
   }
@@ -46,21 +52,28 @@ public class PlayerInfoPanel extends MillionsView {
     return title;
   }
 
-  private HBox createInfoRow(String labelText, String valueText) {
+  private HBox createInfoRow(String labelText, Label valueLabel) {
     HBox row = new HBox();
     row.getStyleClass().add("info-row");
 
     Label label = new Label(labelText);
     label.getStyleClass().add("info-label");
 
-    Label value = new Label(valueText);
-    value.getStyleClass().add("info-value");
-    value.setMaxWidth(Double.MAX_VALUE);
+    valueLabel.getStyleClass().add("info-value");
+    valueLabel.setMaxWidth(Double.MAX_VALUE);
 
-    HBox.setHgrow(value, Priority.ALWAYS);
+    HBox.setHgrow(valueLabel, Priority.ALWAYS);
 
-    row.getChildren().addAll(label, value);
+    row.getChildren().addAll(label, valueLabel);
     return row;
+  }
+
+  public void updateInfo() {
+    nameValue.setText(playerController.getName());
+    cashValue.setText("$" + playerController.getMoney());
+    portfolioValue.setText("$" + playerController.getPortfolioValue());
+    netWorthValue.setText("$" + playerController.getNetWorth());
+    statusValue.setText(playerController.getStatus().toString());
   }
 
 }

@@ -22,7 +22,7 @@ class SaleCalculatorTest {
   @BeforeEach
   void setUp() {
     stock         = new Stock("APPL", "Apple", new BigDecimal("260"));
-    purchasePrice = new BigDecimal("260");
+    purchasePrice = new BigDecimal("200");
     quantity      = new BigDecimal("50");
     salesPrice    = stock.getSalesPrice();
 
@@ -113,5 +113,19 @@ class SaleCalculatorTest {
     BigDecimal expectedTax = new BigDecimal("0.30").multiply(expectedGain);
 
     assertEquals(0, expectedTax.compareTo(calculator.calculateTax()));
+  }
+
+  @Test
+  void calculateTax_ReturnsZeroWhenSaleHasLoss() {
+    Stock losingStock = new Stock("LOSS", "Loss", new BigDecimal("100"));
+    Share losingShare = new Share(
+        losingStock,
+        new BigDecimal("10"),
+        new BigDecimal("200")
+    );
+
+    TransactionCalculator calculator = new SaleCalculator(losingShare);
+
+    assertEquals(BigDecimal.ZERO, calculator.calculateTax());
   }
 }

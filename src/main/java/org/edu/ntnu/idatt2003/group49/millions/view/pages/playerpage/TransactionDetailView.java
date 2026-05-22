@@ -83,6 +83,9 @@ public class TransactionDetailView extends MillionsView {
       valueTitleLabel.setText("Value");
       totalTitleLabel.setText("Total");
 
+      gainLossRow.setVisible(false);
+      gainLossRow.setManaged(false);
+
       typeLabel.setText("-");
       weekValue.setText("-");
       companyLabel.setText("-");

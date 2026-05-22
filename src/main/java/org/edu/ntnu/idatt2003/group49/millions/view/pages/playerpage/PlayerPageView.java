@@ -1,21 +1,23 @@
 package org.edu.ntnu.idatt2003.group49.millions.view.pages.playerpage;
 
-import javafx.geometry.Pos;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import javafx.scene.control.Label;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
+import org.edu.ntnu.idatt2003.group49.millions.view.ExchangeObserver;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 
+import java.util.Map;
 import java.util.Objects;
 
-public class PlayerPageView extends MillionsView {
+public class PlayerPageView extends MillionsView implements ExchangeObserver {
   private final PlayerController playerController;
   private final TableSelectionModel<Transaction> selectionModel;
+  private PlayerInfoPanel playerInfoPanel;
 
   public PlayerPageView(PlayerController playerController, TableSelectionModel<Transaction> selectionModel)  {
     this.playerController = Objects.requireNonNull(playerController, "playerController cannot be null");
@@ -58,10 +60,15 @@ public class PlayerPageView extends MillionsView {
     sidePanel.setPrefWidth(360);
     sidePanel.setMaxWidth(420);
 
-    PlayerInfoPanel playerInfoPanel = new PlayerInfoPanel(playerController);
+    playerInfoPanel = new PlayerInfoPanel(playerController);
     TransactionDetailView transactionDetailView = new TransactionDetailView(selectionModel);
 
     sidePanel.getChildren().addAll(playerInfoPanel, transactionDetailView);
     return sidePanel;
+  }
+
+  @Override
+  public void update(Map<String, Stock> stockMap, int week) {
+    playerInfoPanel.updateInfo();
   }
 }
