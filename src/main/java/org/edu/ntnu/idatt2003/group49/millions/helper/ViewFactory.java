@@ -6,7 +6,6 @@ import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.model.GameSession;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
-import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.HeaderView;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.dashboard.DashboardView;
@@ -27,7 +26,9 @@ public class ViewFactory {
   public HeaderView createHeaderView() {
     GameSession session = gameController.getActiveSession()
             .orElseThrow(() -> new IllegalStateException("No active game session"));
-    return new HeaderView(navigator, session.getPlayer());
+    HeaderView headerView = new HeaderView(new ExchangeController(session.getExchange()), navigator, session.getPlayer());
+    session.getExchange().addObserver(headerView);
+    return headerView;
   }
 
   public DashboardView createDashboardView() {
@@ -39,15 +40,19 @@ public class ViewFactory {
   }
 
   public LandingPageView createLandingPageView() {
-    LandingPageView landingpage = new LandingPageView(navigator, gameController);
-
-    return landingpage;
+    return new LandingPageView(navigator, gameController);
   }
 
   public TradingPageView createTradingPageView() {
     GameSession session = gameController.getActiveSession()
       .orElseThrow(() -> new IllegalStateException("No active game session"));
-    return new TradingPageView(new ExchangeController(session.getExchange()), new PlayerController(session.getPlayer()));
+    TradingPageView tradingPageView = new TradingPageView(
+      session,
+      new ExchangeController(session.getExchange()),
+      new PlayerController(session.getPlayer())
+    );
+    session.getExchange().addObserver(tradingPageView);
+    return tradingPageView;
   }
 
   public PlayerPageView createPlayerPageView() {

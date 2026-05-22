@@ -27,7 +27,7 @@ public class StockInfo extends MillionsView {
 
   public StockInfo() {
     this.chart = new MillionsChart();
-    this.stock = new Stock("Milli", "Millions", new BigDecimal("6767"));
+    this.stock = new Stock("-", "-", BigDecimal.valueOf(100));
 
     getStylesheets().add(Objects.requireNonNull(
       getClass().getResource("/styles/tradingpage.css")

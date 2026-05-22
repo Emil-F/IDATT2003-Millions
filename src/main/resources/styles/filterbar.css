@@ -40,7 +40,7 @@
 
 
 
-.filter-type-combo {
+.filter-combo {
     -fx-pref-width: 300px;
 }
 
@@ -77,17 +77,17 @@
     -fx-border-color: #bfdcff;
 }
 
-.filter-type-combo .list-cell {
+.filter-combo .list-cell {
     -fx-text-fill: white;
     -fx-background-color: transparent;
 }
 
-.filter-type-combo .list-view .list-cell {
+.filter-combo .list-view .list-cell {
     -fx-text-fill: white;
     -fx-background-color: #1e293b;
 }
 
-.filter-type-combo .list-view .list-cell:hover {
+.filter-combo .list-view .list-cell:hover {
     -fx-background-color: #244861;
 }
 

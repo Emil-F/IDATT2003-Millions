@@ -1,27 +1,42 @@
 package org.edu.ntnu.idatt2003.group49.millions.view.pages;
 
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.*;
 
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
+import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
+import org.edu.ntnu.idatt2003.group49.millions.view.ExchangeObserver;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 
+import java.math.RoundingMode;
+import java.util.HashSet;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
-public class HeaderView extends MillionsView {
+public class HeaderView extends MillionsView implements ExchangeObserver {
+  private final ExchangeController exchangeController;
   private final Navigator navigator;
   private final Player player;
 
-  public HeaderView(Navigator navigator, Player player) {
+  private final Label playerMoneyLabel = new Label("0");
+
+  public HeaderView(ExchangeController exchangeController, Navigator navigator, Player player) {
+    this.exchangeController = exchangeController;
     this.navigator = navigator;
     this.player = player;
+
     getStylesheets().add(Objects.requireNonNull(
       getClass().getResource("/styles/header.css")
     ).toExternalForm());
@@ -30,25 +45,17 @@ public class HeaderView extends MillionsView {
 
   @Override
   protected Pane build() {
-    VBox body = new VBox();
-    BorderPane topSection = new BorderPane();
+    HBox navbar = createNavBar();
+    HBox topSection = new HBox(createTitle(), navbar, createUserSection());
     topSection.getStyleClass().add("header");
 
-    topSection.setLeft(title());
-    topSection.setCenter(searchBar());
-    topSection.setRight(userSection());
+    topSection.setSpacing(10);
 
-    body.getChildren().addAll(
-      topSection,
-      navBar()
-    );
-    return body;
+    HBox.setHgrow(navbar, Priority.ALWAYS);
+    return new VBox(topSection, createControls());
   }
 
-  private VBox title() {
-    VBox titleContainer = new VBox();
-    titleContainer.getStyleClass().add("title-container");
-
+  private VBox createTitle() {
     Label title = new Label("Millions");
     title.getStyleClass().add("title");
 
@@ -57,90 +64,78 @@ public class HeaderView extends MillionsView {
     rect.widthProperty().bind(title.widthProperty());
     rect.setHeight(5);
 
-    titleContainer.getChildren().addAll(
-      title,
-      rect
-    );
+    VBox titleContainer = new VBox(title, rect);
+    titleContainer.getStyleClass().add("title-container");
+    titleContainer.setOnMouseClicked(e -> navigator.goToDashboard());
+
     return titleContainer;
   }
 
-  private HBox searchBar() {
-    HBox searchBarContainer = new HBox();
-    searchBarContainer.getStyleClass().add("searchbar-container");
+  private HBox createNavBar() {
+    Button buttonDashboard = createNavButton("Dashboard");
+    buttonDashboard.setOnAction(e -> navigator.goToDashboard());
 
-    HBox searchBar = new HBox();
-    searchBar.getStyleClass().add("searchbar");
+    Button buttonTrade = createNavButton("Trade");
+    buttonTrade.setOnAction(e -> navigator.goToTradingPage());
 
-    TextField searchField = new TextField();
-    searchField.getStyleClass().add("search-field");
-    searchField.setPromptText("Search");
+    Button buttonPlayer = createNavButton("Player");
+    buttonPlayer.setOnAction(e -> navigator.goToPlayerPage());
 
-    searchBar.getChildren().addAll(
-      searchField
-    );
-    searchBarContainer.getChildren().add(searchBar);
-    return searchBarContainer;
-  }
-
-  private HBox navBar() {
-    HBox nav = new HBox();
+    HBox nav = new HBox(buttonDashboard, buttonTrade, buttonPlayer);
     nav.getStyleClass().add("navbar");
 
-    // Buttons
-    Button btnDashboard = new Button("Dashboard");
-    btnDashboard.getStyleClass().add("navbar-btn");
-    btnDashboard.setOnAction(e -> navigator.goToDashboard());
-
-    Button btnTrade = new Button("Trade");
-    btnTrade.getStyleClass().add("navbar-btn");
-    btnTrade.setOnAction(e -> navigator.goToTradingPage());
-
-    Button btnPlayer = new Button("Player");
-    btnPlayer.getStyleClass().add("navbar-btn");
-    btnPlayer.setOnAction(e -> navigator.goToPlayerPage());
-
-    nav.getChildren().addAll(
-      btnDashboard,
-      btnTrade,
-      btnPlayer
-    );
     return nav;
   }
 
-  private HBox userSection() {
-    HBox userSection = new HBox();
-    userSection.getStyleClass().add("user-section");
+  private HBox createUserSection() {
+    Label idPlayerMoneyLabel = new Label("Cash:");
+    idPlayerMoneyLabel.getStyleClass().add("header-label");
 
-    VBox stats = new VBox();
-    stats.getStyleClass().add("header-stats");
+    playerMoneyLabel.getStyleClass().add("header-label");
+    updateUserSection();
 
-    VBox info = new VBox();
-    info.getStyleClass().add("header-info");
-
-    Label netWorth = new Label("Cash:");
-    netWorth.getStyleClass().add("header-label");
-
-    Label money = new Label("$" + player.getMoney());
-    money.getStyleClass().add("header-label");
-
-    Circle avatar = new Circle(32);
+    Circle avatar = new Circle(24);
     avatar.getStyleClass().add("header-avatar");
     Image img = new Image(Objects.requireNonNull(getClass().getResource("/images/shrek.png")).toExternalForm());
     avatar.setFill(new ImagePattern(img));
 
-    stats.getChildren().addAll(
-      netWorth,
-      money
-    );
+    VBox stats = new VBox(idPlayerMoneyLabel, playerMoneyLabel);
+    stats.getStyleClass().add("header-stats");
 
-    info.getChildren().addAll(
-      avatar
-    );
+    VBox info = new VBox(avatar);
+    info.getStyleClass().add("header-info");
 
-    userSection.getChildren().addAll(
-      stats,
-      info
-    );
+    HBox userSection = new HBox(stats, info);
+    userSection.getStyleClass().add("user-section");
+
     return userSection;
+  }
+
+  private HBox createControls() {
+    Button advanceButton = createNavButton("Press SPACE to Advance");
+    advanceButton.getStyleClass().removeAll();
+    advanceButton.getStyleClass().add("advance-btn");
+    advanceButton.setOnAction(e -> exchangeController.advance());
+
+    HBox controls = new HBox(advanceButton);
+    controls.getStyleClass().add("controls-box");
+
+    return controls;
+  }
+
+  private Button createNavButton(String name) {
+    Button navButton = new Button(name);
+    navButton.getStyleClass().add("navbar-btn");
+
+    return navButton;
+  }
+
+  private void updateUserSection() {
+    playerMoneyLabel.setText("$" + player.getMoney().setScale(2, RoundingMode.HALF_UP));
+  }
+
+  @Override
+  public void update(Map<String, Stock> stockMap, int week) {
+    updateUserSection();
   }
 }

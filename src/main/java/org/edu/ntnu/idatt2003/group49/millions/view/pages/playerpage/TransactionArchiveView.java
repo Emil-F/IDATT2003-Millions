@@ -108,7 +108,7 @@ public class TransactionArchiveView extends MillionsView {
 
     typeComboBox.setItems(FXCollections.observableArrayList(ALL_TYPES, PURCHASES, SALES));
     typeComboBox.setValue(ALL_TYPES);
-    typeComboBox.getStyleClass().addAll("filter-field", "filter-type-combo");
+    typeComboBox.getStyleClass().addAll("filter-field", "filter-combo");
 
     weekField.setPromptText("Week");
     weekField.getStyleClass().addAll("filter-field", "filter-week-field");

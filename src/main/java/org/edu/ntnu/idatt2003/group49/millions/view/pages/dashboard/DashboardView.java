@@ -2,7 +2,6 @@ package org.edu.ntnu.idatt2003.group49.millions.view.pages.dashboard;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
@@ -11,18 +10,19 @@ import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsStyler;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.MillionsTable;
-import org.edu.ntnu.idatt2003.group49.millions.view.StockObserver;
+import org.edu.ntnu.idatt2003.group49.millions.view.ExchangeObserver;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsChart.MillionsChart;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.SharesTable;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.SharesColumnFactory;
+import org.edu.ntnu.idatt2003.group49.millions.view.popups.SellSharePopup;
 
 import java.math.BigDecimal;
 import java.util.Map;
 import java.util.Objects;
 
-public class DashboardView extends MillionsView implements StockObserver {
+public class DashboardView extends MillionsView implements ExchangeObserver {
   private final ExchangeController exchangeController;
   private final PlayerController playerController;
   private final MarketMovers marketMovers;
@@ -40,21 +40,19 @@ public class DashboardView extends MillionsView implements StockObserver {
     this.exchangeController = exchangeController;
     this.playerController = playerController;
 
+    SellSharePopup sellSharePopup = new SellSharePopup(playerController);
     this.chart = new MillionsChart();
-    this.table = new SharesTable(new SharesColumnFactory(), new TableSelectionModel<>());
+    this.table = new SharesTable(new SharesColumnFactory(exchangeController, playerController, sellSharePopup), new TableSelectionModel<>());
     this.marketMovers = new MarketMovers(exchangeController);
 
     getStylesheets().add(Objects.requireNonNull(
       getClass().getResource("/styles/dashboard.css")
     ).toExternalForm());
-    getChildren().add(build());
+    getChildren().addAll(build(), sellSharePopup);
   }
 
   @Override
   protected Pane build() {
-    HBox body = new HBox(createLeftBody(), createRightBody());
-    body.getStyleClass().add("dashboard");
-
     Map<Integer, BigDecimal> valueMap = playerController.getPortfolioValueMap();
 
     if (!valueMap.isEmpty()) {
@@ -67,36 +65,61 @@ public class DashboardView extends MillionsView implements StockObserver {
 
     chart.updateChartBasedOnMode();
 
+    OwnedShares ownedShares = new OwnedShares(playerController, table);
+
+    ownedShares.setMaxHeight(Double.MAX_VALUE);
+
+    // Outer TradingTable wrapper
+    table.setMinHeight(0);
+    table.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+
+    VBox leftBody = new VBox(createInfoBar(), chart, marketMovers);
+    leftBody.getStyleClass().add("body-left");
+
+    leftBody.setMinHeight(0);
+    leftBody.setMaxHeight(Double.MAX_VALUE);
+
+    // Width behavior for left side
+    leftBody.setMinWidth(500);
+    leftBody.setPrefWidth(600);
+    leftBody.setMaxWidth(1200);
+
+    VBox.setVgrow(table, Priority.ALWAYS);
+
+    VBox rightBody = new VBox(ownedShares);
+    rightBody.getStyleClass().add("body-right");
+
+    rightBody.setMinHeight(0);
+    rightBody.setMaxHeight(Double.MAX_VALUE);
+
+    // Width behavior for right side
+    rightBody.setMinWidth(400);
+    rightBody.setMaxWidth(Double.MAX_VALUE);
+
+    HBox body = new HBox(leftBody, rightBody);
+    body.getStyleClass().add("dashboard");
+    body.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+
+    // Let both participate in horizontal growth
+    HBox.setHgrow(leftBody, Priority.ALWAYS);
+    HBox.setHgrow(rightBody, Priority.ALWAYS);
+
+    VBox.setVgrow(ownedShares, Priority.ALWAYS);
+
     return body;
   }
 
   private VBox createLeftBody() {
-    Button advanceBtn = new Button("Advance");
-    advanceBtn.getStyleClass().add("advance-btn");
-
-    advanceBtn.setOnAction(e -> {
-      exchangeController.advance();
-      playerController.addValue(exchangeController.getWeek());
-
-      updateChart(exchangeController.getWeek());
-      updateInfoBar();
-      updateOwnedShares();
-      marketMovers.update();
-    });
-
-    HBox controls = new HBox(advanceBtn);
-    controls.getStyleClass().add("controls");
-
-    VBox leftBody = new VBox(createInfoBar(), chart, marketMovers, controls);
+    VBox leftBody = new VBox(createInfoBar(), chart, marketMovers);
     leftBody.getStyleClass().add("body-left");
-
-    HBox.setHgrow(leftBody, Priority.ALWAYS);
 
     return leftBody;
   }
 
   private VBox createRightBody() {
-    VBox rightBody = new VBox(createOwnedShares());
+    VBox ownedShares = createOwnedShares();
+
+    VBox rightBody = new VBox(ownedShares);
     rightBody.getStyleClass().add("body-right");
 
     HBox.setHgrow(rightBody, Priority.ALWAYS);
@@ -113,13 +136,19 @@ public class DashboardView extends MillionsView implements StockObserver {
     valueLabel.getStyleClass().add("price");
     changeLabel.getStyleClass().add("change");
 
+    valueLabel.setMaxHeight(Double.MAX_VALUE);
+    changeLabel.setMaxHeight(Double.MAX_VALUE);
+
     MillionsStyler.updateChangeStyle(playerController.getPortfolioChange().doubleValue(), changeLabel);
 
     HBox valueSection = new HBox(valueLabel, changeLabel);
     valueSection.getStyleClass().add("value-section");
 
+    valueSection.setMaxHeight(Double.MAX_VALUE);
+
     HBox infoBar = new HBox(nameLabel, valueSection);
     infoBar.getStyleClass().add("info-bar");
+    infoBar.setSpacing(5);
 
     nameLabel.setMaxWidth(Double.MAX_VALUE);
 
@@ -175,5 +204,11 @@ public class DashboardView extends MillionsView implements StockObserver {
 
   @Override
   public void update(Map<String, Stock> stockMap, int week) {
+    playerController.addValue(exchangeController.getWeek());
+
+    updateChart(exchangeController.getWeek());
+    updateInfoBar();
+    updateOwnedShares();
+    marketMovers.update();
   }
 }

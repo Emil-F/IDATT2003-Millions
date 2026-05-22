@@ -8,7 +8,7 @@ import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.model.calculator.PurchaseCalculator;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
-import org.edu.ntnu.idatt2003.group49.millions.model.transaction.PurchaseRequest;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Request;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -28,7 +28,7 @@ public class BuySharePopup extends Popup {
   private final Label totalLabel = new Label("0");
 
   private Stock stock;
-  private Consumer<PurchaseRequest> onBuy;
+  private Consumer<Request> onBuy;
   private BigDecimal price = new BigDecimal("1");
 
   public BuySharePopup(PlayerController playerController) {
@@ -47,7 +47,7 @@ public class BuySharePopup extends Popup {
     buyButton.setOnAction(event -> {
       BigDecimal quantity = new BigDecimal(quantityField.getText());
 
-      PurchaseRequest request = new PurchaseRequest(stock.getSymbol(), quantity, playerController.getPlayer());
+      Request request = new Request(stock.getSymbol(), quantity, playerController.getPlayer());
 
       if (onBuy != null) {
         onBuy.accept(request);
@@ -88,7 +88,7 @@ public class BuySharePopup extends Popup {
     return content;
   }
 
-  public void show(Stock stock, Consumer<PurchaseRequest> onBuy) {
+  public void show(Stock stock, Consumer<Request> onBuy) {
     this.stock = Objects.requireNonNull(stock);
     this.onBuy = Objects.requireNonNull(onBuy);
     this.price = stock.getSalesPrice();
@@ -156,7 +156,10 @@ public class BuySharePopup extends Popup {
 
     try {
       BigDecimal quantity = new BigDecimal(quantityField.getText());
-      BigDecimal total = new PurchaseCalculator(new Share(stock, quantity, stock.getSalesPrice())).calculateTotal();
+      BigDecimal total = new PurchaseCalculator(new Share(stock, quantity, stock.getSalesPrice()))
+        .calculateTotal()
+        .setScale(2, RoundingMode.HALF_UP);
+
       totalLabel.setText("$" + total.toEngineeringString());
 
       if (quantity.signum() <= 0) {
