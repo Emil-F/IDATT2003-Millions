@@ -110,7 +110,7 @@
     -fx-max-width: 110px;
 }
 
-.archive-section .filter-type-combo {
+.archive-section .filter-combo {
     -fx-pref-width: 150px;
     -fx-max-width: 180px;
 }

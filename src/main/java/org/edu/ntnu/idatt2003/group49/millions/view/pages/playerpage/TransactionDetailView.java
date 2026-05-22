@@ -22,14 +22,16 @@ public class TransactionDetailView extends MillionsView {
   private final Label symbolLabel = new Label("-");
   private final Label quantityLabel = new Label("-");
   private final Label priceLabel = new Label("-");
-  private final Label grossLabel = new Label("-");
   private final Label commissionLabel = new Label("-");
   private final Label taxLabel = new Label("-");
   private final Label totalLabel = new Label("-");
   private final Label committedLabel = new Label("-");
   private final Label priceTitleLabel = new Label("Price");
-  private final Label subtotalTitleLabel = new Label("Subtotal");
   private final Label totalTitleLabel = new Label("Total");
+  private final Label valueLabel = new Label("-");
+  private final Label gainLossLabel = new Label("-");
+  private final Label valueTitleLabel = new Label("Value");
+  private HBox gainLossRow;
 
   public TransactionDetailView(TableSelectionModel<Transaction> selectionModel) {
     this.selectionModel = Objects.requireNonNull(selectionModel, "selectionModel cannot be null");
@@ -52,6 +54,10 @@ public class TransactionDetailView extends MillionsView {
     title.setMaxWidth(Double.MAX_VALUE);
     title.setAlignment(Pos.CENTER);
 
+    gainLossRow = createInfoRow("Gain/Loss", gainLossLabel);
+    gainLossRow.setVisible(false);
+    gainLossRow.setManaged(false);
+
     body.getChildren().addAll(
         title,
         createInfoRow("Type", typeLabel),
@@ -60,7 +66,8 @@ public class TransactionDetailView extends MillionsView {
         createInfoRow("Symbol", symbolLabel),
         createInfoRow("Quantity", quantityLabel),
         createDynamicInfoRow(priceTitleLabel, priceLabel),
-        createDynamicInfoRow(subtotalTitleLabel, grossLabel),
+        createDynamicInfoRow(valueTitleLabel, valueLabel),
+        gainLossRow,
         createInfoRow("Commission", commissionLabel),
         createInfoRow("Tax", taxLabel),
         createDynamicInfoRow(totalTitleLabel, totalLabel),
@@ -73,7 +80,7 @@ public class TransactionDetailView extends MillionsView {
   private void updateDetails(Transaction transaction) {
     if (transaction == null) {
       priceTitleLabel.setText("Price");
-      subtotalTitleLabel.setText("Subtotal");
+      valueTitleLabel.setText("Value");
       totalTitleLabel.setText("Total");
 
       typeLabel.setText("-");
@@ -82,11 +89,13 @@ public class TransactionDetailView extends MillionsView {
       symbolLabel.setText("-");
       quantityLabel.setText("-");
       priceLabel.setText("-");
-      grossLabel.setText("-");
+      valueLabel.setText("-");
+      gainLossLabel.setText("-");
       commissionLabel.setText("-");
       taxLabel.setText("-");
       totalLabel.setText("-");
       committedLabel.setText("-");
+
       return;
     }
 
@@ -94,10 +103,20 @@ public class TransactionDetailView extends MillionsView {
 
     if (isSale) {
       priceTitleLabel.setText("Sale price");
+      valueTitleLabel.setText("Sale value");
       totalTitleLabel.setText("Net received");
+
+      gainLossLabel.setText("$" + transaction.getCalculator().calculateGainOrLoss());
+      gainLossRow.setVisible(true);
+      gainLossRow.setManaged(true);
     } else {
       priceTitleLabel.setText("Purchase price");
+      valueTitleLabel.setText("Purchase value");
       totalTitleLabel.setText("Total paid");
+
+      gainLossLabel.setText("-");
+      gainLossRow.setVisible(false);
+      gainLossRow.setManaged(false);
     }
 
     typeLabel.setText(transaction.getTransactionType());
@@ -106,7 +125,7 @@ public class TransactionDetailView extends MillionsView {
     symbolLabel.setText(transaction.getShare().getStock().getSymbol());
     quantityLabel.setText(transaction.getShare().getQuantity().toString());
     priceLabel.setText("$" + transaction.getCalculator().calculateUnitPrice());
-    grossLabel.setText("$" + transaction.getCalculator().calculateGross());
+    valueLabel.setText("$" + transaction.getCalculator().calculateGross());
     commissionLabel.setText("$" + transaction.getCalculator().calculateCommission());
     taxLabel.setText("$" + transaction.getCalculator().calculateTax());
     totalLabel.setText("$" + transaction.getCalculator().calculateTotal());

@@ -15,6 +15,7 @@ public class PlayerInfoPanel extends MillionsView {
   private final PlayerController playerController;
 
   public PlayerInfoPanel(PlayerController playerController) {
+
     this.playerController = Objects.requireNonNull(playerController, "playerController cannot be null");
 
     getChildren().add(build());

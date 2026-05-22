@@ -68,4 +68,8 @@ public class PurchaseCalculator implements TransactionCalculator {
   public BigDecimal calculateUnitPrice() {
     return purchasePrice;
   }
+
+  public BigDecimal calculateGainOrLoss() {
+    return BigDecimal.ZERO;
+  }
 }

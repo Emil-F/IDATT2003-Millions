@@ -12,4 +12,6 @@ public interface TransactionCalculator {
   BigDecimal calculateTotal();
 
   BigDecimal calculateUnitPrice();
+
+  BigDecimal calculateGainOrLoss();
 }
