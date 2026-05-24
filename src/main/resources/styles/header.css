@@ -1,6 +1,5 @@
 .header {
     -fx-background-color: #34384C;
-    -fx-padding: 10;
     -fx-alignment: center;
 }
 
@@ -11,10 +10,13 @@
 .title-container {
     -fx-alignment: center;
     -fx-cursor: hand;
+    -fx-background-color: derive(#1e293b, 20%);
+    -fx-border-color: #9CA3AF;
+    -fx-padding: 5;
 }
 
 .title {
-    -fx-font-size: 3em;
+    -fx-font-size: 2.5em;
     -fx-font-weight: bold;
     -fx-alignment: center;
     -fx-text-fill: #BFDDFF;
@@ -37,7 +39,9 @@
 }
 
 .user-section {
-    -fx-spacing: 10px;
+    -fx-background-color: derive(#1e293b, 20%);
+    -fx-border-color: #9CA3AF;
+    -fx-alignment: CENTER;
 }
 
 .header-stats {
@@ -54,7 +58,7 @@
 }
 
 .navbar {
-    -fx-background-color: derive(#7D7F8C, -10%);
+    -fx-background-color: derive(#1e293b, 10%);
     -fx-border-color: #9CA3AF transparent;
     -fx-padding: 5;
     -fx-alignment: center_left;
@@ -63,13 +67,14 @@
 }
 
 .navbar-btn {
+    -fx-background-color: derive(#1e293b, 20%);
     -fx-text-fill: white;
     -fx-border-color: white;
     -fx-font-size: 14px;
-    -fx-background-color: derive(#1e293b, 20%);
 }
 
 .navbar-btn:hover {
+    -fx-background-color: derive(#1e293b, 35%);
     -fx-border-color: #bfdcff;
     -fx-text-fill: #bfdcff;
     -fx-cursor: hand;
@@ -99,34 +104,47 @@
 }
 
 .net-worth {
-    -fx-background-color: purple;
     -fx-alignment: CENTER;
+    -fx-background-color: derive(#1e293b, 20%);
+    -fx-border-color: #9CA3AF;
+}
+
+.net-worth .label {
+    -fx-text-fill: white;
     -fx-font-weight: bold;
     -fx-font-size: 16px;
-    -fx-text-fill: white;
 }
 
 .spacer {
-    -fx-background-color: white;
+    -fx-background-color: derive(#1e293b, 10%);
+    -fx-border-color: #9CA3AF transparent;
 }
 
 .stats-box {
-    -fx-background-color: #1e293b;
+
 }
 
 .status-box {
     -fx-padding: 5;
-    -fx-border-color: #9CA3AF;
     -fx-alignment: CENTER;
 }
 
 .cash-box {
     -fx-padding: 5;
-    -fx-border-color: #9CA3AF;
     -fx-alignment: CENTER;
 }
 
 .stats-box .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.info-box {
+    -fx-alignment: CENTER;
+    -fx-padding: 5;
+}
+
+.info-box .label {
     -fx-text-fill: white;
     -fx-font-weight: bold;
 }

@@ -30,6 +30,7 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
   private final Label playerMoneyLabel = new Label("0");
   private final Label netWorthLabel = new Label("0");
   private final Label statusLabel = new Label("NOVICE");
+  private final Label playerNameLabel = new Label("Player");
 
   public HeaderView(ExchangeController exchangeController, Navigator navigator, PlayerController playerController) {
     this.exchangeController = exchangeController;
@@ -46,19 +47,25 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
 
   @Override
   protected Pane build() {
+    VBox title = createTitle();
     HBox navbar = createNavBar();
     VBox netWorth = createNetWorth();
+
     HBox spacer = new HBox();
     spacer.getStyleClass().add("spacer");
-    HBox topSection = new HBox(createTitle(), navbar, netWorth, spacer, createUserSection());
+
+    HBox userSection = createUserSection();
+
+    spacer.minWidthProperty().bind(navbar.widthProperty());
+    spacer.prefWidthProperty().bind(navbar.widthProperty());
+    spacer.maxWidthProperty().bind(navbar.widthProperty());
+
+    HBox topSection = new HBox(title, navbar, netWorth, spacer, userSection);
     topSection.getStyleClass().add("header");
 
-    topSection.setSpacing(10);
     netWorth.setMaxWidth(Double.MAX_VALUE);
-    spacer.prefWidthProperty().bind(navbar.maxWidthProperty());
-
     HBox.setHgrow(netWorth, Priority.ALWAYS);
-    HBox.setHgrow(spacer, Priority.ALWAYS);
+
     return new VBox(topSection, createControls());
   }
 
@@ -118,13 +125,16 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
     Image img = new Image(Objects.requireNonNull(getClass().getResource("/images/shrek.png")).toExternalForm());
     avatar.setFill(new ImagePattern(img));
 
-    HBox userSection = new HBox(createUserStats(), avatar);
+    VBox infoBox = new VBox(avatar, playerNameLabel);
+    infoBox.getStyleClass().add("info-box");
+
+    HBox userSection = new HBox(createUserStats(), infoBox);
     userSection.getStyleClass().add("user-section");
 
     return userSection;
   }
 
-  private HBox createUserStats() {
+  private VBox createUserStats() {
     Label idStatusLabel = new Label("Status:");
     Label idPlayerMoneyLabel = new Label("Cash:");
 
@@ -133,7 +143,7 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
     VBox cashBox = new VBox(idPlayerMoneyLabel, playerMoneyLabel);
     cashBox.getStyleClass().add("cash-box");
 
-    HBox statsBox = new HBox(statusBox, cashBox);
+    VBox statsBox = new VBox(cashBox, statusBox);
     statsBox.getStyleClass().add("stats-box");
 
     return statsBox;
@@ -162,6 +172,7 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
     playerMoneyLabel.setText("$" + formatNumber(playerController.getMoney().setScale(2, RoundingMode.HALF_UP)));
     netWorthLabel.setText("$" + formatNumber(playerController.getNetWorth().setScale(2, RoundingMode.HALF_UP)));
     statusLabel.setText(playerController.getStatus().name());
+    playerNameLabel.setText(playerController.getName());
   }
 
   @Override
