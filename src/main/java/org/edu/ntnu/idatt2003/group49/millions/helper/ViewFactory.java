@@ -26,7 +26,7 @@ public class ViewFactory {
   public HeaderView createHeaderView() {
     GameSession session = gameController.getActiveSession()
             .orElseThrow(() -> new IllegalStateException("No active game session"));
-    HeaderView headerView = new HeaderView(new ExchangeController(session.getExchange()), navigator, session.getPlayer());
+    HeaderView headerView = new HeaderView(new ExchangeController(session.getExchange()), navigator, new PlayerController(session.getPlayer()));
     session.getExchange().addObserver(headerView);
     return headerView;
   }

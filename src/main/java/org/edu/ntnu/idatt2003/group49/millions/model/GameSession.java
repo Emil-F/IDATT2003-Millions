@@ -1,6 +1,5 @@
 package org.edu.ntnu.idatt2003.group49.millions.model;
 
-import javafx.scene.Scene;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;

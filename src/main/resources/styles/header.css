@@ -97,3 +97,36 @@
     -fx-text-fill: #bfdcff;
     -fx-cursor: hand;
 }
+
+.net-worth {
+    -fx-background-color: purple;
+    -fx-alignment: CENTER;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-text-fill: white;
+}
+
+.spacer {
+    -fx-background-color: white;
+}
+
+.stats-box {
+    -fx-background-color: #1e293b;
+}
+
+.status-box {
+    -fx-padding: 5;
+    -fx-border-color: #9CA3AF;
+    -fx-alignment: CENTER;
+}
+
+.cash-box {
+    -fx-padding: 5;
+    -fx-border-color: #9CA3AF;
+    -fx-alignment: CENTER;
+}
+
+.stats-box .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
