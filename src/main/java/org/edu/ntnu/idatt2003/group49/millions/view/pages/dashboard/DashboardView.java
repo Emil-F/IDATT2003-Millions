@@ -48,6 +48,11 @@ public class DashboardView extends MillionsView implements ExchangeObserver {
     getStylesheets().add(Objects.requireNonNull(
       getClass().getResource("/styles/dashboard.css")
     ).toExternalForm());
+
+    getStylesheets().add(Objects.requireNonNull(
+      getClass().getResource("/styles/theme.css")
+    ).toExternalForm());
+
     getChildren().addAll(build(), sellSharePopup);
   }
 

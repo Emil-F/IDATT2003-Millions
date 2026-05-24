@@ -1,5 +1,7 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.player;
 
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
+
 import java.math.BigDecimal;
 import java.util.Objects;
 
@@ -93,6 +95,10 @@ public class Player {
 
   public BigDecimal getNetWorth() {
     return money.add(portfolio.getValue());
+  }
+
+  public BigDecimal getNetWorthChange() {
+    return ChangeCalculator.calculatePercentageChange(startingMoney, getNetWorth());
   }
 }
 

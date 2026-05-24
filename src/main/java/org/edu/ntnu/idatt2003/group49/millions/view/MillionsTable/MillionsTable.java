@@ -24,6 +24,11 @@ public abstract class MillionsTable<T> extends MillionsView {
     getStylesheets().add(Objects.requireNonNull(
       getClass().getResource("/styles/table.css")
     ).toExternalForm());
+
+    getStylesheets().add(Objects.requireNonNull(
+      getClass().getResource("/styles/theme.css")
+    ).toExternalForm());
+
     getChildren().add(build());
   }
 

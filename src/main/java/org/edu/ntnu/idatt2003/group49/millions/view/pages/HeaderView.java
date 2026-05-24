@@ -1,12 +1,8 @@
 package org.edu.ntnu.idatt2003.group49.millions.view.pages;
 
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.*;
 
 import javafx.scene.paint.ImagePattern;
@@ -14,44 +10,70 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
+import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
-import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 import org.edu.ntnu.idatt2003.group49.millions.view.ExchangeObserver;
+import org.edu.ntnu.idatt2003.group49.millions.view.MillionsStyler;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
+import org.edu.ntnu.idatt2003.group49.millions.view.helper.ViewUtils;
 
 import java.math.RoundingMode;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 
 public class HeaderView extends MillionsView implements ExchangeObserver {
   private final ExchangeController exchangeController;
   private final Navigator navigator;
-  private final Player player;
+  private final PlayerController playerController;
 
   private final Label playerMoneyLabel = new Label("0");
+  private final Label netWorthLabel = new Label("0");
+  private final Label netWorthChangeLabel = new Label("0%");
+  private final Label statusLabel = new Label("NOVICE");
+  private final Label playerNameLabel = new Label("Player");
 
-  public HeaderView(ExchangeController exchangeController, Navigator navigator, Player player) {
+  public HeaderView(ExchangeController exchangeController, Navigator navigator, PlayerController playerController) {
     this.exchangeController = exchangeController;
     this.navigator = navigator;
-    this.player = player;
+    this.playerController = playerController;
+
+    netWorthLabel.getStyleClass().add("net-worth-label");
+    netWorthChangeLabel.getStyleClass().add("net-worth-change");
 
     getStylesheets().add(Objects.requireNonNull(
       getClass().getResource("/styles/header.css")
     ).toExternalForm());
+
+    getStylesheets().add(Objects.requireNonNull(
+      getClass().getResource("/styles/theme.css")
+    ).toExternalForm());
+
     getChildren().add(build());
+
+    updateHeader();
   }
 
   @Override
   protected Pane build() {
+    VBox title = createTitle();
     HBox navbar = createNavBar();
-    HBox topSection = new HBox(createTitle(), navbar, createUserSection());
+    VBox netWorth = createNetWorth();
+
+    HBox spacer = new HBox();
+    spacer.getStyleClass().add("spacer");
+
+    HBox userSection = createUserSection();
+
+    spacer.minWidthProperty().bind(navbar.widthProperty());
+    spacer.prefWidthProperty().bind(navbar.widthProperty());
+    spacer.maxWidthProperty().bind(navbar.widthProperty());
+
+    HBox topSection = new HBox(title, navbar, netWorth, spacer, userSection);
     topSection.getStyleClass().add("header");
 
-    topSection.setSpacing(10);
+    netWorth.setMaxWidth(Double.MAX_VALUE);
+    HBox.setHgrow(netWorth, Priority.ALWAYS);
 
-    HBox.setHgrow(navbar, Priority.ALWAYS);
     return new VBox(topSection, createControls());
   }
 
@@ -87,28 +109,44 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
     return nav;
   }
 
+  private VBox createNetWorth() {
+    Label idNetWorthLabel = new Label("Net Worth:");
+    idNetWorthLabel.getStyleClass().add("net-worth-id");
+
+    VBox netWorth = new VBox(idNetWorthLabel, netWorthLabel, netWorthChangeLabel);
+    netWorth.getStyleClass().add("net-worth");
+
+    return netWorth;
+  }
+
   private HBox createUserSection() {
-    Label idPlayerMoneyLabel = new Label("Cash:");
-    idPlayerMoneyLabel.getStyleClass().add("header-label");
-
-    playerMoneyLabel.getStyleClass().add("header-label");
-    updateUserSection();
-
     Circle avatar = new Circle(24);
     avatar.getStyleClass().add("header-avatar");
     Image img = new Image(Objects.requireNonNull(getClass().getResource("/images/shrek.png")).toExternalForm());
     avatar.setFill(new ImagePattern(img));
 
-    VBox stats = new VBox(idPlayerMoneyLabel, playerMoneyLabel);
-    stats.getStyleClass().add("header-stats");
+    VBox infoBox = new VBox(avatar, playerNameLabel);
+    infoBox.getStyleClass().add("info-box");
 
-    VBox info = new VBox(avatar);
-    info.getStyleClass().add("header-info");
-
-    HBox userSection = new HBox(stats, info);
+    HBox userSection = new HBox(createUserStats(), infoBox);
     userSection.getStyleClass().add("user-section");
 
     return userSection;
+  }
+
+  private VBox createUserStats() {
+    Label idStatusLabel = new Label("Status:");
+    Label idPlayerMoneyLabel = new Label("Cash:");
+
+    VBox statusBox = new VBox(idStatusLabel, statusLabel);
+    statusBox.getStyleClass().add("status-box");
+    VBox cashBox = new VBox(idPlayerMoneyLabel, playerMoneyLabel);
+    cashBox.getStyleClass().add("cash-box");
+
+    VBox statsBox = new VBox(cashBox, statusBox);
+    statsBox.getStyleClass().add("stats-box");
+
+    return statsBox;
   }
 
   private HBox createControls() {
@@ -130,12 +168,16 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
     return navButton;
   }
 
-  private void updateUserSection() {
-    playerMoneyLabel.setText("$" + player.getMoney().setScale(2, RoundingMode.HALF_UP));
+  private void updateHeader() {
+    playerMoneyLabel.setText("$" + ViewUtils.formatNumber(playerController.getMoney().setScale(2, RoundingMode.HALF_UP)));
+    netWorthLabel.setText("$" + ViewUtils.formatNumber(playerController.getNetWorth().setScale(2, RoundingMode.HALF_UP)));
+    MillionsStyler.updateChangeStyle(playerController.getNetWorthChange().doubleValue(), netWorthChangeLabel);
+    statusLabel.setText(playerController.getStatus().name());
+    playerNameLabel.setText(playerController.getName());
   }
 
   @Override
   public void update(Map<String, Stock> stockMap, int week) {
-    updateUserSection();
+    updateHeader();
   }
 }

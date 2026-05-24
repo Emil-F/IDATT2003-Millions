@@ -74,18 +74,6 @@
     -fx-background-color: derive(#1e293b, 20%);
 }
 
-.positive-change {
-    -fx-text-fill: #4CAF50;
-}
-
-.negative-change {
-    -fx-text-fill: #E57373;
-}
-
-.zero-change {
-    -fx-text-fill: #515151;
-}
-
 .market-movers {
     -fx-spacing: 5;
     -fx-padding: 5 0;

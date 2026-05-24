@@ -79,6 +79,10 @@ public class PlayerController {
     return player.getNetWorth();
   }
 
+  public BigDecimal getNetWorthChange() {
+    return player.getNetWorthChange();
+  }
+
   public Status getStatus() {
     return player.getStatus();
   }
@@ -126,6 +130,4 @@ public class PlayerController {
   private boolean matchesWeek(Transaction transaction, Integer week) {
     return week == null || transaction.getWeek() == week;
   }
-
-
 }
