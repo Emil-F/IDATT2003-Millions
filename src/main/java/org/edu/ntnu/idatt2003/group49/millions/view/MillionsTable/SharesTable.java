@@ -10,8 +10,11 @@ public class SharesTable extends MillionsTable<Share> {
   private final SharesColumnFactory columnFactory;
 
   public SharesTable(SharesColumnFactory columnFactory, TableSelectionModel<Share> selectionModel) {
-    this.columnFactory = columnFactory;
     super();
+
+    this.columnFactory = columnFactory;
+
+    initializeColumns();
 
     table.setRowFactory(_ -> {
       TableRow<Share> row = new TableRow<>();

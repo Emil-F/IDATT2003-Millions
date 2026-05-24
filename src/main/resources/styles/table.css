@@ -62,7 +62,6 @@
     -fx-border-color: rgba(100,100,100,0.8);
     -fx-alignment: CENTER_LEFT;
     -fx-padding: 0 10 0 10;
-    -fx-text-fill: white;
 }
 
 .buy-cell {
