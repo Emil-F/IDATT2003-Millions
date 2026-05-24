@@ -116,15 +116,16 @@ public class BuySharePopup extends Popup {
 
     setPopupSize(250, 250);
 
+    Label idCompanyLabel = new Label("Company:");
     Label idSymbolLabel = new Label("Symbol:");
     Label idCashLabel = new Label("Cash:");
     Label idPriceLabel = new Label("Price:");
-    Label idQuantityLabel = new Label("Quantity");
+    Label idQuantityLabel = new Label("Quantity:");
     Label idTotalLabel = new Label("Total:");
 
-    VBox identifiers = new VBox(idSymbolLabel, idCashLabel, idPriceLabel, idQuantityLabel, idTotalLabel);
+    VBox identifiers = new VBox(idCompanyLabel, idSymbolLabel, idCashLabel, idPriceLabel, idQuantityLabel, idTotalLabel);
 
-    VBox info = new VBox(symbolLabel, cashLabel, priceLabel, new Label(request.quantity().toString()), totalLabel);
+    VBox info = new VBox(new Label(stock.getCompany()), symbolLabel, cashLabel, priceLabel, new Label(request.quantity().toString()), totalLabel);
 
     HBox infoBox = new HBox(identifiers, info);
     infoBox.getStyleClass().add("info-box");
