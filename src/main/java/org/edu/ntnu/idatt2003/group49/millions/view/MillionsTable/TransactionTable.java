@@ -12,7 +12,7 @@ public class TransactionTable extends MillionsTable<Transaction> {
 
   public TransactionTable(TransactionsColumnFactory columnFactory, TableSelectionModel<Transaction> selectionModel) {
     super();
-    
+
     this.columnFactory = columnFactory;
 
     initializeColumns();

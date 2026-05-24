@@ -54,7 +54,7 @@ public class SellSharePopup extends Popup {
         onSell.accept(request);
       }
 
-      hide();
+      setContent(createReceipt(request));
     });
 
     initializePopup();
@@ -102,6 +102,9 @@ public class SellSharePopup extends Popup {
     setTitle("Sell " + share.getStock().getCompany() + " Shares");
     quantityField.clear();
 
+    setContent(createContent());
+    setPopupSize(300, 350);
+
     symbolLabel.setText(share.getStock().getSymbol());
     cashLabel.setText("$" + playerController.getMoney().toEngineeringString());
     priceLabel.setText("$" + price.toEngineeringString());
@@ -111,6 +114,47 @@ public class SellSharePopup extends Popup {
 
     setVisible(true);
     setManaged(true);
+  }
+
+  private Node createReceipt(Request request) {
+    setTitle("Sales Receipt");
+
+    setPopupSize(250, 250);
+
+    Label idCompanyLabel = new Label("Company:");
+    Label idSymbolLabel = new Label("Symbol:");
+    Label idCashLabel = new Label("Cash:");
+    Label idPriceLabel = new Label("Price:");
+    Label idQuantityLabel = new Label("Quantity:");
+    Label idTotalLabel = new Label("Total:");
+
+    VBox identifiers = new VBox(idCompanyLabel, idSymbolLabel, idCashLabel, idPriceLabel, idQuantityLabel, idTotalLabel);
+
+    VBox info = new VBox(new Label(share.getStock().getCompany()), symbolLabel, cashLabel, priceLabel, new Label(request.quantity().toString()), totalLabel);
+
+    HBox infoBox = new HBox(identifiers, info);
+    infoBox.getStyleClass().add("info-box");
+
+    infoBox.setMaxHeight(Double.MAX_VALUE);
+
+    Button closeButton = new Button("Close");
+    closeButton.getStyleClass().addAll("button-reset", "close-button");
+
+    closeButton.setOnAction(e -> {
+      hide();
+    });
+
+    closeButton.setMaxHeight(Double.MAX_VALUE);
+    closeButton.setMaxWidth(Double.MAX_VALUE);
+
+    VBox receiptBox = new VBox(infoBox, closeButton);
+    receiptBox.getStyleClass().add("receipt-box");
+
+    receiptBox.setSpacing(5);
+
+    VBox.setVgrow(infoBox, Priority.ALWAYS);
+
+    return receiptBox;
   }
 
   private HBox createInfoBox() {
