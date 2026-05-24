@@ -6,6 +6,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Sale;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
@@ -21,11 +22,16 @@ public class TransactionDetailView extends MillionsView {
   private final Label symbolLabel = new Label("-");
   private final Label quantityLabel = new Label("-");
   private final Label priceLabel = new Label("-");
-  private final Label grossLabel = new Label("-");
   private final Label commissionLabel = new Label("-");
   private final Label taxLabel = new Label("-");
   private final Label totalLabel = new Label("-");
   private final Label committedLabel = new Label("-");
+  private final Label priceTitleLabel = new Label("Price");
+  private final Label totalTitleLabel = new Label("Total");
+  private final Label valueLabel = new Label("-");
+  private final Label gainLossLabel = new Label("-");
+  private final Label valueTitleLabel = new Label("Value");
+  private HBox gainLossRow;
 
   public TransactionDetailView(TableSelectionModel<Transaction> selectionModel) {
     this.selectionModel = Objects.requireNonNull(selectionModel, "selectionModel cannot be null");
@@ -48,50 +54,85 @@ public class TransactionDetailView extends MillionsView {
     title.setMaxWidth(Double.MAX_VALUE);
     title.setAlignment(Pos.CENTER);
 
+    gainLossRow = createInfoRow("Gain/Loss", gainLossLabel);
+    gainLossRow.setVisible(false);
+    gainLossRow.setManaged(false);
+
     body.getChildren().addAll(
-            title,
-            createInfoRow("Type", typeLabel),
-            createInfoRow("Week", weekValue),
-            createInfoRow("Name", companyLabel),
-            createInfoRow("Symbol", symbolLabel),
-            createInfoRow("Quantity", quantityLabel),
-            createInfoRow("Price", priceLabel),
-            createInfoRow("Gross", grossLabel),
-            createInfoRow("Commission", commissionLabel),
-            createInfoRow("Tax", taxLabel),
-            createInfoRow("Total", totalLabel),
-            createInfoRow("Committed", committedLabel)
+        title,
+        createInfoRow("Type", typeLabel),
+        createInfoRow("Week", weekValue),
+        createInfoRow("Company", companyLabel),
+        createInfoRow("Symbol", symbolLabel),
+        createInfoRow("Quantity", quantityLabel),
+        createDynamicInfoRow(priceTitleLabel, priceLabel),
+        createDynamicInfoRow(valueTitleLabel, valueLabel),
+        gainLossRow,
+        createInfoRow("Commission", commissionLabel),
+        createInfoRow("Tax", taxLabel),
+        createDynamicInfoRow(totalTitleLabel, totalLabel),
+        createInfoRow("Committed", committedLabel)
     );
 
     return body;
   }
 
-    private void updateDetails(Transaction transaction) {
-      if (transaction == null) {
-        typeLabel.setText("-");
-        weekValue.setText("-");
-        companyLabel.setText("-");
-        symbolLabel.setText("-");
-        quantityLabel.setText("-");
-        priceLabel.setText("-");
-        grossLabel.setText("-");
-        commissionLabel.setText("-");
-        taxLabel.setText("-");
-        totalLabel.setText("-");
-        committedLabel.setText("-");
-        return;
-      }
-      typeLabel.setText(transaction.getTransactionType());
-      weekValue.setText(String.valueOf(transaction.getWeek()));
-      companyLabel.setText(transaction.getShare().getStock().getCompany());
-      symbolLabel.setText(transaction.getShare().getStock().getSymbol());
-      quantityLabel.setText(transaction.getShare().getQuantity().toString());
-      priceLabel.setText("$" + transaction.getShare().getPurchasePrice().toString());
-      grossLabel.setText("$" + transaction.getCalculator().calculateGross().toString());
-      commissionLabel.setText("$" + transaction.getCalculator().calculateCommission().toString());
-      taxLabel.setText("$" + transaction.getCalculator().calculateTax().toString());
-      totalLabel.setText("$" + transaction.getCalculator().calculateTotal().toString());
-      committedLabel.setText(String.valueOf(transaction.isCommited()));
+  private void updateDetails(Transaction transaction) {
+    if (transaction == null) {
+      priceTitleLabel.setText("Price");
+      valueTitleLabel.setText("Value");
+      totalTitleLabel.setText("Total");
+
+      gainLossRow.setVisible(false);
+      gainLossRow.setManaged(false);
+
+      typeLabel.setText("-");
+      weekValue.setText("-");
+      companyLabel.setText("-");
+      symbolLabel.setText("-");
+      quantityLabel.setText("-");
+      priceLabel.setText("-");
+      valueLabel.setText("-");
+      gainLossLabel.setText("-");
+      commissionLabel.setText("-");
+      taxLabel.setText("-");
+      totalLabel.setText("-");
+      committedLabel.setText("-");
+
+      return;
+    }
+
+    boolean isSale = transaction instanceof Sale;
+
+    if (isSale) {
+      priceTitleLabel.setText("Sale price");
+      valueTitleLabel.setText("Sale value");
+      totalTitleLabel.setText("Net received");
+
+      gainLossLabel.setText("$" + transaction.getCalculator().calculateGainOrLoss());
+      gainLossRow.setVisible(true);
+      gainLossRow.setManaged(true);
+    } else {
+      priceTitleLabel.setText("Purchase price");
+      valueTitleLabel.setText("Purchase value");
+      totalTitleLabel.setText("Total paid");
+
+      gainLossLabel.setText("-");
+      gainLossRow.setVisible(false);
+      gainLossRow.setManaged(false);
+    }
+
+    typeLabel.setText(transaction.getTransactionType());
+    weekValue.setText(String.valueOf(transaction.getWeek()));
+    companyLabel.setText(transaction.getShare().getStock().getCompany());
+    symbolLabel.setText(transaction.getShare().getStock().getSymbol());
+    quantityLabel.setText(transaction.getShare().getQuantity().toString());
+    priceLabel.setText("$" + transaction.getCalculator().calculateUnitPrice());
+    valueLabel.setText("$" + transaction.getCalculator().calculateGross());
+    commissionLabel.setText("$" + transaction.getCalculator().calculateCommission());
+    taxLabel.setText("$" + transaction.getCalculator().calculateTax());
+    totalLabel.setText("$" + transaction.getCalculator().calculateTotal());
+    committedLabel.setText(String.valueOf(transaction.isCommited()));
   }
 
   private HBox createInfoRow(String labelText, Label valueLabel) {
@@ -99,6 +140,21 @@ public class TransactionDetailView extends MillionsView {
     row.getStyleClass().add("info-row");
 
     Label label = new Label(labelText);
+    label.getStyleClass().add("info-label");
+
+    valueLabel.getStyleClass().add("info-value");
+    valueLabel.setMaxWidth(Double.MAX_VALUE);
+
+    HBox.setHgrow(valueLabel, Priority.ALWAYS);
+
+    row.getChildren().addAll(label, valueLabel);
+    return row;
+  }
+
+  private HBox createDynamicInfoRow(Label label, Label valueLabel) {
+    HBox row = new HBox();
+    row.getStyleClass().add("info-row");
+
     label.getStyleClass().add("info-label");
 
     valueLabel.getStyleClass().add("info-value");

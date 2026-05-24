@@ -45,10 +45,21 @@ public class SaleCalculator implements TransactionCalculator {
   }
 
   @Override
-  public BigDecimal calculateTax() {
-    BigDecimal taxRate = new BigDecimal("0.30");
-    BigDecimal gain = calculateGross().subtract(calculateCommission()).subtract(totalPurchaseCost);
+  public BigDecimal calculateGainOrLoss() {
+    return calculateGross()
+        .subtract(calculateCommission())
+        .subtract(totalPurchaseCost);
+  }
 
+  @Override
+  public BigDecimal calculateTax() {
+    BigDecimal gain = calculateGainOrLoss();
+
+    if (gain.compareTo(BigDecimal.ZERO) <= 0) {
+      return BigDecimal.ZERO;
+    }
+
+    BigDecimal taxRate = new BigDecimal("0.30");
     return taxRate.multiply(gain);
   }
 
@@ -58,4 +69,10 @@ public class SaleCalculator implements TransactionCalculator {
             .subtract(calculateCommission())
             .subtract(calculateTax());
   }
+
+  @Override
+  public BigDecimal calculateUnitPrice() {
+    return salesPrice;
+  }
+
 }

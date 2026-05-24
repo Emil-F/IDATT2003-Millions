@@ -33,7 +33,7 @@ public class ViewFactory {
 
   public DashboardView createDashboardView() {
     GameSession session = gameController.getActiveSession()
-            .orElseThrow(() -> new IllegalStateException("No active game session"));
+        .orElseThrow(() -> new IllegalStateException("No active game session"));
     DashboardView dashboard = new DashboardView(new ExchangeController(session.getExchange()), new PlayerController(session.getPlayer()));
     session.getExchange().addObserver(dashboard);
     return dashboard;
@@ -45,11 +45,11 @@ public class ViewFactory {
 
   public TradingPageView createTradingPageView() {
     GameSession session = gameController.getActiveSession()
-      .orElseThrow(() -> new IllegalStateException("No active game session"));
+        .orElseThrow(() -> new IllegalStateException("No active game session"));
     TradingPageView tradingPageView = new TradingPageView(
-      session,
-      new ExchangeController(session.getExchange()),
-      new PlayerController(session.getPlayer())
+        session,
+        new ExchangeController(session.getExchange()),
+        new PlayerController(session.getPlayer())
     );
     session.getExchange().addObserver(tradingPageView);
     return tradingPageView;
@@ -57,10 +57,17 @@ public class ViewFactory {
 
   public PlayerPageView createPlayerPageView() {
     GameSession session = gameController.getActiveSession()
-            .orElseThrow(() -> new IllegalStateException("No active game session"));
+        .orElseThrow(() -> new IllegalStateException("No active game session"));
 
     Player player = session.getPlayer();
 
-    return new PlayerPageView(new PlayerController(player), new TableSelectionModel<>());
+    PlayerPageView playerPageView = new PlayerPageView(
+        new PlayerController(player),
+        new TableSelectionModel<>()
+    );
+
+    session.getExchange().addObserver(playerPageView);
+
+    return playerPageView;
   }
 }
