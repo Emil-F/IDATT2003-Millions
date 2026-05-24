@@ -45,4 +45,11 @@ public class NavController implements Navigator {
     root.setTop(viewFactory.createHeaderView());
     root.setCenter(viewFactory.createPlayerPageView());
   }
+
+  @Override
+  public void goToGameSummaryPage() {
+    root.setTop(null);
+    root.setCenter(viewFactory.createGameSummaryView());
+
+  }
 }

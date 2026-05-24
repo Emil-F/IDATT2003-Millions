@@ -1,0 +1,91 @@
+.end-game-page {
+    -fx-background-color: #0f172a;
+    -fx-alignment: center;
+    -fx-padding: 40;
+}
+
+.end-game-content {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #9CA3AF;
+    -fx-border-width: 2px;
+    -fx-padding: 28px;
+    -fx-spacing: 20px;
+    -fx-max-width: 520px;
+}
+
+.end-game-title {
+    -fx-text-fill: #BFDDFF;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.end-game-message {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+}
+
+.end-game-actions {
+    -fx-spacing: 12px;
+}
+
+.end-game-primary-button,
+.end-game-secondary-button,
+.end-game-danger-button {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-padding: 12px;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+}
+
+.end-game-primary-button {
+    -fx-background-color: #2563eb;
+}
+
+.end-game-primary-button:hover {
+    -fx-background-color: #1d4ed8;
+    -fx-cursor: hand;
+}
+
+.end-game-secondary-button {
+    -fx-background-color: #374151;
+    -fx-border-color: #9CA3AF;
+}
+
+.end-game-secondary-button:hover {
+    -fx-background-color: #4b5563;
+    -fx-cursor: hand;
+}
+
+.end-game-danger-button {
+    -fx-background-color: #E57373;
+    -fx-border-color: WHITE;
+}
+
+.end-game-danger-button:hover {
+    -fx-background-color: #E57373;
+    -fx-cursor: hand;
+}
+
+.end-game-summary-box {
+    -fx-background-color: #111827;
+    -fx-border-color: #859BB4;
+    -fx-padding: 14px;
+    -fx-spacing: 10px;
+}
+
+.end-game-summary-row {
+    -fx-spacing: 16px;
+    -fx-alignment: center-left;
+}
+
+.end-game-summary-title {
+    -fx-text-fill: #BFDDFF;
+    -fx-font-weight: bold;
+}
+
+.end-game-summary-value {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
