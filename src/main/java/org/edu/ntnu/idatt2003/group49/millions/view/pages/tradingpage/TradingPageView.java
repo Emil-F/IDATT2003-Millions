@@ -47,12 +47,16 @@ public class TradingPageView extends MillionsView implements ExchangeObserver {
     this.stockInfo = new StockInfo();
     stockInfo.setStock(session.getSelectedStock());
 
-    getStylesheets().add(Objects.requireNonNull(
+    getStylesheets().addAll(Objects.requireNonNull(
       getClass().getResource("/styles/tradingpage.css")
     ).toExternalForm());
 
     getStylesheets().add(Objects.requireNonNull(
         getClass().getResource("/styles/filterbar.css")
+    ).toExternalForm());
+
+    getStylesheets().add(Objects.requireNonNull(
+      getClass().getResource("/styles/theme.css")
     ).toExternalForm());
 
     getChildren().addAll(build(), buyStockPopup);

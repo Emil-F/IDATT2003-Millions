@@ -13,12 +13,11 @@ import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.view.ExchangeObserver;
+import org.edu.ntnu.idatt2003.group49.millions.view.MillionsStyler;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
+import org.edu.ntnu.idatt2003.group49.millions.view.helper.ViewUtils;
 
-import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
 import java.util.Map;
 import java.util.Objects;
 
@@ -29,6 +28,7 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
 
   private final Label playerMoneyLabel = new Label("0");
   private final Label netWorthLabel = new Label("0");
+  private final Label netWorthChangeLabel = new Label("0%");
   private final Label statusLabel = new Label("NOVICE");
   private final Label playerNameLabel = new Label("Player");
 
@@ -37,9 +37,17 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
     this.navigator = navigator;
     this.playerController = playerController;
 
+    netWorthLabel.getStyleClass().add("net-worth-label");
+    netWorthChangeLabel.getStyleClass().add("net-worth-change");
+
     getStylesheets().add(Objects.requireNonNull(
       getClass().getResource("/styles/header.css")
     ).toExternalForm());
+
+    getStylesheets().add(Objects.requireNonNull(
+      getClass().getResource("/styles/theme.css")
+    ).toExternalForm());
+
     getChildren().add(build());
 
     updateHeader();
@@ -103,20 +111,12 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
 
   private VBox createNetWorth() {
     Label idNetWorthLabel = new Label("Net Worth:");
+    idNetWorthLabel.getStyleClass().add("net-worth-id");
 
-    VBox netWorth = new VBox(idNetWorthLabel, netWorthLabel);
+    VBox netWorth = new VBox(idNetWorthLabel, netWorthLabel, netWorthChangeLabel);
     netWorth.getStyleClass().add("net-worth");
 
     return netWorth;
-  }
-
-  private String formatNumber(BigDecimal number) {
-    DecimalFormatSymbols symbols = new DecimalFormatSymbols();
-    symbols.setGroupingSeparator(' ');
-    symbols.setDecimalSeparator('.');
-
-    DecimalFormat formatter = new DecimalFormat("#,##0.00", symbols);
-    return formatter.format(number);
   }
 
   private HBox createUserSection() {
@@ -169,8 +169,9 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
   }
 
   private void updateHeader() {
-    playerMoneyLabel.setText("$" + formatNumber(playerController.getMoney().setScale(2, RoundingMode.HALF_UP)));
-    netWorthLabel.setText("$" + formatNumber(playerController.getNetWorth().setScale(2, RoundingMode.HALF_UP)));
+    playerMoneyLabel.setText("$" + ViewUtils.formatNumber(playerController.getMoney().setScale(2, RoundingMode.HALF_UP)));
+    netWorthLabel.setText("$" + ViewUtils.formatNumber(playerController.getNetWorth().setScale(2, RoundingMode.HALF_UP)));
+    MillionsStyler.updateChangeStyle(playerController.getNetWorthChange().doubleValue(), netWorthChangeLabel);
     statusLabel.setText(playerController.getStatus().name());
     playerNameLabel.setText(playerController.getName());
   }

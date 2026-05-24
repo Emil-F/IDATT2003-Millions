@@ -84,15 +84,3 @@
 .highest-label {}
 
 .lowest-label {}
-
-.positive-change {
-    -fx-text-fill: #4CAF50;
-}
-
-.negative-change {
-    -fx-text-fill: #E57373;
-}
-
-.zero-change {
-    -fx-text-fill: #515151;
-}

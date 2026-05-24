@@ -70,7 +70,7 @@
     -fx-background-color: derive(#1e293b, 20%);
     -fx-text-fill: white;
     -fx-border-color: white;
-    -fx-font-size: 14px;
+    -fx-font-size: 16px;
 }
 
 .navbar-btn:hover {
@@ -105,14 +105,20 @@
 
 .net-worth {
     -fx-alignment: CENTER;
-    -fx-background-color: derive(#1e293b, 20%);
-    -fx-border-color: #9CA3AF;
+    -fx-background-color: derive(#1e293b, 10%);
+    -fx-border-color: #9CA3AF transparent;
 }
 
-.net-worth .label {
+.net-worth-id {
     -fx-text-fill: white;
     -fx-font-weight: bold;
     -fx-font-size: 16px;
+}
+
+.net-worth-label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
 }
 
 .spacer {
@@ -146,5 +152,9 @@
 
 .info-box .label {
     -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.net-worth-change {
     -fx-font-weight: bold;
 }

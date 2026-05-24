@@ -65,18 +65,6 @@
     -fx-text-fill: white;
 }
 
-.positive-change {
-    -fx-text-fill: #4CAF50;
-}
-
-.negative-change {
-    -fx-text-fill: #E57373;
-}
-
-.zero-change {
-    -fx-text-fill: derive(#515151, 50%);
-}
-
 .buy-cell {
     -fx-text-fill: white;
     -fx-background-color: #4CAF50;

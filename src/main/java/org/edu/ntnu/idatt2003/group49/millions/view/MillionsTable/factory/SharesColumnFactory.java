@@ -96,7 +96,7 @@ public class SharesColumnFactory extends TableColumnFactory {
       },
 
       (cell, share, value) -> {
-        MillionsStyler.updateChangeStyle(value, cell);
+        MillionsStyler.updateChangeStyle((Double) value, cell);
       }
     );
 
