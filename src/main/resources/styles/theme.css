@@ -1,3 +1,19 @@
+.default-cell {
+    -fx-text-fill: white;
+}
+
+.default-cell.positive-change {
+    -fx-text-fill: #4CAF50;
+}
+
+.default-cell.negative-change {
+    -fx-text-fill: #E57373;
+}
+
+.default-cell.zero-change {
+    -fx-text-fill: #515151;
+}
+
 .positive-change {
     -fx-text-fill: #4CAF50;
 }

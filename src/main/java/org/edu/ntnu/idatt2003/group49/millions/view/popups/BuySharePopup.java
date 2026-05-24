@@ -1,5 +1,6 @@
 package org.edu.ntnu.idatt2003.group49.millions.view.popups;
 
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -33,9 +34,7 @@ public class BuySharePopup extends Popup {
 
   public BuySharePopup(PlayerController playerController) {
     this.playerController = playerController;
-    super();
-
-    getPopupPane().setCenter(buildPopup());
+    super("Buy Share");
 
     quantityField.getStyleClass().add("quantity-field");
     errorLabel.getStyleClass().add("error-label");
@@ -53,11 +52,14 @@ public class BuySharePopup extends Popup {
         onBuy.accept(request);
       }
 
-      hide();
+      setContent(createReceipt(request));
     });
+
+    initializePopup();
   }
 
-  private VBox buildPopup() {
+  @Override
+  protected Node createContent() {
     HBox infoBox = createInfoBox();
     HBox spacerBox = new HBox();
     VBox inputBox = createInputBox();
@@ -96,6 +98,9 @@ public class BuySharePopup extends Popup {
     setTitle("Buy " + stock.getCompany() + " Shares");
     quantityField.clear();
 
+    setContent(createContent());
+    setPopupSize(300, 350);
+
     symbolLabel.setText(stock.getSymbol());
     cashLabel.setText("$" + playerController.getMoney().toEngineeringString());
     priceLabel.setText("$" + price.toEngineeringString());
@@ -104,6 +109,46 @@ public class BuySharePopup extends Popup {
 
     setVisible(true);
     setManaged(true);
+  }
+
+  private Node createReceipt(Request request) {
+    setTitle("Purchase Receipt");
+
+    setPopupSize(250, 250);
+
+    Label idSymbolLabel = new Label("Symbol:");
+    Label idCashLabel = new Label("Cash:");
+    Label idPriceLabel = new Label("Price:");
+    Label idQuantityLabel = new Label("Quantity");
+    Label idTotalLabel = new Label("Total:");
+
+    VBox identifiers = new VBox(idSymbolLabel, idCashLabel, idPriceLabel, idQuantityLabel, idTotalLabel);
+
+    VBox info = new VBox(symbolLabel, cashLabel, priceLabel, new Label(request.quantity().toString()), totalLabel);
+
+    HBox infoBox = new HBox(identifiers, info);
+    infoBox.getStyleClass().add("info-box");
+
+    infoBox.setMaxHeight(Double.MAX_VALUE);
+
+    Button closeButton = new Button("Close");
+    closeButton.getStyleClass().addAll("button-reset", "close-button");
+
+    closeButton.setOnAction(e -> {
+      hide();
+    });
+
+    closeButton.setMaxHeight(Double.MAX_VALUE);
+    closeButton.setMaxWidth(Double.MAX_VALUE);
+
+    VBox receiptBox = new VBox(infoBox, closeButton);
+    receiptBox.getStyleClass().add("receipt-box");
+
+    receiptBox.setSpacing(5);
+
+    VBox.setVgrow(infoBox, Priority.ALWAYS);
+
+    return receiptBox;
   }
 
   private HBox createInfoBox() {
@@ -150,7 +195,7 @@ public class BuySharePopup extends Popup {
     if (quantityField.getText().isBlank()) {
       buyButton.setDisable(true);
       totalLabel.setText("0");
-      hideError();
+      hideError(errorLabel);
       return;
     }
 
@@ -163,34 +208,23 @@ public class BuySharePopup extends Popup {
       totalLabel.setText("$" + total.toEngineeringString());
 
       if (quantity.signum() <= 0) {
-        showError("Quantity must be greater than 0");
+        showError("Quantity must be greater than 0", errorLabel);
         buyButton.setDisable(true);
         return;
       }
 
       if (playerController.getMoney().compareTo(total) < 0) {
-        showError("Insufficient funds");
+        showError("Insufficient funds", errorLabel);
         buyButton.setDisable(true);
         return;
       }
 
-      hideError();
+      hideError(errorLabel);
       buyButton.setDisable(false);
 
     } catch (NumberFormatException e) {
-      showError("Quantity must be a number");
+      showError("Quantity must be a number", errorLabel);
       buyButton.setDisable(true);
     }
-  }
-
-  private void showError(String message) {
-    errorLabel.setText(message);
-    errorLabel.setVisible(true);
-    errorLabel.setManaged(true);
-  }
-
-  private void hideError() {
-    errorLabel.setVisible(false);
-    errorLabel.setManaged(true);
   }
 }
