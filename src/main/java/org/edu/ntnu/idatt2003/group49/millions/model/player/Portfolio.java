@@ -14,8 +14,8 @@ import java.util.logging.Logger;
 public class Portfolio {
   static Logger logger = Logger.getLogger(Portfolio.class.getName());
 
-  private final List<Share> shares;
-  private final Map<Integer, BigDecimal> valueMap;
+  private List<Share> shares;
+  private Map<Integer, BigDecimal> valueMap;
 
   public Portfolio() {
     shares = new ArrayList<>();
@@ -43,6 +43,14 @@ public class Portfolio {
     return shares.stream()
         .filter(s -> Objects.equals(s.getStock().getSymbol(), symbol))
         .toList();
+  }
+
+  public void setShares(List<Share> shares) {
+    this.shares = shares;
+  }
+
+  public void setValueMap(Map<Integer, BigDecimal> valueMap) {
+    this.valueMap = valueMap;
   }
 
   public boolean contains(Share share) {

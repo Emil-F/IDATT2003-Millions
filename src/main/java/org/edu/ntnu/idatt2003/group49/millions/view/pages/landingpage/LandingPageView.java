@@ -12,6 +12,13 @@ import javafx.util.Duration;
 import org.edu.ntnu.idatt2003.group49.millions.config.PreDefinedExchanges;
 import org.edu.ntnu.idatt2003.group49.millions.controller.GameController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
+import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsSaveFileHandler;
+import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.LoadGameTable;
+import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
+import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.GameSaveColumnFactory;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 
 import java.io.File;
@@ -20,17 +27,29 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.logging.Logger;
 
 
 public class LandingPageView extends MillionsView {
+  static Logger logger = Logger.getLogger(LandingPageView.class.getName());
+
   private final Navigator navigator;
   private final GameController gameController;
+  private final MillionsSaveFileHandler saveFileHandler;
   private BigDecimal selectedStartingMoney;
   private Path selectedCsvPath;
 
-  public LandingPageView(Navigator navigator, GameController gameController) {
+  private GameSave selectedSave;
+
+  private final LoadGameTable loadGameTable;
+  private final TableSelectionModel<GameSave> selectionModel;
+
+  public LandingPageView(Navigator navigator, GameController gameController, MillionsSaveFileHandler saveFileHandler) {
     this.navigator = navigator;
     this.gameController = gameController;
+    this.saveFileHandler = saveFileHandler;
+    this.selectionModel = new TableSelectionModel<>();
+    this.loadGameTable = new LoadGameTable(new GameSaveColumnFactory(), selectionModel);
 
     getStylesheets().add(Objects.requireNonNull(
             getClass().getResource("/styles/landingPage.css")
@@ -40,6 +59,9 @@ public class LandingPageView extends MillionsView {
 
   @Override
   protected Pane build() {
+    selectionModel.selectedItemProperty().addListener((obs, oldSave, newSave) -> {
+      selectedSave = newSave;
+    });
     return buildMainMenu();
   }
 
@@ -53,6 +75,7 @@ public class LandingPageView extends MillionsView {
     Button startGameBtn = createMenuButton("Start Game");
     startGameBtn.setOnAction(event -> body.getChildren().add(buildNewGameOverlay()));
     Button loadGameBtn = createMenuButton("Load Game");
+    loadGameBtn.setOnAction(e -> body.getChildren().add(buildLoadGameOverlay()));
     Button settingsBtn = createMenuButton("Settings");
 
     menu.getChildren().addAll(
@@ -136,6 +159,45 @@ public class LandingPageView extends MillionsView {
     errorLabel.setText("");
     overlay.getChildren().add(form);
     return overlay;
+  }
+
+  private Pane buildLoadGameOverlay() {
+    StackPane overlay = new StackPane();
+    overlay.getStyleClass().add("landing-overlay");
+
+    VBox form = new VBox();
+    form.getStyleClass().add("new-game-form");
+
+    Label title = new Label("Load Game");
+    title.getStyleClass().add("landing-title");
+
+    Label selectedCSVLabel = new Label("No CSV file selected");
+    selectedCSVLabel.getStyleClass().add("landing-label");
+
+    ComboBox<String> csvDropdown = createPredefinedCSVDropdown(selectedCSVLabel);
+    Button chooseCSVBtn = createChooseCsvButton(selectedCSVLabel, csvDropdown);
+
+    Button continueBtn = createMenuButton("Load Game");
+    continueBtn.setOnAction(event -> handleLoadGame());
+
+    form.getChildren().addAll(
+      title,
+      loadGameTable,
+      continueBtn
+    );
+
+    overlay.getChildren().add(form);
+    updateTable();
+    return overlay;
+  }
+
+  private void updateTable() {
+    loadGameTable.setItems(saveFileHandler.readAllSaveFiles(Path.of("saves")));
+  }
+
+  private void handleLoadGame() {
+    gameController.loadGame(selectedSave);
+    navigator.goToDashboard();
   }
 
   private ToggleButton createCapitalButton(String text, BigDecimal amount, ToggleGroup group, TextField customCapitalField) {

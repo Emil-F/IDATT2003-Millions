@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -34,7 +35,7 @@ class EndGameServiceTest {
     exchange = new Exchange("Test exchange", List.of(appleStock, nvidiaStock));
     player = new Player("player", new BigDecimal("10000"));
 
-    session = new GameSession(player, exchange);
+    session = new GameSession(UUID.randomUUID(), player, exchange);
   }
 
   @Test

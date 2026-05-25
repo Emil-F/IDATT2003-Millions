@@ -9,7 +9,10 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.edu.ntnu.idatt2003.group49.millions.helper.ViewFactory;
-import org.edu.ntnu.idatt2003.group49.millions.utils.io.CSVMillionsFileReader;
+import org.edu.ntnu.idatt2003.group49.millions.utils.io.CSVFileHandler;
+import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsCSVFileHandler;
+import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsSaveFileHandler;
+import org.edu.ntnu.idatt2003.group49.millions.utils.io.SaveFileHandler;
 
 import java.util.Objects;
 
@@ -34,11 +37,13 @@ public class MillionsApp extends Application {
 
   @Override
   public void init() {
-    this.gameController = new GameController(new CSVMillionsFileReader());
+    MillionsCSVFileHandler csvFileHandler = new CSVFileHandler();
+    MillionsSaveFileHandler saveFileHandler = new SaveFileHandler();
+    this.gameController = new GameController(csvFileHandler, saveFileHandler);
     this.root = new BorderPane();
     this.nav = new NavController(root);
 
-    ViewFactory viewFactory = new ViewFactory(nav, gameController);
+    ViewFactory viewFactory = new ViewFactory(nav, gameController, saveFileHandler);
     this.nav.setViewFactory(viewFactory);
   }
 

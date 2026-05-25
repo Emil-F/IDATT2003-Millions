@@ -24,8 +24,6 @@ public class ExchangeController {
   public void advance() {
     exchange.advance();
     logger.info("Advanced to week " + exchange.getWeek());
-
-    CSVWriter.appendStockPricesToFile(Path.of("data/stock_data.csv"), getStockMap());
   }
 
   public Map<String, Stock> getStockMap() {

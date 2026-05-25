@@ -6,6 +6,7 @@ import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.model.GameSession;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
+import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsSaveFileHandler;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.HeaderView;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.dashboard.DashboardView;
@@ -18,10 +19,12 @@ import org.edu.ntnu.idatt2003.group49.millions.view.pages.tradingpage.TradingPag
 public class ViewFactory {
   private final Navigator navigator;
   private final GameController gameController;
+  private final MillionsSaveFileHandler saveFileHandler;
 
-  public ViewFactory(Navigator navigator, GameController gameController) {
+  public ViewFactory(Navigator navigator, GameController gameController, MillionsSaveFileHandler saveFileHandler) {
     this.navigator = navigator;
     this.gameController = gameController;
+    this.saveFileHandler = saveFileHandler;
   }
 
   public HeaderView createHeaderView() {
@@ -41,7 +44,7 @@ public class ViewFactory {
   }
 
   public LandingPageView createLandingPageView() {
-    return new LandingPageView(navigator, gameController);
+    return new LandingPageView(navigator, gameController, saveFileHandler);
   }
 
   public TradingPageView createTradingPageView() {

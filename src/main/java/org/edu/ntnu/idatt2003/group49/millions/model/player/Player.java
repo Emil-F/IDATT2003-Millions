@@ -41,6 +41,10 @@ public class Player {
     return money;
   }
 
+  public void setMoney(BigDecimal money) {
+    this.money = money;
+  }
+
   public BigDecimal getStartingMoney() {
     return startingMoney;
   }

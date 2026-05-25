@@ -42,8 +42,6 @@ public class Exchange extends ExchangeSubject {
     this.stockMap = new LinkedHashMap<>();
     stocks.forEach(stock -> stockMap.put(stock.getSymbol(), stock));
     this.random = new Random();
-
-    CSVWriter.writeStockDataToFile(Path.of("data/stock_data.csv"), stockMap);
   }
 
   public String getName() {
@@ -52,6 +50,10 @@ public class Exchange extends ExchangeSubject {
 
   public int getWeek() {
     return week;
+  }
+
+  public void setWeek(int week) {
+    this.week = week;
   }
 
   public Map<String, Stock> getStockMap() {

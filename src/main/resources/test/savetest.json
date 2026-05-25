@@ -1,0 +1,9 @@
+{
+  "saveVersion" : 1,
+  "currentWeek" : 1,
+  "player" : {
+    "name" : "Emil",
+    "startingMoney" : 100,
+    "money" : 500
+  }
+}
