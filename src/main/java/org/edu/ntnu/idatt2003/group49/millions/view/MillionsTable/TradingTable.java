@@ -6,13 +6,17 @@ import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.StocksColumnFactory;
 
 import java.util.List;
+import java.util.Objects;
 
 public class TradingTable extends MillionsTable<Stock> {
   private final StocksColumnFactory columnFactory;
 
   public TradingTable(StocksColumnFactory columnFactory, TableSelectionModel<Stock> selectionModel) {
-    this.columnFactory = columnFactory;
     super();
+
+    this.columnFactory = columnFactory;
+
+    initializeColumns();
 
     table.setRowFactory(_ -> {
       TableRow<Stock> row = new TableRow<>();

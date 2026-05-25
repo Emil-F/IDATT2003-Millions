@@ -8,8 +8,10 @@ import javafx.scene.control.TableColumn;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
+import org.edu.ntnu.idatt2003.group49.millions.view.MillionsStyler;
 import org.edu.ntnu.idatt2003.group49.millions.view.popups.BuySharePopup;
 
+import java.util.Objects;
 import java.util.logging.Logger;
 
 public class StocksColumnFactory extends TableColumnFactory {
@@ -120,22 +122,7 @@ public class StocksColumnFactory extends TableColumnFactory {
       },
 
       (cell, stock, value) -> {
-        if (stock.getCurrentChange().signum() > 0) {
-          cell.getStyleClass().removeAll("normal-cell", "negative-change", "zero-change");
-          cell.getStyleClass().add("positive-change");
-
-          cell.setText("+" + value + "%");
-        } else if (stock.getCurrentChange().signum() < 0) {
-          cell.getStyleClass().removeAll("normal-cell", "positive-change", "zero-change");
-          cell.getStyleClass().add("negative-change");
-
-          cell.setText(value + "%");
-        } else {
-          cell.getStyleClass().removeAll("normal-cell", "positive-change", "negative-change");
-          cell.getStyleClass().add("zero-change");
-
-          cell.setText(value + "%");
-        }
+        MillionsStyler.updateChangeStyle(stock.getCurrentChange().doubleValue(), cell);
       }
     );
 
@@ -160,11 +147,9 @@ public class StocksColumnFactory extends TableColumnFactory {
             playerController.addValue(exchangeController.getWeek());
           } catch (NullPointerException | IllegalArgumentException | IllegalStateException e) {
             logger.severe("Could not continue with purchase! " + e.getMessage());
-            System.out.println("Total: " + exchangeController.getStock(request.symbol()).getSalesPrice().multiply(request.quantity()));
-            System.out.println("QTY: " + request.quantity());
+            logger.info("Total: " + exchangeController.getStock(request.symbol()).getSalesPrice().multiply(request.quantity()));
+            logger.info("QTY: " + request.quantity());
           }
-
-          System.out.println(request.player().getMoney());
         });
 
         System.out.println("Clicked stock: " + stock);
@@ -181,27 +166,6 @@ public class StocksColumnFactory extends TableColumnFactory {
     );
 
     return buyColumn;
-  }
-
-  public TableColumn<Stock, String> createSellColumn() {
-    TableColumn<Stock, String> sellColumn = createTableColumn(
-      new TableColumn<>(""),
-      (stock, value) -> {
-        System.out.println("Clicked stock: " + stock);
-        System.out.println("Clicked value: " + value);
-      },
-
-      (cell, stock, value) -> {
-        cell.getStyleClass().remove("");
-        cell.getStyleClass().add("sell-cell");
-      }
-    );
-
-    sellColumn.setCellValueFactory(cellData ->
-      new SimpleStringProperty("SELL")
-    );
-
-    return sellColumn;
   }
 
   public TableColumn<Stock, String> createSectorColumn() {

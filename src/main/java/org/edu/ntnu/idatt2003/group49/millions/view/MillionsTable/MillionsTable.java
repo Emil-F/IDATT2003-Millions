@@ -14,20 +14,17 @@ import java.util.Objects;
 
 public abstract class MillionsTable<T> extends MillionsView {
   private final ObservableList<T> list = FXCollections.observableArrayList();
-  protected final TableView<T> table;
+  protected final TableView<T> table = new TableView<>();
 
   public MillionsTable() {
-    this.table = createTable();
-
     setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
 
-    getStylesheets().add(Objects.requireNonNull(
-      getClass().getResource("/styles/table.css")
-    ).toExternalForm());
+    getStylesheets().addAll(
+      Objects.requireNonNull(getClass().getResource("/styles/table.css")).toExternalForm(),
+      Objects.requireNonNull(getClass().getResource("/styles/theme.css")).toExternalForm()
+    );
 
-    getStylesheets().add(Objects.requireNonNull(
-      getClass().getResource("/styles/theme.css")
-    ).toExternalForm());
+    configureTable();
 
     getChildren().add(build());
   }
@@ -47,21 +44,19 @@ public abstract class MillionsTable<T> extends MillionsView {
     return vBox;
   }
 
-  private TableView<T> createTable() {
-    TableView<T> table = new TableView<>();
-
+  private void configureTable() {
     table.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
     table.setMinHeight(0);
 
-    table.getColumns().setAll(createColumns());
-
     table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
+  }
+
+  protected final void initializeColumns() {
+    table.getColumns().setAll(createColumns());
 
     table.getColumns().forEach(col -> {
       col.setReorderable(false);
     });
-
-    return table;
   }
 
   protected abstract List<TableColumn<T, ?>> createColumns();
