@@ -8,6 +8,8 @@ import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class GameSaveColumnFactory extends TableColumnFactory {
   public GameSaveColumnFactory() {}
@@ -56,6 +58,7 @@ public class GameSaveColumnFactory extends TableColumnFactory {
         System.out.println("Clicked value: " + value);
       },
       (cell, save, value) -> {
+        cell.setText("$" + value);
       }
     );
 
@@ -64,5 +67,26 @@ public class GameSaveColumnFactory extends TableColumnFactory {
     );
 
     return netWorthCol;
+  }
+
+  public TableColumn<GameSave, String> createDateColumn() {
+    TableColumn<GameSave, String> dateCol = createTableColumn(
+      new TableColumn<>("Last Saved"),
+      (save, value) -> {
+        System.out.println("Clicked save: " + save);
+        System.out.println("Clicked value: " + value);
+      },
+      (cell, save, value) -> {
+      }
+    );
+
+    dateCol.setCellValueFactory(cellData -> {
+      DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+      LocalDateTime now = LocalDateTime.parse(cellData.getValue().timestamp());
+
+      return new SimpleStringProperty(formatter.format(now));
+    });
+
+    return dateCol;
   }
 }

@@ -21,30 +21,37 @@ public class LoadGame extends MillionsView {
   private final GameController gameController;
   private final MillionsSaveFileHandler saveFileHandler;
 
+  private final TableSelectionModel<GameSave> selectionModel;
+
   private final LoadGameTable loadGameTable;
   private GameSave selectedSave;
+
+  private Button loadGameBtn = LandingPageView.createMenuButton("Load Game");
 
   public LoadGame(Navigator navigator, GameController gameController, MillionsSaveFileHandler saveFileHandler) {
     this.navigator = navigator;
     this.gameController = gameController;
     this.saveFileHandler = saveFileHandler;
-    TableSelectionModel<GameSave> selectionModel = new TableSelectionModel<>();
+    this.selectionModel = new TableSelectionModel<>();
     this.loadGameTable = new LoadGameTable(new GameSaveColumnFactory(), selectionModel);
 
-    selectionModel.selectedItemProperty().addListener((obs, oldSave, newSave) -> {
-      selectedSave = newSave;
-    });
+    loadGameBtn.setOnAction(e -> handleLoadGame());
 
     getChildren().add(build());
   }
 
   @Override
   protected Pane build() {
+    selectionModel.selectedItemProperty().addListener((obs, oldSave, newSave) -> {
+      selectedSave = newSave;
+      updateLoadGameButton();
+    });
+
     StackPane overlay = new StackPane();
     overlay.getStyleClass().add("landing-overlay");
 
     VBox form = new VBox();
-    form.getStyleClass().add("new-game-form");
+    form.getStyleClass().add("load-game-form");
 
     Label title = new Label("Load Game");
     title.getStyleClass().add("landing-title");
@@ -52,26 +59,36 @@ public class LoadGame extends MillionsView {
     Label selectedCSVLabel = new Label("No CSV file selected");
     selectedCSVLabel.getStyleClass().add("landing-label");
 
-    Button continueBtn = LandingPageView.createMenuButton("Load Game");
-    continueBtn.setOnAction(event -> handleLoadGame());
-
     Button backButton = LandingPageView.createBackButton();
     backButton.setOnAction(e -> navigator.goToLandingPage());
+
+    loadGameTable.setMaxWidth(750);
 
     form.getChildren().addAll(
       title,
       loadGameTable,
-      continueBtn,
+      loadGameBtn,
       backButton
     );
 
     updateTable();
+    updateLoadGameButton();
     overlay.getChildren().add(form);
     return overlay;
   }
 
   private void updateTable() {
     loadGameTable.setItems(saveFileHandler.readAllSaveFiles(Path.of("saves/")));
+  }
+
+  private void updateLoadGameButton() {
+    System.out.println(selectedSave);
+    if (selectedSave == null) {
+      loadGameBtn.setDisable(true);
+      return;
+    }
+
+    loadGameBtn.setDisable(false);
   }
 
   private void handleLoadGame() {

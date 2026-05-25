@@ -1,5 +1,6 @@
 package org.edu.ntnu.idatt2003.group49.millions.view.pages.landingpage;
 
+import javafx.application.Platform;
 import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
@@ -46,8 +47,10 @@ public class LandingPageView extends MillionsView {
     startGameBtn.setOnAction(event -> body.getChildren().add(newGameScreen));
     Button loadGameBtn = createMenuButton("Load Game");
     loadGameBtn.setOnAction(e -> body.getChildren().add(loadGameScreen));
+    Button exitGameBtn = createMenuButton("Exit Game");
+    exitGameBtn.setOnAction(e -> Platform.exit());
 
-    VBox menu = new VBox(startGameBtn, loadGameBtn);
+    VBox menu = new VBox(startGameBtn, loadGameBtn, exitGameBtn);
     menu.getStyleClass().add("landing-menu");
 
     body.getChildren().add(menu);
