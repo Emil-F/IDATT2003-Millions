@@ -165,11 +165,16 @@
     -fx-border-color: transparent;
     -fx-font-size: 14px;
     -fx-font-weight: bold;
-    -fx-padding: 8px 10px;
+    -fx-padding: 5;
 }
 
 .end-game-btn:hover {
     -fx-background-color: derive(#E57373, -10%);
     -fx-border-color: #BFDDFF;
     -fx-cursor: hand;
+}
+
+.end-box {
+    -fx-padding: 5;
+    -fx-alignment: CENTER;
 }

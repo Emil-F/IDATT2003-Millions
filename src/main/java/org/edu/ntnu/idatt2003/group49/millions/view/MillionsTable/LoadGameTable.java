@@ -35,7 +35,8 @@ public class LoadGameTable extends MillionsTable<GameSave> {
     return List.of(
       columnFactory.createWeekColumn(),
       columnFactory.createNameColumn(),
-      columnFactory.createNetWorthColumn()
+      columnFactory.createNetWorthColumn(),
+      columnFactory.createDateColumn()
     );
   }
 }

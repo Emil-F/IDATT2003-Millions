@@ -45,6 +45,19 @@
     -fx-max-height: 500px;
 }
 
+.load-game-form {
+    -fx-background-color: #111827;
+    -fx-border-color: #243043;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 24px;
+    -fx-spacing: 12px;
+    -fx-alignment: center;
+    -fx-max-width: 800px;
+    -fx-max-height: 500px;
+}
+
 .landing-title {
     -fx-text-fill: white;
     -fx-font-size: 24px;
@@ -174,4 +187,20 @@
     -fx-border-color: #859BB4;
     -fx-border-width: 1px;
     -fx-padding: 6px 8px;
+}
+
+.back-button {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #859BB4;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-pref-width: 100px;
+    -fx-pref-height: 50px;
+}
+
+.back-button:hover {
+    -fx-background-color: #243043;
+    -fx-border-color: #BFDDFF;
+    -fx-text-fill: #BFDDFF;
+    -fx-cursor: hand;
 }

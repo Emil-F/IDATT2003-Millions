@@ -16,7 +16,9 @@ import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsCSVFileHandler;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsSaveFileHandler;
 import org.edu.ntnu.idatt2003.group49.millions.service.EndGameService;
 
+import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -212,7 +214,12 @@ public class GameController {
    * @return a summary of the completed game, or empty if no game is active
    */
   public Optional<GameSummary> finishActiveGame() {
+    try {
+      Files.deleteIfExists(Path.of("saves/" + activeSession.getGameId() + ".json"));
+      Files.deleteIfExists(Path.of("data/" + activeSession.getGameId() + ".csv"));
+    } catch (IOException e) {
+      logger.severe("Could not delete file. " + e.getMessage());
+    }
     return getActiveSession().map(endGameService::finishGame);
   }
-
 }
