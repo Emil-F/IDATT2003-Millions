@@ -4,15 +4,22 @@ import javafx.scene.Scene;
 import org.edu.ntnu.idatt2003.group49.millions.helper.KeyboardInputHandler;
 import org.edu.ntnu.idatt2003.group49.millions.model.GameSession;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
+import org.edu.ntnu.idatt2003.group49.millions.model.player.Portfolio;
+import org.edu.ntnu.idatt2003.group49.millions.model.player.TransactionArchive;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.*;
+import org.edu.ntnu.idatt2003.group49.millions.utils.io.GameSaveWriter;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsFileReader;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Path;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+import java.util.logging.Logger;
 
 /**
  * Handles setup and lifecycle state for the active game session.
@@ -20,9 +27,15 @@ import java.util.Optional;
  * the resulting {@link GameSession}.
  */
 public class GameController {
+  static Logger logger = Logger.getLogger(GameSession.class.getName());
+  private static final DateTimeFormatter FILE_TIME_FORMAT =
+    DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
+
   private GameSession activeSession;
   private final MillionsFileReader fileReader;
   private Scene scene;
+
+  private int currentSaveVersion = 1;
 
   /**
    * Creates a game controller with the file reader used to load stock data.
@@ -60,16 +73,82 @@ public class GameController {
       Player player = new Player(name, startingMoney);
       List<Stock> stocks = fileReader.readStocks(csvPath);
       Exchange exchange = new Exchange("S&P 500", stocks);
-      KeyboardInputHandler keyboardInputHandler = new KeyboardInputHandler(scene, new ExchangeController(exchange));
+      KeyboardInputHandler keyboardInputHandler = new KeyboardInputHandler(scene, new ExchangeController(exchange), this);
 
-      activeSession = new GameSession(player, exchange);
+      activeSession = new GameSession(UUID.randomUUID(), player, exchange);
 
       return Optional.empty();
 
     } catch (Exception e) {
       return Optional.of("Could not start game");
     }
+  }
 
+  public void saveGame() {
+    if (activeSession == null) {
+      logger.warning("Trying to save with no active session");
+      return;
+    }
+
+    Exchange exchange = activeSession.getExchange();
+    Player player = activeSession.getPlayer();
+    Portfolio portfolio = player.getPortfolio();
+    TransactionArchive transactionArchive = player.getTransactionArchive();
+
+    PlayerSave playerSave = new PlayerSave(
+      player.getName(),
+      player.getStartingMoney(),
+      player.getMoney(),
+      player.getNetWorth()
+    );
+
+    List<ShareSave> portfolioShares = portfolio.getShares()
+      .stream()
+      .map(share -> {
+        Stock stock = share.getStock();
+        return new ShareSave(stock.getSymbol(), share.getQuantity(), share.getPurchasePrice());
+      }).toList();
+
+    PortfolioSave portfolioSave = new PortfolioSave(
+      portfolioShares,
+      portfolio.getValueMap()
+    );
+
+    List<TransactionSave> transactions = transactionArchive.getAllTransactions()
+      .stream()
+      .map(transaction -> {
+        Share share = transaction.getShare();
+        Stock stock = share.getStock();
+        return new TransactionSave(
+          stock.getSymbol(),
+          share.getQuantity(),
+          share.getPurchasePrice(),
+          transaction.getWeek(),
+          transaction.isCommited(),
+          transaction.getTransactionType()
+        );
+      }).toList();
+
+    TransactionArchiveSave transactionArchiveSave = new TransactionArchiveSave(transactions);
+
+    GameSave gameSave = new GameSave(
+      activeSession.getGameId(),
+      LocalDateTime.now().toString(),
+      currentSaveVersion,
+      exchange.getWeek(),
+      playerSave,
+      portfolioSave,
+      transactionArchiveSave
+    );
+
+    GameSaveWriter gameSaveWriter = new GameSaveWriter();
+
+    try {
+      gameSaveWriter.write(gameSave);
+      currentSaveVersion++;
+    } catch (IOException e) {
+      logger.severe("Could not write save file" + e.getMessage());
+    }
   }
 
   /**

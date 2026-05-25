@@ -1,0 +1,35 @@
+{
+  "saveId" : "e9459b2b-4507-4a3a-832b-61523724a8d8",
+  "timestamp" : "2026-05-25T10:45:22.057765",
+  "saveVersion" : 1,
+  "currentWeek" : 13,
+  "player" : {
+    "name" : "Emil",
+    "startingMoney" : 100000,
+    "money" : 94640.69,
+    "netWorth" : 99760.49
+  },
+  "portfolio" : {
+    "shares" : [ {
+      "symbol" : "MSFT",
+      "quantity" : 15,
+      "purchasePrice" : 355.51
+    } ],
+    "valueMap" : {
+      "10" : 5332.65,
+      "11" : 5293.50,
+      "12" : 5551.80,
+      "13" : 5119.80
+    }
+  },
+  "transactions" : {
+    "transactions" : [ {
+      "symbol" : "MSFT",
+      "quantity" : 15,
+      "purchasePrice" : 355.51,
+      "week" : 10,
+      "commited" : true,
+      "type" : "Buy"
+    } ]
+  }
+}
