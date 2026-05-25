@@ -83,23 +83,55 @@ public class CSVReader {
     return stocks;
   }
 
-  public static List<BigDecimal> findStockPricesInFile(Path path, String symbol) {
-    List<BigDecimal> data = new ArrayList<>();
-    try {
-      List<String> lines = Files.readAllLines(path);
+  public static List<Stock> readStocks(Path path) throws IOException {
+    List<String> lines = Files.readAllLines(path);
 
-      for (String line : lines) {
-        if (line.startsWith(symbol)) {
-          String[] col = line.split(",");
+    boolean hasSectorColumn = false;
+    List<Stock> stocks = new ArrayList<>();
 
-          for(int i = 2; i < col.length; i++) {
-            data.add(new BigDecimal(col[i].trim()));
-          }
-        }
+    for (String line : lines) {
+      if (line.isBlank()) {
+        continue;
       }
-    } catch (IOException e) {
-      throw new RuntimeException(e);
+
+      if (line.startsWith("#")) {
+        continue;
+      }
+
+      String lowerLine = line.toLowerCase();
+
+      if (lowerLine.startsWith("symbol,company")) {
+        hasSectorColumn = lowerLine.contains("sector");
+        continue;
+      }
+
+      stocks.add(parseStockLine(line, hasSectorColumn));
     }
-    return data;
+
+    return stocks;
+  }
+
+  public static Stock parseStockLine(String line, boolean hasSectorColumn) {
+    String[] columns = line.split(",");
+
+    String symbol = columns[0].trim();
+    String company = columns[1].trim();
+
+    String sector = "-";
+    int firstPriceIndex = 2;
+
+    if (hasSectorColumn) {
+      sector = columns[3].trim();
+    }
+
+    List<BigDecimal> prices = new ArrayList<>();
+
+    for (int i = 4; i < columns.length; i++) {
+      prices.add(new BigDecimal(columns[i].trim()));
+    }
+
+    Stock stock = new Stock(symbol, company, prices.getLast(), sector);
+    stock.setPrices(prices);
+    return stock;
   }
 }

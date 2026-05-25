@@ -12,6 +12,7 @@ import javafx.util.Duration;
 import org.edu.ntnu.idatt2003.group49.millions.config.PreDefinedExchanges;
 import org.edu.ntnu.idatt2003.group49.millions.controller.GameController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsSaveFileHandler;
@@ -26,14 +27,19 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.logging.Logger;
 
 
 public class LandingPageView extends MillionsView {
+  static Logger logger = Logger.getLogger(LandingPageView.class.getName());
+
   private final Navigator navigator;
   private final GameController gameController;
   private final MillionsSaveFileHandler saveFileHandler;
   private BigDecimal selectedStartingMoney;
   private Path selectedCsvPath;
+
+  private GameSave selectedSave;
 
   private final LoadGameTable loadGameTable;
   private final TableSelectionModel<GameSave> selectionModel;
@@ -53,6 +59,9 @@ public class LandingPageView extends MillionsView {
 
   @Override
   protected Pane build() {
+    selectionModel.selectedItemProperty().addListener((obs, oldSave, newSave) -> {
+      selectedSave = newSave;
+    });
     return buildMainMenu();
   }
 
@@ -186,7 +195,10 @@ public class LandingPageView extends MillionsView {
     loadGameTable.setItems(saveFileHandler.readAllSaveFiles(Path.of("saves")));
   }
 
-  private void handleLoadGame() {}
+  private void handleLoadGame() {
+    gameController.loadGame(selectedSave);
+    navigator.goToDashboard();
+  }
 
   private ToggleButton createCapitalButton(String text, BigDecimal amount, ToggleGroup group, TextField customCapitalField) {
     ToggleButton button = new ToggleButton(text);

@@ -10,6 +10,8 @@ import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Portfolio;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.TransactionArchive;
 import org.edu.ntnu.idatt2003.group49.millions.model.saves.*;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Purchase;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.TransactionFactory;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.CSVFileHandler;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsCSVFileHandler;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsSaveFileHandler;
@@ -86,8 +88,48 @@ public class GameController {
     }
   }
 
-  public void loadGame(Path path) {
+  public Optional<String> loadGame(GameSave save) {
+    try{
+      Player player = new Player(save.player().name(), save.player().startingMoney());
+      List<Stock> stocks = fileReader.readStocks(Path.of(save.stockDataPath()));
+      Exchange exchange = new Exchange("S&P 500", stocks);
+      KeyboardInputHandler keyboardInputHandler = new KeyboardInputHandler(scene, new ExchangeController(exchange), this);
 
+      exchange.setWeek(save.currentWeek());
+      player.setMoney(save.player().money());
+
+      save.portfolio().shares().forEach(s ->
+        player.getPortfolio().addShare(
+          new Share(exchange.getStock(s.symbol()), s.quantity(), s.purchasePrice())));
+
+      player.getPortfolio().setValueMap(save.portfolio().valueMap());
+
+      save.transactionArchive().transactions().forEach(transaction -> {
+        TransactionArchive transactionArchive = player.getTransactionArchive();
+        TransactionFactory transactionFactory = new TransactionFactory();
+
+        if (transaction.type().equals("Buy")) {
+          transactionArchive.add(transactionFactory
+            .createPurchase(exchange.getStock(transaction.symbol()), transaction.quantity(), transaction.week()));
+        } else if (transaction.type().equals("Sell")) {
+          transactionArchive.add(transactionFactory
+            .createSale(
+              new Share(exchange.getStock(
+                transaction.symbol()),
+                transaction.quantity(),
+                transaction.purchasePrice()),
+              transaction.quantity(),
+              transaction.week()));
+        }
+      });
+
+      activeSession = new GameSession(save.saveId(), player, exchange);
+
+      return Optional.empty();
+
+    } catch (Exception e) {
+      return Optional.of("Could not load game");
+    }
   }
 
   public void saveGame() {
@@ -137,9 +179,12 @@ public class GameController {
 
     TransactionArchiveSave transactionArchiveSave = new TransactionArchiveSave(transactions);
 
+    Path stockDataPath = Path.of("data/" + activeSession.getGameId() + ".csv");
+
     GameSave gameSave = new GameSave(
       activeSession.getGameId(),
       LocalDateTime.now().toString(),
+      stockDataPath.toString(),
       currentSaveVersion,
       exchange.getWeek(),
       playerSave,
@@ -148,7 +193,7 @@ public class GameController {
     );
 
     saveFileHandler.saveGame(gameSave);
-    fileReader.saveStockData(Path.of("data/" + gameSave.saveId() + ".csv"), exchange.getStockMap());
+    fileReader.saveStockData(stockDataPath, exchange.getStockMap());
     currentSaveVersion++;
   }
 

@@ -5,10 +5,11 @@ import java.util.UUID;
 public record GameSave(
   UUID saveId,
   String timestamp,
+  String stockDataPath,
   int saveVersion,
   int currentWeek,
   PlayerSave player,
   PortfolioSave portfolio,
-  TransactionArchiveSave transactions
+  TransactionArchiveSave transactionArchive
 ) {
 }

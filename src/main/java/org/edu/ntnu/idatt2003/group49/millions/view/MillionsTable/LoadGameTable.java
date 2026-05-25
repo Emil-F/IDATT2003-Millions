@@ -2,6 +2,7 @@ package org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable;
 
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
+import org.edu.ntnu.idatt2003.group49.millions.controller.GameController;
 import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.GameSaveColumnFactory;
 

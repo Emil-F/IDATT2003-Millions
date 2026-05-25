@@ -41,13 +41,6 @@ public class TransactionArchive {
         .toList();
   }
 
-  public List<Purchase> getPurchases() {
-    return transactions.stream()
-      .filter(t -> t instanceof Purchase)
-      .map(t -> (Purchase) t)
-      .toList();
-  }
-
   public List<Purchase> getPurchases(int week) {
     if (week < 0) {
       throw new IllegalArgumentException("week number cannot be negative");
@@ -60,13 +53,6 @@ public class TransactionArchive {
         .filter(t -> t instanceof Purchase && t.getWeek() == week)
         .map(t -> (Purchase) t)
         .toList();
-  }
-
-  public List<Sale> getSales() {
-    return transactions.stream()
-      .filter(t -> t instanceof Sale)
-      .map(t -> (Sale) t)
-      .toList();
   }
 
   public List<Sale> getSales(int week) {
