@@ -12,8 +12,11 @@ public class LoadGameTable extends MillionsTable<GameSave> {
   private final GameSaveColumnFactory columnFactory;
 
   public LoadGameTable(GameSaveColumnFactory columnFactory, TableSelectionModel<GameSave> selectionModel) {
-    this.columnFactory = columnFactory;
     super();
+
+    this.columnFactory = columnFactory;
+
+    initializeColumns();
 
     table.setRowFactory(_ -> {
       TableRow<GameSave> row = new TableRow<>();

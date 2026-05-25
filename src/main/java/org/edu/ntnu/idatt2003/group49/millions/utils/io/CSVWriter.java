@@ -36,7 +36,7 @@ public class CSVWriter {
       try (Writer writer = Files.newBufferedWriter(path)) {
         writer.write("# Stock Save Data" + System.lineSeparator());
         writer.write(System.lineSeparator());
-        writer.write("Symbol,Company,Price,Sector" + System.lineSeparator());
+        writer.write("# Symbol,Company,Price,Sector" + System.lineSeparator());
 
         stockMap.forEach((symbol, stock) -> {
           try {

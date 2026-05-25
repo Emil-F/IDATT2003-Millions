@@ -17,7 +17,8 @@ public class CSVFileHandler implements MillionsCSVFileHandler {
     try {
       return CSVReader.readStocks(path);
     } catch (IOException e) {
-      throw new RuntimeException(e);
+      logger.severe("Could not read stocks. " + e.getMessage());
+      return null;
     }
   }
 

@@ -105,38 +105,50 @@ public class CSVReader {
         continue;
       }
 
-      stocks.add(parseStockLine(line, hasSectorColumn));
+      Stock stock = parseStockLine(line);
+
+      if (stock != null) {
+        stocks.add(stock);
+      }
     }
 
     return stocks;
   }
 
-  public static Stock parseStockLine(String line, boolean hasSectorColumn) {
+  public static Stock parseStockLine(String line) {
     String[] columns = line.split(",");
+
+    if (columns.length < 3) {
+      throw new IllegalArgumentException("Invalid stock line: " + line);
+    }
 
     String symbol = columns[0].trim();
     String company = columns[1].trim();
     String startPrice = columns[2].trim();
 
     String sector = "-";
-    int firstPriceIndex = 2;
 
-    if (hasSectorColumn) {
+    if (columns.length >= 4) {
       sector = columns[3].trim();
     }
 
-    List<BigDecimal> prices = new ArrayList<>();
+    try {
+      Stock stock = new Stock(symbol, company, new BigDecimal(startPrice), sector);
+      List<BigDecimal> prices = new ArrayList<>();
+      prices.add(new BigDecimal(startPrice));
 
-    Stock stock = new Stock(symbol, company, new BigDecimal(startPrice), sector);
-    if (columns.length > 3) {
+      // Only relevant if you later support:
+      // symbol, company, price, sector, week1, week2, week3...
       for (int i = 4; i < columns.length; i++) {
         prices.add(new BigDecimal(columns[i].trim()));
       }
-      stock.setPrices(prices);
-    } else {
-      prices.add(new BigDecimal(startPrice));
-    }
 
-    return stock;
+      stock.setPrices(prices);
+
+      return stock;
+    } catch (NumberFormatException e) {
+      logger.warning("Invalid price for stock " + symbol + ": " + startPrice);
+      return null;
+    }
   }
 }
