@@ -175,3 +175,18 @@
     -fx-border-width: 1px;
     -fx-padding: 6px 8px;
 }
+
+.back-button {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #859BB4;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-pref-width: 100px;
+}
+
+.back-button:hover {
+    -fx-background-color: #243043;
+    -fx-border-color: #BFDDFF;
+    -fx-text-fill: #BFDDFF;
+    -fx-cursor: hand;
+}

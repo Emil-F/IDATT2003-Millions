@@ -144,16 +144,17 @@ public class LandingPageView extends MillionsView {
     continueBtn.setOnAction(event -> handleStartGame(nameField, customCapitalField, errorLabel));
 
     form.getChildren().addAll(
-            title,
-            nameField,
-            capitalLabel,
-            capitalChoices,
-            customCapitalField,
-            csvLabel,
-            csvSelector,
-            selectedCSVLabel,
-            errorLabel,
-            continueBtn
+      title,
+      nameField,
+      capitalLabel,
+      capitalChoices,
+      customCapitalField,
+      csvLabel,
+      csvSelector,
+      selectedCSVLabel,
+      errorLabel,
+      continueBtn,
+      createBackButton()
     );
 
     errorLabel.setText("");
@@ -183,7 +184,8 @@ public class LandingPageView extends MillionsView {
     form.getChildren().addAll(
       title,
       loadGameTable,
-      continueBtn
+      continueBtn,
+      createBackButton()
     );
 
     updateTable();
@@ -300,6 +302,13 @@ public class LandingPageView extends MillionsView {
     });
 
     return csvDropdown;
+  }
+
+  private Button createBackButton() {
+    Button backButton = new Button("Go Back");
+    backButton.getStyleClass().addAll("landing-button", "back-button");
+    backButton.setOnAction(e -> navigator.goToLandingPage());
+    return backButton;
   }
 
   private void handleStartGame(
