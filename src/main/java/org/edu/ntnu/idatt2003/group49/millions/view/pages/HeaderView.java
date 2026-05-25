@@ -128,8 +128,11 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
     VBox infoBox = new VBox(avatar, playerNameLabel);
     infoBox.getStyleClass().add("info-box");
 
-    HBox userSection = new HBox(createUserStats(), infoBox);
+    Button endGameButton = createEndGameButton();
+
+    HBox userSection = new HBox(createUserStats(), infoBox, endGameButton);
     userSection.getStyleClass().add("user-section");
+
 
     return userSection;
   }
@@ -166,6 +169,13 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
     navButton.getStyleClass().add("navbar-btn");
 
     return navButton;
+  }
+
+  private  Button createEndGameButton() {
+    Button button = new Button("End Game");
+    button.getStyleClass().add("end-game-btn");
+    button.setOnAction(e -> navigator.goToGameSummaryPage());
+    return button;
   }
 
   private void updateHeader() {

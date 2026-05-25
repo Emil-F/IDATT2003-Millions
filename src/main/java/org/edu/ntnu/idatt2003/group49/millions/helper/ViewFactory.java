@@ -9,6 +9,7 @@ import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.HeaderView;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.dashboard.DashboardView;
+import org.edu.ntnu.idatt2003.group49.millions.view.pages.gamesummarypage.GameSummaryView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.landingpage.LandingPageView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.playerpage.PlayerPageView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.tradingpage.TradingPageView;
@@ -69,5 +70,9 @@ public class ViewFactory {
     session.getExchange().addObserver(playerPageView);
 
     return playerPageView;
+  }
+
+  public GameSummaryView createGameSummaryView() {
+    return new GameSummaryView(navigator, gameController);
   }
 }

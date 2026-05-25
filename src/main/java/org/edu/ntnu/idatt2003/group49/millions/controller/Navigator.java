@@ -5,4 +5,5 @@ public interface Navigator {
   void goToLandingPage();
   void goToTradingPage();
   void goToPlayerPage();
+  void goToGameSummaryPage();
 }

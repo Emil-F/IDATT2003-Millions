@@ -158,3 +158,18 @@
 .net-worth-change {
     -fx-font-weight: bold;
 }
+
+.end-game-btn {
+    -fx-background-color: #E57373;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 10px;
+}
+
+.end-game-btn:hover {
+    -fx-background-color: derive(#E57373, -10%);
+    -fx-border-color: #BFDDFF;
+    -fx-cursor: hand;
+}
