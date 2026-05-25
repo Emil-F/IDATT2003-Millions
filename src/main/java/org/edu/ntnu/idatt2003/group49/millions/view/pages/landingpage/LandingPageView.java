@@ -186,13 +186,13 @@ public class LandingPageView extends MillionsView {
       continueBtn
     );
 
-    overlay.getChildren().add(form);
     updateTable();
+    overlay.getChildren().add(form);
     return overlay;
   }
 
   private void updateTable() {
-    loadGameTable.setItems(saveFileHandler.readAllSaveFiles(Path.of("saves")));
+    loadGameTable.setItems(saveFileHandler.readAllSaveFiles(Path.of("saves/")));
   }
 
   private void handleLoadGame() {
