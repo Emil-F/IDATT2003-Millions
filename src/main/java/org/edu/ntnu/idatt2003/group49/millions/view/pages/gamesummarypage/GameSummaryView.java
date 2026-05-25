@@ -94,15 +94,8 @@ public class GameSummaryView extends MillionsView {
     VBox summaryBox = new VBox(
         createSummaryRow("Player", summary.playerName()),
         createSummaryRow("Starting money", formatMoney(summary.startingMoney())),
-        createSummaryRow("Final cash", formatMoney(summary.finalCash())),
         createSummaryRow("Final net worth", formatMoney(summary.finalNetWorth())),
-        createSummaryRow(
-            "Profit/loss",
-            formatMoney(summary.profitLoss())
-                + " ("
-                + summary.profitLossPercent().setScale(2, RoundingMode.HALF_UP)
-                + "%)"
-        ),
+        createProfitLossRow(summary),
         createSummaryRow("Final status", summary.status().name()),
         createSummaryRow("Transactions", String.valueOf(summary.transactionCount())),
         createSummaryRow("Weeks played", String.valueOf(summary.weeksPlayed()))
@@ -135,6 +128,29 @@ public class GameSummaryView extends MillionsView {
 
   private String formatMoney(BigDecimal value) {
     return "$" + value.setScale(2, RoundingMode.HALF_UP);
+  }
+
+  private HBox createProfitLossRow(GameSummary summary) {
+    String value = formatMoney(summary.profitLoss())
+        + " ("
+        + summary.profitLossPercent().setScale(2, RoundingMode.HALF_UP)
+        + "%)";
+
+    HBox row = createSummaryRow("Profit/loss", value);
+
+    Label valueLabel = (Label) row.getChildren().get(1);
+
+    valueLabel.getStyleClass().removeAll("positive-change", "negative-change", "zero-change");
+
+    if (summary.profitLoss().signum() > 0) {
+      valueLabel.getStyleClass().add("positive-change");
+    } else if (summary.profitLoss().signum() < 0) {
+      valueLabel.getStyleClass().add("negative-change");
+    } else {
+      valueLabel.getStyleClass().add("zero-change");
+    }
+
+    return row;
   }
 
   private void returnToMainMenu() {

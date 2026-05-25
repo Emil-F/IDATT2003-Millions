@@ -89,3 +89,15 @@
     -fx-text-fill: white;
     -fx-font-weight: bold;
 }
+
+.end-game-summary-value.positive-change {
+    -fx-text-fill: #4CAF50;
+}
+
+.end-game-summary-value.negative-change {
+    -fx-text-fill: #E57373;
+}
+
+.end-game-summary-value.zero-change {
+    -fx-text-fill: #515151;
+}
