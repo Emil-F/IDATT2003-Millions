@@ -3,6 +3,7 @@ package org.edu.ntnu.idatt2003.group49.millions.controller;
 import javafx.scene.Scene;
 import org.edu.ntnu.idatt2003.group49.millions.helper.KeyboardInputHandler;
 import org.edu.ntnu.idatt2003.group49.millions.model.GameSession;
+import org.edu.ntnu.idatt2003.group49.millions.model.endgame.GameSummary;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
@@ -10,11 +11,10 @@ import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Portfolio;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.TransactionArchive;
 import org.edu.ntnu.idatt2003.group49.millions.model.saves.*;
-import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Purchase;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.TransactionFactory;
-import org.edu.ntnu.idatt2003.group49.millions.utils.io.CSVFileHandler;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsCSVFileHandler;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsSaveFileHandler;
+import org.edu.ntnu.idatt2003.group49.millions.service.EndGameService;
 
 import java.math.BigDecimal;
 import java.nio.file.Path;
@@ -36,6 +36,7 @@ public class GameController {
   private GameSession activeSession;
   private final MillionsCSVFileHandler fileReader;
   private final MillionsSaveFileHandler saveFileHandler;
+  private final EndGameService endGameService;
   private Scene scene;
 
   private int currentSaveVersion = 1;
@@ -48,6 +49,7 @@ public class GameController {
    */
   public GameController(MillionsCSVFileHandler fileReader, MillionsSaveFileHandler saveFileHandler) {
     this.fileReader = Objects.requireNonNull(fileReader, "fileReader requires non null");
+    this.endGameService = new EndGameService();
     this.saveFileHandler = Objects.requireNonNull(saveFileHandler, "saveFileHandler is null");
   }
 
@@ -202,6 +204,15 @@ public class GameController {
    */
   public void clearSession() {
     activeSession = null;
+  }
+
+  /**
+   * Finishes the active game by selling all owned shares and returning a final summary.
+   *
+   * @return a summary of the completed game, or empty if no game is active
+   */
+  public Optional<GameSummary> finishActiveGame() {
+    return getActiveSession().map(endGameService::finishGame);
   }
 
 }

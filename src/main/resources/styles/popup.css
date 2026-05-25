@@ -138,3 +138,26 @@
     -fx-background-insets: 0;
     -fx-border-insets: 0;
 }
+
+.receipt-box {
+    -fx-padding: 5;
+    -fx-background-color: #1E293B;
+    -fx-alignment: CENTER;
+}
+
+.close-button {
+    -fx-text-fill: white;
+    -fx-background-color: #E57373;
+    -fx-border-color: transparent;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+    -fx-padding: 10;
+    -fx-font-size: 14px;
+}
+
+.close-button:hover {
+    -fx-text-fill: white;
+    -fx-background-color: derive(#E57373, -10%);
+    -fx-border-color: #859BB4;
+    -fx-cursor: hand;
+}

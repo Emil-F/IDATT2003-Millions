@@ -11,8 +11,11 @@ public class TransactionTable extends MillionsTable<Transaction> {
   private final TransactionsColumnFactory columnFactory;
 
   public TransactionTable(TransactionsColumnFactory columnFactory, TableSelectionModel<Transaction> selectionModel) {
-    this.columnFactory = columnFactory;
     super();
+
+    this.columnFactory = columnFactory;
+
+    initializeColumns();
 
     table.setRowFactory(_ -> {
       TableRow<Transaction> row = new TableRow<>();
