@@ -64,6 +64,10 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
 
     HBox userSection = createUserSection();
 
+    title.minWidthProperty().bind(userSection.widthProperty());
+    title.prefWidthProperty().bind(userSection.widthProperty());
+    title.maxWidthProperty().bind(userSection.widthProperty());
+
     spacer.minWidthProperty().bind(navbar.widthProperty());
     spacer.prefWidthProperty().bind(navbar.widthProperty());
     spacer.maxWidthProperty().bind(navbar.widthProperty());
@@ -128,11 +132,11 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
     VBox infoBox = new VBox(avatar, playerNameLabel);
     infoBox.getStyleClass().add("info-box");
 
-    Button endGameButton = createEndGameButton();
+    VBox endBox = new VBox(createEndGameButton());
+    endBox.getStyleClass().add("end-box");
 
-    HBox userSection = new HBox(createUserStats(), infoBox, endGameButton);
+    HBox userSection = new HBox(createUserStats(), infoBox, endBox);
     userSection.getStyleClass().add("user-section");
-
 
     return userSection;
   }
@@ -172,7 +176,7 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
   }
 
   private  Button createEndGameButton() {
-    Button button = new Button("End Game");
+    Button button = new Button("Exit");
     button.getStyleClass().add("end-game-btn");
     button.setOnAction(e -> navigator.goToGameSummaryPage());
     return button;
