@@ -25,19 +25,29 @@ public class CSVWriter {
     Objects.requireNonNull(path, "path is null");
     Objects.requireNonNull(stockMap, "stockMap is null");
 
-    try (Writer writer = Files.newBufferedWriter(path)) {
-      writer.write("# Stock Data" + System.lineSeparator());
-      writer.write("# Symbol,Company,Price" + System.lineSeparator());
-      writer.write(System.lineSeparator());
+    try {
+      Path parentFolder = path.getParent();
 
-      stockMap.forEach((symbol, stock) -> {
-        try {
-            writer.append("%s, %s, %s".formatted(stock.getSymbol(), stock.getCompany(), stock.getSalesPrice()));
-            writer.append(System.lineSeparator());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-      });
+      if (parentFolder != null) {
+        Files.createDirectories(parentFolder);
+      }
+
+      try (Writer writer = Files.newBufferedWriter(path)) {
+        writer.write("# Stock Data" + System.lineSeparator());
+        writer.write("# Symbol,Company,Price" + System.lineSeparator());
+        writer.write(System.lineSeparator());
+
+        stockMap.forEach((symbol, stock) -> {
+          try {
+              writer.append("%s, %s, %s".formatted(stock.getSymbol(), stock.getCompany(), stock.getSalesPrice()));
+              writer.append(System.lineSeparator());
+          } catch (IOException e) {
+              throw new RuntimeException(e);
+          }
+        });
+      } catch (IOException e) {
+        logger.log(Level.SEVERE, "Could not write to file: ", e);
+      }
     } catch (IOException e) {
       logger.log(Level.SEVERE, "Could not write to file: ", e);
     }
@@ -48,22 +58,39 @@ public class CSVWriter {
     Objects.requireNonNull(stockMap, "stockData is null");
 
     try {
-      List<String> lines = Files.readAllLines(path);
+      Path parentFolder = path.getParent();
 
-      for(int i = 0; i < lines.size(); i++) {
-        if (lines.get(i).startsWith("#") || lines.get(i).isBlank()) {
-          continue;
-        }
-
-        try {
-          String[] columns = lines.get(i).split(",");
-          lines.set(i, lines.get(i) + ", " + stockMap.get(columns[0]).getSalesPrice());
-        } catch (NumberFormatException e) {
-          logger.warning("Invalid price for stock ");
-        }
+      if (parentFolder != null) {
+        Files.createDirectories(parentFolder);
       }
 
-      Files.write(path, lines);
+      if (!Files.exists(path)) {
+        writeStockDataToFile(path, stockMap);
+        return;
+      }
+      try {
+
+        List<String> lines = Files.readAllLines(path);
+
+        for(int i = 0; i < lines.size(); i++) {
+          if (lines.get(i).startsWith("#") || lines.get(i).isBlank()) {
+            continue;
+          }
+
+          try {
+            String[] columns = lines.get(i).split(",");
+            for(int index = 0; index < stockMap.get(columns[0]).getHistoricalPrices().size(); index++) {
+              lines.set(i, lines.get(i) + ", " + stockMap.get(columns[0]).getHistoricalPrices().get(index));
+            }
+          } catch (NumberFormatException e) {
+            logger.warning("Invalid price for stock ");
+          }
+        }
+
+        Files.write(path, lines);
+      } catch (IOException e) {
+        throw new RuntimeException(e);
+      }
     } catch (IOException e) {
       throw new RuntimeException(e);
     }

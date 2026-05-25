@@ -182,7 +182,7 @@ public class StockInfo extends MillionsView {
 
     chart.clearData();
     int week = 1;
-    for (BigDecimal price : stock.getPrices()) {
+    for (BigDecimal price : stock.getHistoricalPrices()) {
       chart.addData(week, price);
       week++;
     }

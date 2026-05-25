@@ -17,7 +17,7 @@ import java.util.Objects;
 public class Stock {
   private final String symbol;
   private final String company;
-  private final List<BigDecimal> prices;
+  private List<BigDecimal> prices;
   private final String sector;
 
   /**
@@ -100,6 +100,10 @@ public class Stock {
     return sector;
   }
 
+  public void setPrices(List<BigDecimal> prices) {
+    this.prices = prices;
+  }
+
   /**
    * Returns the most recent sales price of the stock.
    *
@@ -108,10 +112,6 @@ public class Stock {
 
   public BigDecimal getSalesPrice() {
     return prices.getLast();
-  }
-
-  public List<BigDecimal> getPrices() {
-    return prices;
   }
 
   /**

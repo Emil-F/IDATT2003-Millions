@@ -28,7 +28,7 @@ public class GameSaveWriter {
     if (save == null) {
       throw new IllegalArgumentException("Save data cannot be null");
     }
-
+    
     Path path = Path.of(
       "saves",
       save.saveId().toString() + ".json"

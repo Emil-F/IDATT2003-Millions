@@ -10,10 +10,10 @@ import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Portfolio;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.TransactionArchive;
 import org.edu.ntnu.idatt2003.group49.millions.model.saves.*;
-import org.edu.ntnu.idatt2003.group49.millions.utils.io.GameSaveWriter;
-import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsFileReader;
+import org.edu.ntnu.idatt2003.group49.millions.utils.io.CSVFileHandler;
+import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsCSVFileHandler;
+import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsSaveFileHandler;
 
-import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
@@ -32,7 +32,8 @@ public class GameController {
     DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
 
   private GameSession activeSession;
-  private final MillionsFileReader fileReader;
+  private final MillionsCSVFileHandler fileReader;
+  private final MillionsSaveFileHandler saveFileHandler;
   private Scene scene;
 
   private int currentSaveVersion = 1;
@@ -43,8 +44,9 @@ public class GameController {
    * @param fileReader reader used to load stocks from a selected file
    * @throws NullPointerException if fileReader is null
    */
-  public GameController(MillionsFileReader fileReader) {
+  public GameController(MillionsCSVFileHandler fileReader, MillionsSaveFileHandler saveFileHandler) {
     this.fileReader = Objects.requireNonNull(fileReader, "fileReader requires non null");
+    this.saveFileHandler = Objects.requireNonNull(saveFileHandler, "saveFileHandler is null");
   }
 
   public void setScene(Scene scene) {
@@ -82,6 +84,10 @@ public class GameController {
     } catch (Exception e) {
       return Optional.of("Could not start game");
     }
+  }
+
+  public void loadGame(Path path) {
+
   }
 
   public void saveGame() {
@@ -141,14 +147,9 @@ public class GameController {
       transactionArchiveSave
     );
 
-    GameSaveWriter gameSaveWriter = new GameSaveWriter();
-
-    try {
-      gameSaveWriter.write(gameSave);
-      currentSaveVersion++;
-    } catch (IOException e) {
-      logger.severe("Could not write save file" + e.getMessage());
-    }
+    saveFileHandler.saveGame(gameSave);
+    fileReader.saveStockData(Path.of("data/" + gameSave.saveId() + ".csv"), exchange.getStockMap());
+    currentSaveVersion++;
   }
 
   /**

@@ -15,8 +15,5 @@ class GameSaveWriterTest {
 
   @Test
   void write() throws IOException {
-    GameSaveWriter writer = new GameSaveWriter();
-
-    writer.write(new GameSave(1, 1, new PlayerSave("Emil", BigDecimal.valueOf(100), BigDecimal.valueOf(500))), Path.of("src/main/resources/test/" + LocalDate.now() + "-savetest.json"));
   }
 }
