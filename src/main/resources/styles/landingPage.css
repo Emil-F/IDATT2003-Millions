@@ -182,6 +182,7 @@
     -fx-text-fill: white;
     -fx-font-size: 14px;
     -fx-pref-width: 100px;
+    -fx-pref-height: 50px;
 }
 
 .back-button:hover {
