@@ -116,6 +116,7 @@ public class CSVReader {
 
     String symbol = columns[0].trim();
     String company = columns[1].trim();
+    String startPrice = columns[2].trim();
 
     String sector = "-";
     int firstPriceIndex = 2;
@@ -126,12 +127,16 @@ public class CSVReader {
 
     List<BigDecimal> prices = new ArrayList<>();
 
-    for (int i = 4; i < columns.length; i++) {
-      prices.add(new BigDecimal(columns[i].trim()));
+    Stock stock = new Stock(symbol, company, new BigDecimal(startPrice), sector);
+    if (columns.length > 3) {
+      for (int i = 4; i < columns.length; i++) {
+        prices.add(new BigDecimal(columns[i].trim()));
+      }
+      stock.setPrices(prices);
+    } else {
+      prices.add(new BigDecimal(startPrice));
     }
 
-    Stock stock = new Stock(symbol, company, prices.getLast(), sector);
-    stock.setPrices(prices);
     return stock;
   }
 }
