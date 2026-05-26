@@ -155,8 +155,6 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
   private HBox createUserSection() {
     Circle avatar = new Circle(24);
     avatar.getStyleClass().add("header-avatar");
-    Image img = new Image(Objects.requireNonNull(getClass().getResource("/images/shrek.png")).toExternalForm());
-    avatar.setFill(new ImagePattern(img));
 
     VBox infoBox = new VBox(avatar, playerNameLabel);
     infoBox.getStyleClass().add("info-box");
