@@ -32,7 +32,6 @@ public class TransactionDetailView extends MillionsView {
   private final Label commissionLabel = new Label("-");
   private final Label taxLabel = new Label("-");
   private final Label totalLabel = new Label("-");
-  private final Label committedLabel = new Label("-");
   private final Label priceTitleLabel = new Label("Price");
   private final Label totalTitleLabel = new Label("Total");
   private final Label valueLabel = new Label("-");
@@ -88,8 +87,7 @@ public class TransactionDetailView extends MillionsView {
         gainLossRow,
         createInfoRow("Commission", commissionLabel),
         createInfoRow("Tax", taxLabel),
-        createDynamicInfoRow(totalTitleLabel, totalLabel),
-        createInfoRow("Committed", committedLabel)
+        createDynamicInfoRow(totalTitleLabel, totalLabel)
     );
 
     return body;
@@ -115,7 +113,6 @@ public class TransactionDetailView extends MillionsView {
       commissionLabel.setText("-");
       taxLabel.setText("-");
       totalLabel.setText("-");
-      committedLabel.setText("-");
 
       return;
     }
