@@ -14,9 +14,9 @@ import java.math.BigDecimal;
  * @param netWorth the player's total net worth at the time of saving
  */
 public record PlayerSave(
-  String name,
-  BigDecimal startingMoney,
-  BigDecimal money,
-  BigDecimal netWorth
+    String name,
+    BigDecimal startingMoney,
+    BigDecimal money,
+    BigDecimal netWorth
 ) {
 }

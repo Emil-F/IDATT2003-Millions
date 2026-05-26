@@ -16,11 +16,11 @@ import java.math.BigDecimal;
  * @param type the transaction type, such as buy or sale
  */
 public record TransactionSave(
-  String symbol,
-  BigDecimal quantity,
-  BigDecimal purchasePrice,
-  int week,
-  boolean commited,
-  String type
+    String symbol,
+    BigDecimal quantity,
+    BigDecimal purchasePrice,
+    int week,
+    boolean commited,
+    String type
 ) {
 }

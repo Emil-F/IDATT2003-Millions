@@ -49,7 +49,8 @@ public class Purchase extends Transaction {
       throw new IllegalStateException("Transaction already committed");
     }
     if (player.getMoney().compareTo(getCalculator().calculateTotal()) < 0) {
-      throw new IllegalStateException("player '" + player.getName() + "' has insufficient funds to make this purchase");
+      throw new IllegalStateException("player '" + player.getName() + "' has "
+          + "insufficient funds to make this purchase");
     }
 
     BigDecimal totalCost = getCalculator().calculateTotal();

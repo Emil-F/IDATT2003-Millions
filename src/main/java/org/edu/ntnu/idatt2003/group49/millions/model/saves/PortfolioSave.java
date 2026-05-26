@@ -14,7 +14,7 @@ import java.util.Map;
  * @param valueMap the recorded portfolio values indexed by week
  */
 public record PortfolioSave(
-  List<ShareSave> shares,
-  Map<Integer, BigDecimal> valueMap
+    List<ShareSave> shares,
+    Map<Integer, BigDecimal> valueMap
 ) {
 }

@@ -12,18 +12,14 @@ import java.util.Objects;
  * should be sold from that lot. Allocations are used to apply sales across one
  * or more share lots while preserving the portfolio's sale order.
  */
-public class SaleAllocation {
-
-  private final Share share;
-  private final BigDecimal quantity;
-
+public record SaleAllocation(Share share, BigDecimal quantity) {
 
   /**
    * Creates a sale allocation for a share lot.
    *
-   * @param share the owned share lot to sell from
+   * @param share    the owned share lot to sell from
    * @param quantity the quantity to sell from the share lot
-   * @throws NullPointerException if {@code share} or {@code quantity} is {@code null}
+   * @throws NullPointerException     if {@code share} or {@code quantity} is {@code null}
    * @throws IllegalArgumentException if {@code quantity} is not positive or is greater
    *                                  than the share lot's quantity
    */
@@ -45,7 +41,8 @@ public class SaleAllocation {
    *
    * @return the allocated share lot
    */
-  public Share getShare() {
+  @Override
+  public Share share() {
     return share;
   }
 
@@ -54,7 +51,8 @@ public class SaleAllocation {
    *
    * @return the quantity to sell from the share lot
    */
-  public BigDecimal getQuantity() {
+  @Override
+  public BigDecimal quantity() {
     return quantity;
   }
 }

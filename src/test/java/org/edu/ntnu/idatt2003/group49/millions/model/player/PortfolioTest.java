@@ -124,11 +124,11 @@ class PortfolioTest {
 
     assertEquals(2, allocations.size());
 
-    assertEquals(firstShare, allocations.get(0).getShare());
-    assertEquals(0, BigDecimal.TEN.compareTo(allocations.get(0).getQuantity()));
+    assertEquals(firstShare, allocations.get(0).share());
+    assertEquals(0, BigDecimal.TEN.compareTo(allocations.get(0).quantity()));
 
-    assertEquals(secondShare, allocations.get(1).getShare());
-    assertEquals(0, new BigDecimal("5").compareTo(allocations.get(1).getQuantity()));
+    assertEquals(secondShare, allocations.get(1).share());
+    assertEquals(0, new BigDecimal("5").compareTo(allocations.get(1).quantity()));
   }
 
   @Test

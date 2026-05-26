@@ -42,7 +42,8 @@ public class SaveFileHandler implements MillionsSaveFileHandler {
    * @param path the directory containing save files
    * @return the game saves found in the directory
    * @throws NullPointerException if path is null
-   * @throws IllegalStateException if the save directory cannot be read or a save file cannot be parsed
+   * @throws IllegalStateException if the save directory cannot be read
+   *      or a save file cannot be parsed
    */
   @Override
   public List<GameSave> readAllSaveFiles(Path path) {

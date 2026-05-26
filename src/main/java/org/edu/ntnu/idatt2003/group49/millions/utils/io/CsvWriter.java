@@ -17,8 +17,8 @@ import java.util.logging.Logger;
  *
  * <p>The writer saves current stock data together with sector and historical price values.</p>
  */
-public class CSVWriter {
-  private final static Logger logger = Logger.getLogger(CSVWriter.class.getName());
+public class CsvWriter {
+  static Logger logger = Logger.getLogger(CsvWriter.class.getName());
 
   /**
    * Writes Stock Data to a file with the format: [symbol, company, price].
@@ -45,7 +45,8 @@ public class CSVWriter {
 
         stockMap.forEach((symbol, stock) -> {
           try {
-            writer.append("%s, %s, %s, %s".formatted(stock.getSymbol(), stock.getCompany(), stock.getSalesPrice(), stock.getSector()));
+            writer.append("%s, %s, %s, %s".formatted(stock.getSymbol(), stock.getCompany(),
+                stock.getSalesPrice(), stock.getSector()));
             for(BigDecimal price : stock.getHistoricalPrices()) {
               writer.append(", ").append(String.valueOf(price));
             }

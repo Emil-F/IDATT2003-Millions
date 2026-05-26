@@ -5,7 +5,6 @@ import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator
 import java.math.BigDecimal;
 import java.util.Objects;
 
-
 /**
  * Represents a share of a particular stock.
  * A share contains information about an owned stock and the quantity of shares owned,
@@ -41,10 +40,10 @@ public class Share {
 
   @Override
   public String toString() {
-    return "[stock=" + stock.getSymbol() +
-      ", quantity=" + quantity +
-      ", purchasePrice=" + purchasePrice +
-      ", change=" + getChangeSincePurchase() + "]";
+    return "[stock=" + stock.getSymbol()
+        + ", quantity=" + quantity
+        + ", purchasePrice=" + purchasePrice
+        + ", change=" + getChangeSincePurchase() + "]";
   }
 
   /**
@@ -73,7 +72,6 @@ public class Share {
   public BigDecimal getPurchasePrice() {
     return purchasePrice;
   }
-
 
   /**
    * Calculates the percentage change from the purchase price to the stock's current sales price.

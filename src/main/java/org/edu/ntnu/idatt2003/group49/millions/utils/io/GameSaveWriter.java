@@ -43,8 +43,8 @@ public class GameSaveWriter {
     }
     
     Path path = Path.of(
-      "saves",
-      save.saveId().toString() + ".json"
+        "saves",
+        save.saveId().toString() + ".json"
     );
 
     Path parentFolder = path.getParent();

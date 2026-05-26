@@ -6,8 +6,8 @@ import org.edu.ntnu.idatt2003.group49.millions.model.transaction.SaleAllocation;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.TransactionFactory;
 
-import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.math.BigDecimal;
 import java.util.*;
 
 /**
@@ -106,6 +106,7 @@ public class Exchange extends ExchangeSubject {
     }
     this.week = week;
   }
+
   /**
    * Returns the stocks listed on the exchange, indexed by symbol.
    *
@@ -151,8 +152,8 @@ public class Exchange extends ExchangeSubject {
     String lowerCaseSearch = searchTerm.toLowerCase();
 
     return stockMap.values().stream().filter(stock ->
-        stock.getSymbol().toLowerCase().contains(lowerCaseSearch) ||
-        stock.getCompany().toLowerCase().contains(lowerCaseSearch)).toList();
+        stock.getSymbol().toLowerCase().contains(lowerCaseSearch)
+          || stock.getCompany().toLowerCase().contains(lowerCaseSearch)).toList();
   }
 
   /**
@@ -171,10 +172,12 @@ public class Exchange extends ExchangeSubject {
     Objects.requireNonNull(quantity, "quantity cannot be null");
     Objects.requireNonNull(player, "player cannot be null");
     if (!hasStock(symbol)) {
-      throw new IllegalArgumentException("Cannot buy a share of '" + symbol + "' because it does not exist within the exchange");
+      throw new IllegalArgumentException("Cannot buy a share of '" + symbol
+          + "' because it does not exist within the exchange");
     }
     if (quantity.compareTo(BigDecimal.ZERO) <= 0) {
-      throw new IllegalArgumentException("Cannot buy a share of '" + symbol + "' because 'quantity' is negative or zero");
+      throw new IllegalArgumentException("Cannot buy a share of '" + symbol
+          + "' because 'quantity' is negative or zero");
     }
 
     Stock stock = getStock(symbol);
@@ -219,7 +222,6 @@ public class Exchange extends ExchangeSubject {
     return sale;
   }
 
-
   /**
    * Sells a quantity of a stock from the player's total holding.
    *
@@ -250,7 +252,8 @@ public class Exchange extends ExchangeSubject {
 
     List<SaleAllocation> allocations = player.getPortfolio().planSale(symbol, quantityToSell);
 
-    Transaction sale = transactionFactory.createAggregatedSale(allocations, quantityToSell, getWeek());
+    Transaction sale = transactionFactory.createAggregatedSale(allocations, quantityToSell,
+        getWeek());
     sale.commit(player);
     notifyObservers(stockMap, week);
 
@@ -265,14 +268,18 @@ public class Exchange extends ExchangeSubject {
     double maxPercentage = 0.11;
 
     stockMap.forEach((symbol, stock) -> {
-      int change = random.nextInt(2); // Returns 0 or 1; 0 being negative change and 1 being positive change
+      int change = random.nextInt(2); // Returns 0 or 1; 0 being negative change and
+      // 1 being positive change
       if (change == 0) {
         stock.addNewSalesPrice(stock.getSalesPrice()
-            .subtract(stock.getSalesPrice().multiply(BigDecimal.valueOf(random.nextDouble(maxPercentage))).setScale(2, RoundingMode.HALF_UP)));
-      }
-      else {
+            .subtract(stock.getSalesPrice()
+              .multiply(BigDecimal.valueOf(random.nextDouble(maxPercentage)))
+              .setScale(2, RoundingMode.HALF_UP)));
+      } else {
         stock.addNewSalesPrice(stock.getSalesPrice()
-            .add(stock.getSalesPrice().multiply(BigDecimal.valueOf(random.nextDouble(maxPercentage))).setScale(2, RoundingMode.HALF_UP)));
+            .add(stock.getSalesPrice().multiply(BigDecimal
+                .valueOf(random.nextDouble(maxPercentage)))
+              .setScale(2, RoundingMode.HALF_UP)));
       }
     });
     week++;
@@ -306,7 +313,6 @@ public class Exchange extends ExchangeSubject {
 
     return gainerList;
   }
-
 
   /**
    * Returns the stocks with the largest negative price changes.

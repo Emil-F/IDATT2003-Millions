@@ -99,6 +99,4 @@ public class EndGameService {
         player.getTransactionArchive().getAllTransactions().size()
     );
   }
-
-
 }

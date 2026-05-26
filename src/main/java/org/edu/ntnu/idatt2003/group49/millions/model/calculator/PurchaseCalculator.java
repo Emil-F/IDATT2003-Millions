@@ -78,6 +78,7 @@ public class PurchaseCalculator implements TransactionCalculator {
         .add(calculateCommission())
         .add(calculateTax());
   }
+
   /**
    * Returns the purchase price per share.
    *

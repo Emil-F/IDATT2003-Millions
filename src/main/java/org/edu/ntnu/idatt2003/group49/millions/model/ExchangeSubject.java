@@ -32,7 +32,6 @@ public abstract class ExchangeSubject {
     exchangeObservers.add(exchangeObserver);
   }
 
-
   /**
    * Removes an observer from the registered observers.
    *

@@ -44,9 +44,10 @@ public abstract class Transaction {
    */
   @Override
   public String toString() {
-    return "Transaction [stock=" + share.getStock().getCompany() +
-      ", quantity=" + share.getQuantity() +
-      ", week=" + week + "]";
+    return "Transaction [stock="
+        + share.getStock().getCompany()
+        + ", quantity=" + share.getQuantity()
+        + ", week=" + week + "]";
   }
 
   /**

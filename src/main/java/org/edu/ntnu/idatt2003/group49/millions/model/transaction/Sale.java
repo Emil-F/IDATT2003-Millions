@@ -47,7 +47,8 @@ public class Sale extends Transaction {
    *                              or any allocation is {@code null}
    * @throws IllegalArgumentException if {@code week} is negative or {@code allocations} is empty
    */
-  public Sale(Share share, int week, TransactionCalculator calculator, List<SaleAllocation> allocations) {
+  public Sale(Share share, int week, TransactionCalculator calculator,
+              List<SaleAllocation> allocations) {
     super(share, week, calculator);
 
     Objects.requireNonNull(allocations, "allocations cannot be null");
@@ -68,7 +69,8 @@ public class Sale extends Transaction {
    * @param player the player making the sale
    * @throws NullPointerException if {@code player} is {@code null}
    * @throws IllegalStateException if the transaction is already committed
-   * @throws IllegalArgumentException if the sale allocations cannot be applied to the player's portfolio
+   * @throws IllegalArgumentException if the sale allocations cannot be applied
+   *      to the player's portfolio
    */
   @Override
   public void commit(Player player) {

@@ -71,7 +71,8 @@ public class TransactionFactory {
       throw new IllegalArgumentException("Cannot sell more shares than owned");
     }
 
-    Share shareToSell = new Share(ownedShare.getStock(), quantityToSell, ownedShare.getPurchasePrice());
+    Share shareToSell = new Share(ownedShare.getStock(), quantityToSell,
+        ownedShare.getPurchasePrice());
     TransactionCalculator calculator = new SaleCalculator(shareToSell);
 
     SaleAllocation allocation = new SaleAllocation(ownedShare, quantityToSell);
@@ -96,7 +97,8 @@ public class TransactionFactory {
    *                                  quantityToSell does not match the total allocated quantity,
    *                                  or week is negative
    */
-  public Transaction createAggregatedSale(List<SaleAllocation> allocations, BigDecimal quantityToSell, int week) {
+  public Transaction createAggregatedSale(List<SaleAllocation> allocations,
+                                          BigDecimal quantityToSell, int week) {
     Objects.requireNonNull(allocations, "'allocations' cannot be null");
     Objects.requireNonNull(quantityToSell, "'quantityToSell' cannot be null");
 
@@ -108,17 +110,17 @@ public class TransactionFactory {
       throw new IllegalArgumentException("quantity must be greater than zero");
     }
 
-    Stock stock = allocations.getFirst().getShare().getStock();
+    Stock stock = allocations.getFirst().share().getStock();
 
     boolean hasDifferentStocks = allocations.stream()
-        .anyMatch(allocation -> !allocation.getShare().getStock().equals(stock));
+        .anyMatch(allocation -> !allocation.share().getStock().equals(stock));
 
     if (hasDifferentStocks) {
       throw new IllegalArgumentException("allocations must belong to the same stock");
     }
 
     BigDecimal allocatedQuantity = allocations.stream()
-        .map(SaleAllocation::getQuantity)
+        .map(SaleAllocation::quantity)
         .reduce(BigDecimal.ZERO, BigDecimal::add);
 
     if (allocatedQuantity.compareTo(quantityToSell) != 0) {
@@ -126,8 +128,8 @@ public class TransactionFactory {
     }
 
     BigDecimal totalPurchaseCost = allocations.stream()
-            .map(allocation -> allocation.getShare().getPurchasePrice()
-                    .multiply(allocation.getQuantity()))
+            .map(allocation -> allocation.share().getPurchasePrice()
+                    .multiply(allocation.quantity()))
             .reduce(BigDecimal.ZERO, BigDecimal::add);
 
     BigDecimal purchasePrice = totalPurchaseCost.divide(quantityToSell, 2, RoundingMode.HALF_UP);

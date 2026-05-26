@@ -208,7 +208,8 @@ public class Portfolio {
    * @param playerStartingMoney the player's starting money
    * @param playerMoney the player's current cash balance
    * @return the percentage change from starting money to current net worth
-   * @throws NullPointerException if {@code playerStartingMoney} or {@code playerMoney} is {@code null}
+   * @throws NullPointerException if {@code playerStartingMoney} or {@code playerMoney}
+   *      is {@code null}
    * @throws IllegalArgumentException if {@code playerStartingMoney} is zero
    */
   public BigDecimal getChange(BigDecimal playerStartingMoney, BigDecimal playerMoney) {
@@ -220,10 +221,10 @@ public class Portfolio {
     }
 
     List<BigDecimal> values = valueMap
-      .values()
-      .stream()
-      .filter(v -> (v.compareTo(BigDecimal.ZERO) != 0))
-      .toList();
+        .values()
+        .stream()
+        .filter(v -> (v.compareTo(BigDecimal.ZERO) != 0))
+        .toList();
 
     if (values.isEmpty()) {
       return BigDecimal.ZERO;
@@ -248,8 +249,8 @@ public class Portfolio {
 
     for (Share share : shares) {
       BigDecimal shareValue = share.getStock()
-        .getSalesPrice()
-        .multiply(share.getQuantity());
+          .getSalesPrice()
+          .multiply(share.getQuantity());
 
       total = total.add(shareValue);
     }
@@ -267,7 +268,8 @@ public class Portfolio {
    * @param share the owned share lot to reduce
    * @param quantityToSell the quantity to remove from the share lot
    * @throws NullPointerException if {@code share} or {@code quantityToSell} is {@code null}
-   * @throws IllegalArgumentException if {@code quantityToSell} is not positive or exceeds the owned quantity
+   * @throws IllegalArgumentException if {@code quantityToSell} is not positive or exceeds
+   *      the owned quantity
    * @throws IllegalStateException if the share is not owned by the portfolio
    */
   public void reduceShare(Share share, BigDecimal quantityToSell) {
@@ -314,20 +316,21 @@ public class Portfolio {
    * @param quantityToSell the quantity to sell
    * @return sale allocations describing which share lots should be reduced
    * @throws NullPointerException if {@code symbol} or {@code quantityToSell} is {@code null}
-   * @throws IllegalArgumentException if {@code quantityToSell} is not positive or exceeds the owned quantity
+   * @throws IllegalArgumentException if {@code quantityToSell} is not positive or exceeds
+   *      the owned quantity
    */
   public List<SaleAllocation> planSale(String symbol, BigDecimal quantityToSell) {
     Objects.requireNonNull(symbol, "symbol cannot be null");
     Objects.requireNonNull(quantityToSell, "quantityToSell cannot be null");
 
-    if (quantityToSell.compareTo(BigDecimal.ZERO) <= 0){
+    if (quantityToSell.compareTo(BigDecimal.ZERO) <= 0) {
       throw new IllegalArgumentException("quantityToSell must be greater than zero");
     }
 
     BigDecimal quantity = quantityToSell;
     List<SaleAllocation> allocations = new ArrayList<>();
 
-    for (Share share: getShares(symbol)) {
+    for (Share share : getShares(symbol)) {
       BigDecimal quantityFromThisShare = share.getQuantity().min(quantity);
 
       SaleAllocation allocation = new SaleAllocation(share, quantityFromThisShare);
@@ -347,7 +350,8 @@ public class Portfolio {
    *
    * @param allocations the sale allocations to apply
    * @throws NullPointerException if {@code allocations} or any allocation is {@code null}
-   * @throws IllegalArgumentException if {@code allocations} is empty or contains a share not owned by the portfolio
+   * @throws IllegalArgumentException if {@code allocations} is empty or contains a share
+   *      not owned by the portfolio
    */
   public void applySale(List<SaleAllocation> allocations) {
     Objects.requireNonNull(allocations, "allocations cannot be null");
@@ -359,13 +363,13 @@ public class Portfolio {
     for (SaleAllocation allocation : allocations) {
       Objects.requireNonNull(allocation, "allocation cannot be null");
 
-      if (!contains(allocation.getShare())) {
+      if (!contains(allocation.share())) {
         throw new IllegalArgumentException("Cannot sell a share that is not owned");
       }
     }
 
     for (SaleAllocation allocation : allocations) {
-      reduceShare(allocation.getShare(), allocation.getQuantity());
+      reduceShare(allocation.share(), allocation.quantity());
     }
   }
 }

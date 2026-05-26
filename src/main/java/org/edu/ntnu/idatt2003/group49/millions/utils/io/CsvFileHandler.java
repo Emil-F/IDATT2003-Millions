@@ -11,10 +11,10 @@ import java.util.logging.Logger;
 /**
  * File handler for reading and writing stock data in CSV format.
  *
- * <p>The handler delegates parsing and writing to {@link CSVReader} and {@link CSVWriter}.</p>
+ * <p>The handler delegates parsing and writing to {@link CsvReader} and {@link CsvWriter}.</p>
  */
-public class CSVFileHandler implements MillionsCSVFileHandler {
-  static Logger logger = Logger.getLogger(CSVFileHandler.class.getName());
+public class CsvFileHandler implements MillionsCSVFileHandler {
+  static Logger logger = Logger.getLogger(CsvFileHandler.class.getName());
 
   /**
    * Reads stocks from the given CSV file.
@@ -26,7 +26,7 @@ public class CSVFileHandler implements MillionsCSVFileHandler {
   @Override
   public List<Stock> readStocks(Path path) {
     try {
-      return CSVReader.readStocks(path);
+      return CsvReader.readStocks(path);
     } catch (IOException e) {
       logger.severe("Could not read stocks. " + e.getMessage());
       return null;
@@ -42,6 +42,6 @@ public class CSVFileHandler implements MillionsCSVFileHandler {
    */
   @Override
   public void saveStockData(Path path, Map<String, Stock> stockMap) {
-    CSVWriter.writeStockDataToFile(path, stockMap);
+    CsvWriter.writeStockDataToFile(path, stockMap);
   }
 }

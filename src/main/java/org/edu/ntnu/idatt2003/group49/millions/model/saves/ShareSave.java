@@ -13,8 +13,8 @@ import java.math.BigDecimal;
  * @param purchasePrice the purchase price per share
  */
 public record ShareSave(
-  String symbol,
-  BigDecimal quantity,
-  BigDecimal purchasePrice
+    String symbol,
+    BigDecimal quantity,
+    BigDecimal purchasePrice
 ) {
 }

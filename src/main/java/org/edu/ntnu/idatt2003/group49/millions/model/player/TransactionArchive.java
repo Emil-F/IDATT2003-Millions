@@ -67,7 +67,8 @@ public class TransactionArchive {
       throw new IllegalArgumentException("week number cannot be negative");
     }
     if (transactions.stream().noneMatch(t -> t.getWeek() == week)) {
-      throw new IllegalArgumentException("no transactions in the given week present in the archive");
+      throw new IllegalArgumentException("no transactions in the given week present"
+          + " in the archive");
     }
 
     return transactions.stream()
@@ -88,7 +89,8 @@ public class TransactionArchive {
       throw new IllegalArgumentException("week number cannot be negative");
     }
     if (transactions.stream().noneMatch(t -> t.getWeek() == week)) {
-      throw new IllegalArgumentException("no transactions in the given week present in the archive");
+      throw new IllegalArgumentException("no transactions in the given week "
+          + "present in the archive");
     }
 
     return transactions.stream()
@@ -110,7 +112,8 @@ public class TransactionArchive {
       throw new IllegalArgumentException("week number cannot be negative");
     }
     if (transactions.stream().noneMatch(t -> t.getWeek() == week)) {
-      throw new IllegalArgumentException("no transactions in the given week present in the archive");
+      throw new IllegalArgumentException("no transactions in the given week present"
+          + " in the archive");
     }
 
     return transactions.stream()

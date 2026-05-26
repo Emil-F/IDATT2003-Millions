@@ -17,7 +17,6 @@ import org.edu.ntnu.idatt2003.group49.millions.view.pages.tradingpage.TradingPag
 
 import java.util.Objects;
 
-
 /**
  * Factory for creating the main application views.
  *
@@ -38,10 +37,12 @@ public class ViewFactory {
    * @param saveFileHandler the handler used by landing-page save views
    * @throws NullPointerException if navigator, gameController, or saveFileHandler is null
    */
-  public ViewFactory(Navigator navigator, GameController gameController, MillionsSaveFileHandler saveFileHandler) {
+  public ViewFactory(Navigator navigator, GameController gameController,
+                     MillionsSaveFileHandler saveFileHandler) {
     this.navigator = Objects.requireNonNull(navigator, "navigator cannot be null");
     this.gameController = Objects.requireNonNull(gameController, "gameController cannot be null");
-    this.saveFileHandler = Objects.requireNonNull(saveFileHandler, "saveFileHandler cannot be null");
+    this.saveFileHandler = Objects.requireNonNull(saveFileHandler,
+      "saveFileHandler cannot be null");
   }
 
   /**
@@ -53,7 +54,8 @@ public class ViewFactory {
   public HeaderView createHeaderView() {
     GameSession session = gameController.getActiveSession()
             .orElseThrow(() -> new IllegalStateException("No active game session"));
-    HeaderView headerView = new HeaderView(new ExchangeController(session.getExchange()), navigator, new PlayerController(session.getPlayer()));
+    HeaderView headerView = new HeaderView(new ExchangeController(session.getExchange()),
+        navigator, new PlayerController(session.getPlayer()));
     session.getExchange().addObserver(headerView);
     return headerView;
   }
@@ -67,7 +69,8 @@ public class ViewFactory {
   public DashboardView createDashboardView() {
     GameSession session = gameController.getActiveSession()
         .orElseThrow(() -> new IllegalStateException("No active game session"));
-    DashboardView dashboard = new DashboardView(new ExchangeController(session.getExchange()), new PlayerController(session.getPlayer()));
+    DashboardView dashboard = new DashboardView(new ExchangeController(session.getExchange()),
+        new PlayerController(session.getPlayer()));
     session.getExchange().addObserver(dashboard);
     return dashboard;
   }

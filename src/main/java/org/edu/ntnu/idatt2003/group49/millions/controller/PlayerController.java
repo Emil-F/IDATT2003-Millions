@@ -19,9 +19,7 @@ import java.util.Objects;
  * <p>The controller delegates to the player model, portfolio, and transaction archive,
  * and provides filtering operations used by player-facing views.</p>
  */
-public class PlayerController {
-  private final Player player;
-
+public record PlayerController(Player player) {
   /**
    * Creates a player controller for the given player.
    *
@@ -37,7 +35,8 @@ public class PlayerController {
    *
    * @return the player
    */
-  public Player getPlayer() {
+  @Override
+  public Player player() {
     return player;
   }
 
@@ -103,7 +102,6 @@ public class PlayerController {
   public BigDecimal getPortfolioValue() {
     return player.getPortfolio().getValue();
   }
-
 
   /**
    * Returns the recorded portfolio values by week.
@@ -193,19 +191,19 @@ public class PlayerController {
    *
    * @param searchText text to match against stock symbol or company name
    * @param typeFilter the transaction type filter to apply
-   * @param week the week to filter by
+   * @param week       the week to filter by
    * @return transactions matching the given filters
    */
-  public List<Transaction> filterTransactions(String searchText, TransactionFilterValues typeFilter, Integer week) {
+  public List<Transaction> filterTransactions(String searchText,
+                                              TransactionFilterValues typeFilter, Integer week) {
     String normalizedSearch = normalizeText(searchText);
 
     return player.getTransactionArchive().getAllTransactions().stream()
-        .filter(transaction -> matchesSearch(transaction, normalizedSearch))
-        .filter(transaction -> matchesTypeFilter(transaction, typeFilter))
-        .filter(transaction -> matchesWeek(transaction, week))
-        .toList();
+      .filter(transaction -> matchesSearch(transaction, normalizedSearch))
+      .filter(transaction -> matchesTypeFilter(transaction, typeFilter))
+      .filter(transaction -> matchesWeek(transaction, week))
+      .toList();
   }
-
 
   private String normalizeText(String text) {
     if (text == null) {

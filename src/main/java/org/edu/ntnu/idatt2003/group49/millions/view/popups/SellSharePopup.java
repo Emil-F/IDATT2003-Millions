@@ -60,7 +60,7 @@ public class SellSharePopup extends Popup {
       try {
         BigDecimal quantity = new BigDecimal(quantityField.getText());
 
-        Request request = new Request(share.getStock().getSymbol(), quantity, playerController.getPlayer());
+        Request request = new Request(share.getStock().getSymbol(), quantity, playerController.player());
 
         if (onSell != null) {
           onSell.accept(request);
