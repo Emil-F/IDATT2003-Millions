@@ -98,6 +98,9 @@ public class DashboardView extends MillionsView implements ExchangeObserver {
 
     VBox leftBody = new VBox(createInfoBar(), chart, marketMovers);
     leftBody.getStyleClass().add("body-left");
+    marketMovers.minWidthProperty().bind(chart.widthProperty());
+    marketMovers.maxWidthProperty().bind(chart.widthProperty());
+    marketMovers.prefWidthProperty().bind(chart.widthProperty());
 
     leftBody.setMinHeight(0);
     leftBody.setMaxHeight(Double.MAX_VALUE);
@@ -130,24 +133,6 @@ public class DashboardView extends MillionsView implements ExchangeObserver {
     VBox.setVgrow(ownedShares, Priority.ALWAYS);
 
     return body;
-  }
-
-  private VBox createLeftBody() {
-    VBox leftBody = new VBox(createInfoBar(), chart, marketMovers);
-    leftBody.getStyleClass().add("body-left");
-
-    return leftBody;
-  }
-
-  private VBox createRightBody() {
-    VBox ownedShares = createOwnedShares();
-
-    VBox rightBody = new VBox(ownedShares);
-    rightBody.getStyleClass().add("body-right");
-
-    HBox.setHgrow(rightBody, Priority.ALWAYS);
-
-    return rightBody;
   }
 
   private HBox createInfoBar() {

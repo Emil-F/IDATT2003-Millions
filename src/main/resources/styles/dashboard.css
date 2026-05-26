@@ -115,19 +115,16 @@
     -fx-text-fill: white;
     -fx-font-size: 13px;
     -fx-font-weight: bold;
-    -fx-min-width: 55px;
 }
 
 .market-mover-company {
     -fx-text-fill: #d1d5db;
     -fx-font-size: 12px;
-    -fx-min-width: 120px;
 }
 
 .market-mover-change {
     -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-min-width: 70px;
     -fx-alignment: center-right;
 }
 
@@ -135,7 +132,6 @@
     -fx-text-fill: white;
     -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-min-width: 70px;
     -fx-alignment: center-right;
 }
 

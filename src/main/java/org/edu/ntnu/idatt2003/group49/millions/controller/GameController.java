@@ -1,7 +1,6 @@
 package org.edu.ntnu.idatt2003.group49.millions.controller;
 
 import javafx.scene.Scene;
-import org.edu.ntnu.idatt2003.group49.millions.helper.KeyboardInputHandler;
 import org.edu.ntnu.idatt2003.group49.millions.model.GameSession;
 import org.edu.ntnu.idatt2003.group49.millions.model.endgame.GameSummary;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
@@ -21,7 +20,6 @@ import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.logging.Logger;
 
