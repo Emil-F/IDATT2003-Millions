@@ -2,10 +2,8 @@ package org.edu.ntnu.idatt2003.group49.millions.view.pages;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 
-import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
@@ -17,7 +15,6 @@ import org.edu.ntnu.idatt2003.group49.millions.view.MillionsStyler;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 import org.edu.ntnu.idatt2003.group49.millions.view.helper.ViewUtils;
 
-import java.math.RoundingMode;
 import java.util.Map;
 import java.util.Objects;
 
@@ -155,8 +152,6 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
   private HBox createUserSection() {
     Circle avatar = new Circle(24);
     avatar.getStyleClass().add("header-avatar");
-    Image img = new Image(Objects.requireNonNull(getClass().getResource("/images/shrek.png")).toExternalForm());
-    avatar.setFill(new ImagePattern(img));
 
     VBox infoBox = new VBox(avatar, playerNameLabel);
     infoBox.getStyleClass().add("info-box");
