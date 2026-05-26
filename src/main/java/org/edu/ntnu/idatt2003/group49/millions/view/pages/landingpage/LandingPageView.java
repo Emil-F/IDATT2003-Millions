@@ -14,8 +14,13 @@ import java.util.Objects;
 import java.util.logging.Logger;
 
 
+/**
+ * Landing page view shown before a game session starts.
+ *
+ * <p>The view displays the main menu and opens the new-game or load-game screens
+ * when the corresponding menu buttons are selected.</p>
+ */
 public class LandingPageView extends MillionsView {
-  static Logger logger = Logger.getLogger(LandingPageView.class.getName());
 
   private final Navigator navigator;
   private final GameController gameController;
@@ -24,20 +29,38 @@ public class LandingPageView extends MillionsView {
   private final NewGame newGameScreen;
   private final LoadGame loadGameScreen;
 
-  public LandingPageView(Navigator navigator, GameController gameController, MillionsSaveFileHandler saveFileHandler) {
-    this.navigator = navigator;
-    this.gameController = gameController;
-    this.saveFileHandler = saveFileHandler;
+  /**
+   * Creates a landing page view.
+   *
+   * @param navigator the navigator used by landing-page subviews
+   * @param gameController the controller used to start and load games
+   * @param saveFileHandler the handler used to access saved games
+   * @throws NullPointerException if navigator, gameController, or saveFileHandler is null
+   */
+  public LandingPageView(
+      Navigator navigator,
+      GameController gameController,
+      MillionsSaveFileHandler saveFileHandler) {
+    this.navigator = Objects.requireNonNull(navigator, "navigator cannot be null");
+    this.gameController = Objects.requireNonNull(gameController, "gameController cannot be null");
+    this.saveFileHandler = Objects.requireNonNull(saveFileHandler, "saveFileHandler cannot be null");
 
     this.newGameScreen = new NewGame(navigator, gameController);
     this.loadGameScreen = new LoadGame(navigator, gameController, saveFileHandler);
 
     getStylesheets().add(Objects.requireNonNull(
-            getClass().getResource("/styles/landingPage.css")
+        getClass().getResource("/styles/landingPage.css"),
+        "landing page stylesheet not found"
     ).toExternalForm());
+
     getChildren().add(build());
   }
 
+  /**
+   * Builds the landing page layout.
+   *
+   * @return the pane containing the landing page menu
+   */
   @Override
   protected Pane build() {
     StackPane body = new StackPane();
@@ -57,12 +80,23 @@ public class LandingPageView extends MillionsView {
     return body;
   }
 
+  /**
+   * Creates a styled landing-page menu button.
+   *
+   * @param text the button text
+   * @return a styled menu button
+   */
   public static Button createMenuButton(String text) {
     Button button = new Button(text);
     button.getStyleClass().add("landing-button");
     return button;
   }
 
+  /**
+   * Creates a styled back button for landing-page subviews.
+   *
+   * @return a styled back button
+   */
   public static Button createBackButton() {
     Button backButton = new Button("Go Back");
     backButton.getStyleClass().addAll("landing-button", "back-button");

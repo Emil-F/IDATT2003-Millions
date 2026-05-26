@@ -20,6 +20,12 @@ import java.nio.file.Path;
 import java.util.Objects;
 import java.util.Optional;
 
+/**
+ * Landing-page subview for starting a new game.
+ *
+ * <p>The view collects player name, starting capital, and exchange data source,
+ * validates the input, and asks the game controller to start a new session.</p>
+ */
 public class NewGame extends MillionsView {
   private final Navigator navigator;
   private final GameController gameController;
@@ -27,13 +33,25 @@ public class NewGame extends MillionsView {
   private BigDecimal selectedStartingMoney;
   private Path selectedCsvPath;
 
+  /**
+   * Creates a new-game view.
+   *
+   * @param navigator the navigator used to return to the landing page or open the dashboard
+   * @param gameController the controller used to start a new game
+   * @throws NullPointerException if navigator or gameController is null
+   */
   public NewGame(Navigator navigator, GameController gameController) {
-    this.navigator = navigator;
-    this.gameController = gameController;
+    this.navigator = Objects.requireNonNull(navigator, "navigator cannot be null");
+    this.gameController = Objects.requireNonNull(gameController, "gameController cannot be null");
 
     getChildren().add(build());
   }
 
+  /**
+   * Builds the new-game form.
+   *
+   * @return the pane containing the new-game input form
+   */
   @Override
   protected Pane build() {
     StackPane overlay = new StackPane();
