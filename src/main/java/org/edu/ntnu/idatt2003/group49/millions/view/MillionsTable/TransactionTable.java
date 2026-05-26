@@ -6,14 +6,31 @@ import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.TransactionsColumnFactory;
 
 import java.util.List;
+import java.util.Objects;
 
+/**
+ * Table view for displaying the player's transaction history.
+ *
+ * <p>The table shows transaction details and updates the provided selection model when a
+ * transaction row is clicked.</p>
+ */
 public class TransactionTable extends MillionsTable<Transaction> {
   private final TransactionsColumnFactory columnFactory;
 
-  public TransactionTable(TransactionsColumnFactory columnFactory, TableSelectionModel<Transaction> selectionModel) {
+  /**
+   * Creates a transaction table with transaction columns and row selection handling.
+   *
+   * @param columnFactory the factory used to create transaction table columns
+   * @param selectionModel the selection model updated when a transaction row is clicked
+   * @throws NullPointerException if columnFactory or selectionModel is null
+   */
+  public TransactionTable(
+      TransactionsColumnFactory columnFactory,
+      TableSelectionModel<Transaction> selectionModel) {
     super();
 
-    this.columnFactory = columnFactory;
+    this.columnFactory = Objects.requireNonNull(columnFactory, "columnFactory cannot be null");
+    Objects.requireNonNull(selectionModel, "selectionModel cannot be null");
 
     initializeColumns();
 
@@ -30,6 +47,11 @@ public class TransactionTable extends MillionsTable<Transaction> {
     });
   }
 
+  /**
+   * Creates the columns used to display transaction history.
+   *
+   * @return the table columns for transactions
+   */
   @Override
   protected List<TableColumn<Transaction, ?>> createColumns() {
     return List.of(
