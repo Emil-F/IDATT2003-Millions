@@ -14,7 +14,7 @@ public final class PreDefinedExchanges {
    * Maps display names for predefined exchanges to their CSV file paths.
    */
   public static final Map<String, Path> FILES = Map.of(
-      "S&P 500", Path.of("src/main/resources/sp500.csv"),
-      "Nasdaq", Path.of("src/main/resources/nasdaq.csv")
+      "S&P 500", Path.of("src/main/resources/exchanges/sp500.csv"),
+      "Nasdaq", Path.of("src/main/resources/exchanges/nasdaq.csv")
   );
 }

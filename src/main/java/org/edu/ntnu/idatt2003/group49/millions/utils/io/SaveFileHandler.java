@@ -58,7 +58,7 @@ public class SaveFileHandler implements MillionsSaveFileHandler {
    * Saves the given game save.
    *
    * @param save the game save to write
-   * @throws NullPointerException if save is null
+   * @throws IllegalArgumentException if save is null
    * @throws IllegalStateException if the save file cannot be written
    */
   @Override

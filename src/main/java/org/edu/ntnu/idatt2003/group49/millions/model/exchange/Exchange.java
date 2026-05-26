@@ -76,12 +76,20 @@ public class Exchange extends ExchangeSubject {
     this.random = new Random();
   }
 
-  /** @return the exchange name */
+  /**
+   * Returns the name of the exchange.
+   *
+   * @return the exchange name
+   */
   public String getName() {
     return name;
   }
 
-  /** @return the current exchange week */
+  /**
+   * Returns the current week of the exchange.
+   *
+   * @return the current exchange week
+   */
   public int getWeek() {
     return week;
   }

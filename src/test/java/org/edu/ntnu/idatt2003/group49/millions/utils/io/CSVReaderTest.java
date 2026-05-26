@@ -19,13 +19,13 @@ class CSVReaderTest {
 
   @Test
   void convertCSVFileToStocksList_readsAllStocksFrom() {
-    List<Stock> data = CSVReader.convertCSVToStocksList(Path.of("src/main/resources/sp500.csv"));
+    List<Stock> data = CSVReader.convertCSVToStocksList(Path.of("src/main/resources/exchanges/sp500.csv"));
     assertEquals(503, data.size());
   }
 
   @Test
   void convertCSVFileToStocksList_setsDashSectorWhenCsvHasNoSector() {
-    List<Stock> data = CSVReader.convertCSVToStocksList(Path.of("src/main/resources/sp500.csv"));
+    List<Stock> data = CSVReader.convertCSVToStocksList(Path.of("src/main/resources/exchanges/nasdaq.csv"));
 
     assertEquals("-", data.getFirst().getSector());
   }

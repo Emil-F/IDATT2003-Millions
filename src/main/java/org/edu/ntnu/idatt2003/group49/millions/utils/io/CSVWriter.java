@@ -21,6 +21,7 @@ public class CSVWriter {
    *
    * @param path filePath.
    * @param stockMap data to be written to file.
+   * @throws NullPointerException if path or stockMap is null
    */
   public static void writeStockDataToFile(Path path, Map<String, Stock> stockMap) {
     Objects.requireNonNull(path, "path is null");

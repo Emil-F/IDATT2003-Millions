@@ -15,6 +15,7 @@ public interface MillionsCSVFileHandler {
    *
    * @param path the path to the CSV file
    * @return the stocks read from the file, or null if the file could not be read
+   * @throws NullPointerException if path is null
    */
   List<Stock> readStocks(Path path);
 
@@ -23,6 +24,7 @@ public interface MillionsCSVFileHandler {
    *
    * @param path the file path to write to
    * @param stockMap the stocks to save, indexed by symbol
+   * @throws NullPointerException if path or stockMap is null
    */
   void saveStockData(Path path, Map<String, Stock> stockMap);
 }
