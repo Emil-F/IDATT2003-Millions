@@ -8,16 +8,29 @@ import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 
 import java.math.BigDecimal;
 
+/**
+ * Factory for creating table columns that display transaction history.
+ *
+ * <p>The created columns show transaction week, type, stock symbol, quantity, price,
+ * and total transaction value.</p>
+ */
 public class TransactionsColumnFactory extends TableColumnFactory {
+
+  /**
+   * Creates a transaction column factory.
+   */
   public TransactionsColumnFactory() {
   }
 
+  /**
+   * Creates a column showing the week when each transaction was made.
+   *
+   * @return a table column displaying transaction weeks
+   */
   public TableColumn<Transaction, Number> createWeekColumn() {
     TableColumn<Transaction, Number> weekCol = createTableColumn(
         new TableColumn<>("Week"),
         (transaction, value) -> {
-          System.out.println("Clicked transaction: " + transaction);
-          System.out.println("Clicked value: " + value);
         },
         (cell, transaction, value) -> {
         }
@@ -30,12 +43,15 @@ public class TransactionsColumnFactory extends TableColumnFactory {
     return weekCol;
   }
 
+  /**
+   * Creates a column showing the transaction type.
+   *
+   * @return a table column displaying transaction types
+   */
   public TableColumn<Transaction, String> createTypeColumn() {
     TableColumn<Transaction, String> typeCol = createTableColumn(
         new TableColumn<>("Type"),
         (transaction, value) -> {
-          System.out.println("Clicked transaction: " + transaction);
-          System.out.println("Clicked value: " + value);
         },
         (cell, transaction, value) -> {
         }
@@ -48,12 +64,15 @@ public class TransactionsColumnFactory extends TableColumnFactory {
     return typeCol;
   }
 
+  /**
+   * Creates a column showing the stock symbol for each transaction.
+   *
+   * @return a table column displaying stock symbols
+   */
   public TableColumn<Transaction, String> createSymbolColumn() {
     TableColumn<Transaction, String> symbolCol = createTableColumn(
         new TableColumn<>("Symbol"),
         (transaction, value) -> {
-          System.out.println("Clicked transaction: " + transaction);
-          System.out.println("Clicked value: " + value);
         },
         (cell, transaction, value) -> {
         }
@@ -66,12 +85,15 @@ public class TransactionsColumnFactory extends TableColumnFactory {
     return symbolCol;
   }
 
+  /**
+   * Creates a column showing the quantity involved in each transaction.
+   *
+   * @return a table column displaying transaction quantities
+   */
   public TableColumn<Transaction, BigDecimal> createQTYColumn() {
     TableColumn<Transaction, BigDecimal> qtyCol = createTableColumn(
         new TableColumn<>("QTY"),
         (transaction, value) -> {
-          System.out.println("Clicked transaction: " + transaction);
-          System.out.println("Clicked value: " + value);
         },
         (cell, transaction, value) -> {
         }
@@ -84,12 +106,15 @@ public class TransactionsColumnFactory extends TableColumnFactory {
     return qtyCol;
   }
 
+  /**
+   * Creates a column showing the share price used in each transaction.
+   *
+   * @return a table column displaying transaction prices
+   */
   public TableColumn<Transaction, BigDecimal> createPriceColumn() {
     TableColumn<Transaction, BigDecimal> priceCol = createTableColumn(
         new TableColumn<>("Price"),
         (transaction, value) -> {
-          System.out.println("Clicked transaction: " + transaction);
-          System.out.println("Clicked value: " + value);
         },
         (cell, transaction, value) -> {
           cell.setText("$" + value);
@@ -103,12 +128,15 @@ public class TransactionsColumnFactory extends TableColumnFactory {
     return priceCol;
   }
 
+  /**
+   * Creates a column showing the total value of each transaction.
+   *
+   * @return a table column displaying total transaction values
+   */
   public TableColumn<Transaction, BigDecimal> createTotalPriceColumn() {
     TableColumn<Transaction, BigDecimal> totalPriceCol = createTableColumn(
         new TableColumn<>("Total"),
         (transaction, value) -> {
-          System.out.println("Clicked transaction: " + transaction);
-          System.out.println("Clicked value: " + value);
         },
         (cell, transaction, value) -> {
           cell.setText("$" + value);
