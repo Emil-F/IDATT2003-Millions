@@ -27,7 +27,7 @@ public abstract class MillionsTable<T> extends MillionsView {
   /**
    * Creates an empty table view with shared styling and table configuration.
    */
-  public MillionsTable() {
+  protected MillionsTable() {
     setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
 
     getStylesheets().addAll(
@@ -96,7 +96,7 @@ public abstract class MillionsTable<T> extends MillionsView {
    * Replaces the table contents with the given items.
    *
    * @param items the items to display in the table
-   * @throws NullPointerException if items is null
+   * @throws NullPointerException if items are null
    */
   public void setItems(List<T> items) {
     list.setAll(Objects.requireNonNull(items, "items cannot be null"));

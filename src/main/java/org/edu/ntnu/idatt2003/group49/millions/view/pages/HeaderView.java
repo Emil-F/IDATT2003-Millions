@@ -111,20 +111,20 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
 
     VBox titleContainer = new VBox(title, rect);
     titleContainer.getStyleClass().add("title-container");
-    titleContainer.setOnMouseClicked(e -> navigator.goToDashboard());
+    titleContainer.setOnMouseClicked(_ -> navigator.goToDashboard());
 
     return titleContainer;
   }
 
   private HBox createNavBar() {
     Button buttonDashboard = createNavButton("Dashboard");
-    buttonDashboard.setOnAction(e -> navigator.goToDashboard());
+    buttonDashboard.setOnAction(_ -> navigator.goToDashboard());
 
     Button buttonTrade = createNavButton("Trade");
-    buttonTrade.setOnAction(e -> navigator.goToTradingPage());
+    buttonTrade.setOnAction(_ -> navigator.goToTradingPage());
 
     Button buttonPlayer = createNavButton("Player");
-    buttonPlayer.setOnAction(e -> navigator.goToPlayerPage());
+    buttonPlayer.setOnAction(_ -> navigator.goToPlayerPage());
 
     HBox nav = new HBox(buttonDashboard, buttonTrade, buttonPlayer);
     nav.getStyleClass().add("navbar");
@@ -184,7 +184,7 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
     Button advanceButton = createNavButton("Press to Advance");
     advanceButton.getStyleClass().removeAll();
     advanceButton.getStyleClass().add("advance-btn");
-    advanceButton.setOnAction(e -> exchangeController.advance());
+    advanceButton.setOnAction(_ -> exchangeController.advance());
 
     HBox controls = new HBox(advanceButton);
     controls.getStyleClass().add("controls-box");
@@ -202,7 +202,7 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
   private  Button createEndGameButton() {
     Button button = new Button("Exit");
     button.getStyleClass().add("end-game-btn");
-    button.setOnAction(e -> navigator.goToGameSummaryPage());
+    button.setOnAction(_ -> navigator.goToGameSummaryPage());
     return button;
   }
 

@@ -82,15 +82,15 @@ public class GameSummaryView extends MillionsView {
 
     Button cancelButton = new Button("Cancel");
     cancelButton.getStyleClass().add("end-game-secondary-button");
-    cancelButton.setOnAction(event -> navigator.goToDashboard());
+    cancelButton.setOnAction(_ -> navigator.goToDashboard());
 
     Button exitAndSaveButton = new Button("Save and Exit");
     exitAndSaveButton.getStyleClass().add("end-game-secondary-button");
-    exitAndSaveButton.setOnAction(e -> handleSaveAndExit());
+    exitAndSaveButton.setOnAction(_ -> handleSaveAndExit());
 
     Button confirmButton = new Button("Sell All & Finish");
     confirmButton.getStyleClass().add("end-game-danger-button");
-    confirmButton.setOnAction(event -> handleFinishGame());
+    confirmButton.setOnAction(_ -> handleFinishGame());
 
     HBox actions = new HBox(cancelButton, exitAndSaveButton, confirmButton);
     actions.getStyleClass().add("end-game-actions");
@@ -136,7 +136,7 @@ public class GameSummaryView extends MillionsView {
     Button mainMenuButton = new Button("Return to Main Menu");
     mainMenuButton.getStyleClass().add("end-game-primary-button");
     mainMenuButton.setMaxWidth(Double.MAX_VALUE);
-    mainMenuButton.setOnAction(event -> returnToMainMenu());
+    mainMenuButton.setOnAction(_ -> returnToMainMenu());
 
     content.getChildren().addAll(title, summaryBox, mainMenuButton);
   }

@@ -37,7 +37,7 @@ public class TransactionTable extends MillionsTable<Transaction> {
     table.setRowFactory(_ -> {
       TableRow<Transaction> row = new TableRow<>();
 
-      row.setOnMouseClicked(e -> {
+      row.setOnMouseClicked(_ -> {
         if (!row.isEmpty()) {
           selectionModel.setSelectedItem(row.getItem());
         }

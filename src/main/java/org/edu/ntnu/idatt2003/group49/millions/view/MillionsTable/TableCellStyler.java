@@ -5,7 +5,7 @@ import javafx.scene.control.TableCell;
 /**
  * Functional interface for applying custom styling to table cells.
  *
- * <p>The callback receives the cell, the row item, and the displayed cell value so callers
+ * <p>The callback receives the cell, the row item, and the displayed cell value, so callers
  * can adjust text, graphics, or style classes based on row-specific data.</p>
  *
  * @param <S> the row item type

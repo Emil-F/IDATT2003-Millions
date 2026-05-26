@@ -48,9 +48,7 @@ public class TransactionDetailView extends MillionsView {
   public TransactionDetailView(TableSelectionModel<Transaction> selectionModel) {
     this.selectionModel = Objects.requireNonNull(selectionModel, "selectionModel cannot be null");
 
-    selectionModel.selectedItemProperty().addListener((obs, oldTransaction, newTransaction) -> {
-      updateDetails(newTransaction);
-    });
+    selectionModel.selectedItemProperty().addListener((_, _, newTransaction) -> updateDetails(newTransaction));
 
     getChildren().add(build());
   }

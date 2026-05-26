@@ -28,7 +28,7 @@ public abstract class Popup extends MillionsView {
    * @param title the popup title
    * @throws NullPointerException if title is null
    */
-  public Popup(String title) {
+  protected Popup(String title) {
     getStylesheets().add(Objects.requireNonNull(
       getClass().getResource("/styles/popup.css"),
       "popup stylesheet not found"

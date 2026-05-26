@@ -13,7 +13,6 @@ import org.edu.ntnu.idatt2003.group49.millions.config.PreDefinedExchanges;
 import org.edu.ntnu.idatt2003.group49.millions.controller.GameController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
-import org.edu.ntnu.idatt2003.group49.millions.view.helper.ViewUtils;
 
 import java.io.File;
 import java.math.BigDecimal;
@@ -78,7 +77,7 @@ public class NewGame extends MillionsView {
     ToggleGroup capitalGroup = new ToggleGroup();
     HBox capitalChoices = createCapitalChoices(capitalGroup, customCapitalField);
 
-    customCapitalField.textProperty().addListener((observable, oldValue, newValue) -> {
+    customCapitalField.textProperty().addListener((_, _, newValue) -> {
       if (!newValue.isBlank()) {
         capitalGroup.selectToggle(null);
         selectedStartingMoney = null;
@@ -102,10 +101,10 @@ public class NewGame extends MillionsView {
     errorLabel.getStyleClass().add("landing-error");
 
     Button continueBtn = LandingPageView.createMenuButton("Start Game");
-    continueBtn.setOnAction(event -> handleStartGame(nameField, customCapitalField, errorLabel));
+    continueBtn.setOnAction(_ -> handleStartGame(nameField, customCapitalField, errorLabel));
 
     Button backButton = LandingPageView.createBackButton();
-    backButton.setOnAction(e -> navigator.goToLandingPage());
+    backButton.setOnAction(_ -> navigator.goToLandingPage());
 
     form.getChildren().addAll(
       title,
@@ -131,7 +130,7 @@ public class NewGame extends MillionsView {
     button.getStyleClass().add("capital-button");
     button.setToggleGroup(group);
 
-    button.setOnAction(event -> {
+    button.setOnAction(_ -> {
       if (button.isSelected()) {
         selectedStartingMoney = amount;
         customCapitalField.clear();
@@ -183,7 +182,7 @@ public class NewGame extends MillionsView {
     if (!customAmount.isBlank()) {
       try {
         return new BigDecimal(customAmount);
-      } catch (NumberFormatException e) {
+      } catch (NumberFormatException _) {
         return null;
       }
     }
@@ -208,7 +207,7 @@ public class NewGame extends MillionsView {
     tooltip.setHideDelay(Duration.millis(100));
     button.setTooltip(tooltip);
 
-    button.setOnAction(event -> {
+    button.setOnAction(_ -> {
       FileChooser fileChooser = new FileChooser();
       fileChooser.setTitle("Choose CSV file");
       fileChooser.getExtensionFilters().add(
@@ -233,7 +232,7 @@ public class NewGame extends MillionsView {
     csvDropdown.setPromptText("Select exchange");
     csvDropdown.getStyleClass().add("csv-dropdown");
 
-    csvDropdown.setOnAction(event -> {
+    csvDropdown.setOnAction(_ -> {
       String selectedCSV = csvDropdown.getValue();
 
       if (selectedCSV != null) {

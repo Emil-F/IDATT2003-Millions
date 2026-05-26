@@ -84,7 +84,7 @@ public class TradingPageView extends MillionsView implements ExchangeObserver {
    */
   @Override
   protected Pane build() {
-    selectionModel.selectedItemProperty().addListener((obs, oldStock, newStock) -> {
+    selectionModel.selectedItemProperty().addListener((_, _, newStock) -> {
       stockInfo.setStock(newStock);
       stockInfo.updateStockInfo();
       session.setSelectedStock(newStock);
@@ -105,7 +105,7 @@ public class TradingPageView extends MillionsView implements ExchangeObserver {
     leftBody.setMinHeight(0);
     leftBody.setMaxHeight(Double.MAX_VALUE);
 
-    // Width behavior for left side
+    // Width behavior for the left side
     leftBody.setMinWidth(500);
     leftBody.setPrefWidth(600);
     leftBody.setMaxWidth(1200);
@@ -118,7 +118,7 @@ public class TradingPageView extends MillionsView implements ExchangeObserver {
     rightBody.setMinHeight(0);
     rightBody.setMaxHeight(Double.MAX_VALUE);
 
-    // Width behavior for right side
+    // Width behavior for the right side
     rightBody.setMinWidth(400);
     rightBody.setMaxWidth(Double.MAX_VALUE);
 
@@ -171,9 +171,9 @@ public class TradingPageView extends MillionsView implements ExchangeObserver {
     Button clearSearchButton = new Button("X");
     clearSearchButton.getStyleClass().add("filter-search-clear-button");
     clearSearchButton.setVisible(false);
-    clearSearchButton.setOnAction(event -> searchField.clear());
+    clearSearchButton.setOnAction(_ -> searchField.clear());
 
-    searchField.textProperty().addListener((obs, oldValue, newValue) ->
+    searchField.textProperty().addListener((_, _, newValue) ->
         clearSearchButton.setVisible(newValue != null && !newValue.isBlank())
     );
 
@@ -204,10 +204,10 @@ public class TradingPageView extends MillionsView implements ExchangeObserver {
 
     resultStatusLabel.getStyleClass().add("filter-status");
 
-    searchField.textProperty().addListener((obs, oldValue, newValue) -> applyFilters());
-    sectorComboBox.valueProperty().addListener((obs, oldValue, newValue) -> applyFilters());
-    changeFilterGroup.selectedToggleProperty().addListener((obs, oldValue, newValue) -> applyFilters());
-    clearButton.setOnAction(event -> resetFilters());
+    searchField.textProperty().addListener((_, _, _) -> applyFilters());
+    sectorComboBox.valueProperty().addListener((_, _, _) -> applyFilters());
+    changeFilterGroup.selectedToggleProperty().addListener((_, _, _) -> applyFilters());
+    clearButton.setOnAction(_ -> resetFilters());
 
     topRow.getChildren().addAll(searchBox, sectorComboBox);
 

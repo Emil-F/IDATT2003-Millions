@@ -21,7 +21,6 @@ import org.edu.ntnu.idatt2003.group49.millions.utils.io.SaveFileHandler;
  */
 public class MillionsApp extends Application {
   private GameController gameController;
-  private Scene scene;
   private BorderPane root;
   private NavController nav;
 
@@ -32,9 +31,10 @@ public class MillionsApp extends Application {
    */
   @Override
   public void start(Stage stage) {
+    Scene scene;
     nav.goToLandingPage();
 
-    this.scene = new Scene(root,1024, 768);
+    scene = new Scene(root,1024, 768);
     gameController.setScene(scene);
     stage.setFullScreen(true);
     stage.setTitle("Millions");
@@ -55,14 +55,5 @@ public class MillionsApp extends Application {
 
     ViewFactory viewFactory = new ViewFactory(nav, gameController, saveFileHandler);
     this.nav.setViewFactory(viewFactory);
-  }
-
-  /**
-   * Launches the Millions application.
-   *
-   * @param args command-line arguments passed to the JavaFX launcher
-   */
-  static void main(String[] args) {
-    launch(args);
   }
 }

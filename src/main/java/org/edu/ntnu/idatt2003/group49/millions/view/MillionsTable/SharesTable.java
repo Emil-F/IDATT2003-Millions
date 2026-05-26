@@ -34,7 +34,7 @@ public class SharesTable extends MillionsTable<Share> {
     table.setRowFactory(_ -> {
       TableRow<Share> row = new TableRow<>();
 
-      row.setOnMouseClicked(e -> {
+      row.setOnMouseClicked(_ -> {
         if (!row.isEmpty()) {
           selectionModel.setSelectedItem(row.getItem());
         }
