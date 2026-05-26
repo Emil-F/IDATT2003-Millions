@@ -32,8 +32,6 @@ import java.util.logging.Logger;
  */
 public class GameController {
   static Logger logger = Logger.getLogger(GameSession.class.getName());
-  private static final DateTimeFormatter FILE_TIME_FORMAT =
-    DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
 
   private GameSession activeSession;
   private final MillionsCSVFileHandler fileReader;
@@ -97,7 +95,6 @@ public class GameController {
       Player player = new Player(save.player().name(), save.player().startingMoney());
       List<Stock> stocks = fileReader.readStocks(Path.of(save.stockDataPath()));
       Exchange exchange = new Exchange("S&P 500", stocks);
-      KeyboardInputHandler keyboardInputHandler = new KeyboardInputHandler(scene, new ExchangeController(exchange), this);
 
       exchange.setWeek(save.currentWeek());
       player.setMoney(save.player().money());
