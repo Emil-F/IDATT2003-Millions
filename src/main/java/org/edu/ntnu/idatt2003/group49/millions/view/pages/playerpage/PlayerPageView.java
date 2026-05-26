@@ -14,11 +14,25 @@ import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 import java.util.Map;
 import java.util.Objects;
 
+/**
+ * Player page view showing transaction history and player details.
+ *
+ * <p>The page combines the transaction archive, selected transaction details,
+ * and a player information panel. It observes exchange updates to refresh displayed
+ * player information.</p>
+ */
 public class PlayerPageView extends MillionsView implements ExchangeObserver {
   private final PlayerController playerController;
   private final TableSelectionModel<Transaction> selectionModel;
   private PlayerInfoPanel playerInfoPanel;
 
+  /**
+   * Creates a player page view.
+   *
+   * @param playerController the controller used to retrieve player data
+   * @param selectionModel the shared transaction selection model
+   * @throws NullPointerException if playerController or selectionModel is null
+   */
   public PlayerPageView(PlayerController playerController, TableSelectionModel<Transaction> selectionModel)  {
     this.playerController = Objects.requireNonNull(playerController, "playerController cannot be null");
     this.selectionModel = Objects.requireNonNull(selectionModel, "selectionModel cannot be null");
@@ -34,6 +48,11 @@ public class PlayerPageView extends MillionsView implements ExchangeObserver {
     getChildren().add(build());
   }
 
+  /**
+   * Builds the player page layout.
+   *
+   * @return the pane containing the transaction archive and side panel
+   */
   @Override
   protected Pane build() {
     HBox body = new HBox();
@@ -67,6 +86,12 @@ public class PlayerPageView extends MillionsView implements ExchangeObserver {
     return sidePanel;
   }
 
+  /**
+   * Refreshes player information when the exchange state changes.
+   *
+   * @param stockMap the updated stock data
+   * @param week the updated exchange week
+   */
   @Override
   public void update(Map<String, Stock> stockMap, int week) {
     playerInfoPanel.updateInfo();

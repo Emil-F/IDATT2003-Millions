@@ -10,9 +10,16 @@ import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Sale;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
+import org.edu.ntnu.idatt2003.group49.millions.view.helper.ViewUtils;
 
 import java.util.Objects;
 
+/**
+ * View component showing details for the selected transaction.
+ *
+ * <p>The view listens to a shared transaction selection model and updates the displayed
+ * transaction fields whenever the selected transaction changes.</p>
+ */
 public class TransactionDetailView extends MillionsView {
   TableSelectionModel<Transaction> selectionModel;
 
@@ -33,6 +40,12 @@ public class TransactionDetailView extends MillionsView {
   private final Label valueTitleLabel = new Label("Value");
   private HBox gainLossRow;
 
+  /**
+   * Creates a transaction detail view.
+   *
+   * @param selectionModel the selection model providing the selected transaction
+   * @throws NullPointerException if selectionModel is null
+   */
   public TransactionDetailView(TableSelectionModel<Transaction> selectionModel) {
     this.selectionModel = Objects.requireNonNull(selectionModel, "selectionModel cannot be null");
 
@@ -43,6 +56,11 @@ public class TransactionDetailView extends MillionsView {
     getChildren().add(build());
   }
 
+  /**
+   * Builds the transaction detail panel.
+   *
+   * @return the pane containing transaction detail rows
+   */
   @Override
   protected Pane build() {
     VBox body = new VBox();
@@ -127,12 +145,12 @@ public class TransactionDetailView extends MillionsView {
     companyLabel.setText(transaction.getShare().getStock().getCompany());
     symbolLabel.setText(transaction.getShare().getStock().getSymbol());
     quantityLabel.setText(transaction.getShare().getQuantity().toString());
-    priceLabel.setText("$" + transaction.getCalculator().calculateUnitPrice());
-    valueLabel.setText("$" + transaction.getCalculator().calculateGross());
-    commissionLabel.setText("$" + transaction.getCalculator().calculateCommission());
-    taxLabel.setText("$" + transaction.getCalculator().calculateTax());
-    totalLabel.setText("$" + transaction.getCalculator().calculateTotal());
-    committedLabel.setText(String.valueOf(transaction.isCommitted()));
+    gainLossLabel.setText(formatMoney(transaction.getCalculator().calculateGainOrLoss()));
+    priceLabel.setText(formatMoney(transaction.getCalculator().calculateUnitPrice()));
+    valueLabel.setText(formatMoney(transaction.getCalculator().calculateGross()));
+    commissionLabel.setText(formatMoney(transaction.getCalculator().calculateCommission()));
+    taxLabel.setText(formatMoney(transaction.getCalculator().calculateTax()));
+    totalLabel.setText(formatMoney(transaction.getCalculator().calculateTotal()));
   }
 
   private HBox createInfoRow(String labelText, Label valueLabel) {
@@ -166,6 +184,8 @@ public class TransactionDetailView extends MillionsView {
     return row;
   }
 
-
+  private String formatMoney(java.math.BigDecimal value) {
+    return "$" + ViewUtils.formatNumber(value);
+  }
 }
 

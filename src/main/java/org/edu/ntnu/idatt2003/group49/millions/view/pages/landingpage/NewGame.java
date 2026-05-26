@@ -13,6 +13,7 @@ import org.edu.ntnu.idatt2003.group49.millions.config.PreDefinedExchanges;
 import org.edu.ntnu.idatt2003.group49.millions.controller.GameController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
+import org.edu.ntnu.idatt2003.group49.millions.view.helper.ViewUtils;
 
 import java.io.File;
 import java.math.BigDecimal;
@@ -146,9 +147,26 @@ public class NewGame extends MillionsView {
     HBox capitalChoices = new HBox();
     capitalChoices.getStyleClass().add("capital-choices");
 
-    ToggleButton capital1 = createCapitalButton("10 000", new BigDecimal("10000"), capitalGroup, customCapitalField);
-    ToggleButton capital2 = createCapitalButton("100 000", new BigDecimal("100000"), capitalGroup, customCapitalField);
-    ToggleButton capital3 = createCapitalButton("1 000 000", new BigDecimal("1000000"), capitalGroup, customCapitalField);
+    ToggleButton capital1 = createCapitalButton(
+        ViewUtils.formatNumber(new BigDecimal("10000")),
+        new BigDecimal("10000"),
+        capitalGroup,
+        customCapitalField
+    );
+
+    ToggleButton capital2 = createCapitalButton(
+        ViewUtils.formatNumber(new BigDecimal("100000")),
+        new BigDecimal("100000"),
+        capitalGroup,
+        customCapitalField
+    );
+
+    ToggleButton capital3 = createCapitalButton(
+        ViewUtils.formatNumber(new BigDecimal("1000000")),
+        new BigDecimal("1000000"),
+        capitalGroup,
+        customCapitalField
+    );
 
     capitalChoices.getChildren().addAll(
       capital1,

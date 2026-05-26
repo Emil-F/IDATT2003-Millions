@@ -5,6 +5,7 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.scene.control.TableColumn;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
+import org.edu.ntnu.idatt2003.group49.millions.view.helper.ViewUtils;
 
 import java.math.BigDecimal;
 
@@ -117,7 +118,7 @@ public class TransactionsColumnFactory extends TableColumnFactory {
         (transaction, value) -> {
         },
         (cell, transaction, value) -> {
-          cell.setText("$" + value);
+          cell.setText("$" + ViewUtils.formatNumber(value));
         }
     );
 

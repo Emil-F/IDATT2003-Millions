@@ -21,6 +21,12 @@ import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * View component for displaying and filtering the player's transaction archive.
+ *
+ * <p>The component shows a transaction table with controls for searching by stock,
+ * filtering by transaction type, and filtering by week.</p>
+ */
 public class TransactionArchiveView extends MillionsView {
   private final PlayerController playerController;
   private final TableSelectionModel<Transaction> selectionModel;
@@ -38,6 +44,13 @@ public class TransactionArchiveView extends MillionsView {
   private TransactionTable transactionTable;
 
 
+  /**
+   * Creates a transaction archive view.
+   *
+   * @param playerController the controller used to retrieve and filter transactions
+   * @param selectionModel the shared selection model for selected transactions
+   * @throws NullPointerException if playerController or selectionModel is null
+   */
   public TransactionArchiveView(PlayerController playerController, TableSelectionModel<Transaction> selectionModel) {
     this.playerController = Objects.requireNonNull(playerController, "playerController cannot be null");
     this.selectionModel = Objects.requireNonNull(selectionModel, "selectionModel cannot be null");
@@ -45,6 +58,11 @@ public class TransactionArchiveView extends MillionsView {
     getChildren().add(build());
   }
 
+  /**
+   * Builds the transaction archive layout.
+   *
+   * @return the pane containing the archive title, filters, and transaction table
+   */
   @Override
   protected Pane build() {
     VBox archive = new VBox();
