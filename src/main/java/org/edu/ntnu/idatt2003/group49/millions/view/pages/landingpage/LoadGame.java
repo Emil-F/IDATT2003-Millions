@@ -50,7 +50,7 @@ public class LoadGame extends MillionsView {
     this.selectionModel = new TableSelectionModel<>();
     this.loadGameTable = new LoadGameTable(new GameSaveColumnFactory(), selectionModel);
 
-    loadGameBtn.setOnAction(e -> handleLoadGame());
+    loadGameBtn.setOnAction(_ -> handleLoadGame());
 
     getChildren().add(build());
   }
@@ -62,7 +62,7 @@ public class LoadGame extends MillionsView {
    */
   @Override
   protected Pane build() {
-    selectionModel.selectedItemProperty().addListener((obs, oldSave, newSave) -> {
+    selectionModel.selectedItemProperty().addListener((_, _, newSave) -> {
       selectedSave = newSave;
       updateLoadGameButton();
     });
@@ -80,7 +80,7 @@ public class LoadGame extends MillionsView {
     selectedCSVLabel.getStyleClass().add("landing-label");
 
     Button backButton = LandingPageView.createBackButton();
-    backButton.setOnAction(e -> navigator.goToLandingPage());
+    backButton.setOnAction(_ -> navigator.goToLandingPage());
 
     loadGameTable.setMaxWidth(750);
 

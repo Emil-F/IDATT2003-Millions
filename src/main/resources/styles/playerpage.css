@@ -73,34 +73,6 @@
     -fx-max-width: Infinity;
 }
 
-.info-row {
-    -fx-spacing: 8;
-    -fx-alignment: CENTER_LEFT;
-    -fx-max-width: Infinity;
-}
-
-.info-label {
-    -fx-text-fill: derive(#bfdcff, 50%);
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-min-width: 120px;
-    -fx-pref-width: 120px;
-    -fx-padding: 2.5 5;
-    -fx-background-color: derive(#1e293b, 20%);
-    -fx-border-color: #9CA3AF;
-}
-
-.info-value {
-    -fx-text-fill: white;
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-min-width: 100px;
-    -fx-max-width: Infinity;
-    -fx-padding: 2.5 5;
-    -fx-background-color: derive(#1e293b, 20%);
-    -fx-border-color: #9CA3AF;
-}
-
 .archive-section .filter-bar {
     -fx-max-width: Infinity;
 }

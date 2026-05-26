@@ -11,8 +11,6 @@ import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsSaveFileHandler;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 
 import java.util.Objects;
-import java.util.logging.Logger;
-
 
 /**
  * Landing page view shown before a game session starts.
@@ -21,10 +19,6 @@ import java.util.logging.Logger;
  * when the corresponding menu buttons are selected.</p>
  */
 public class LandingPageView extends MillionsView {
-
-  private final Navigator navigator;
-  private final GameController gameController;
-  private final MillionsSaveFileHandler saveFileHandler;
 
   private final NewGame newGameScreen;
   private final LoadGame loadGameScreen;
@@ -41,9 +35,6 @@ public class LandingPageView extends MillionsView {
       Navigator navigator,
       GameController gameController,
       MillionsSaveFileHandler saveFileHandler) {
-    this.navigator = Objects.requireNonNull(navigator, "navigator cannot be null");
-    this.gameController = Objects.requireNonNull(gameController, "gameController cannot be null");
-    this.saveFileHandler = Objects.requireNonNull(saveFileHandler, "saveFileHandler cannot be null");
 
     this.newGameScreen = new NewGame(navigator, gameController);
     this.loadGameScreen = new LoadGame(navigator, gameController, saveFileHandler);
@@ -67,11 +58,11 @@ public class LandingPageView extends MillionsView {
     body.getStyleClass().add("landing-body");
 
     Button startGameBtn = createMenuButton("Start Game");
-    startGameBtn.setOnAction(event -> body.getChildren().add(newGameScreen));
+    startGameBtn.setOnAction(_ -> body.getChildren().add(newGameScreen));
     Button loadGameBtn = createMenuButton("Load Game");
-    loadGameBtn.setOnAction(e -> body.getChildren().add(loadGameScreen));
+    loadGameBtn.setOnAction(_ -> body.getChildren().add(loadGameScreen));
     Button exitGameBtn = createMenuButton("Exit Game");
-    exitGameBtn.setOnAction(e -> Platform.exit());
+    exitGameBtn.setOnAction(_ -> Platform.exit());
 
     VBox menu = new VBox(startGameBtn, loadGameBtn, exitGameBtn);
     menu.getStyleClass().add("landing-menu");

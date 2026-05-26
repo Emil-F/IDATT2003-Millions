@@ -28,7 +28,6 @@ import java.util.Objects;
  * during the game.</p>
  */
 public class DashboardView extends MillionsView implements ExchangeObserver {
-  private final ExchangeController exchangeController;
   private final PlayerController playerController;
   private final MarketMovers marketMovers;
 
@@ -48,7 +47,6 @@ public class DashboardView extends MillionsView implements ExchangeObserver {
    * @throws NullPointerException if exchangeController or playerController is null
    */
   public DashboardView(ExchangeController exchangeController, PlayerController playerController) {
-    this.exchangeController = Objects.requireNonNull(exchangeController, "exchangeController cannot be null");
     this.playerController = Objects.requireNonNull(playerController, "playerController cannot be null");
 
     SellSharePopup sellSharePopup = new SellSharePopup(playerController);
@@ -161,22 +159,6 @@ public class DashboardView extends MillionsView implements ExchangeObserver {
     HBox.setHgrow(nameLabel, Priority.ALWAYS);
 
     return infoBar;
-  }
-
-  private VBox createOwnedShares() {
-    Label ownedSharesLabel = new Label("Owned Shares");
-    ownedSharesLabel.getStyleClass().add("owned-shares-label");
-
-    HBox title = new HBox(ownedSharesLabel);
-    title.getStyleClass().add("owned-shares-title");
-
-    table.setItems(playerController.getOwnedShares());
-
-    VBox vBox = new VBox(title, table);
-    vBox.getStyleClass().add("owned-shares");
-    vBox.setSpacing(5);
-
-    return vBox;
   }
 
   private void updateOwnedShares() {

@@ -37,7 +37,6 @@ public class SellSharePopup extends Popup {
 
   private Share share;
   private Consumer<Request> onSell;
-  private BigDecimal price = new BigDecimal("1");
 
   /**
    * Creates a sell-share popup for the given player controller.
@@ -67,7 +66,7 @@ public class SellSharePopup extends Popup {
         }
 
         setContent(createReceipt(request));
-      } catch (NumberFormatException e) {
+      } catch (NumberFormatException _) {
         showError("Quantity must be a number", errorLabel);
         sellButton.setDisable(true);
       }
@@ -125,8 +124,8 @@ public class SellSharePopup extends Popup {
   public void show(Share share, Consumer<Request> onSell) {
     this.share = Objects.requireNonNull(share, "share cannot be null");
     this.onSell = Objects.requireNonNull(onSell, "onSell cannot be null");
-    this.price = share.stock().getSalesPrice();
-
+    BigDecimal price = share.stock().getSalesPrice();
+    
     setTitle("Sell " + share.stock().getCompany() + " Shares");
     quantityField.clear();
 

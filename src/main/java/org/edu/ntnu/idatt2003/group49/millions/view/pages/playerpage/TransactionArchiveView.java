@@ -137,10 +137,10 @@ public class TransactionArchiveView extends MillionsView {
     resultStatusLabel.getStyleClass().add("filter-status");
     weekErrorLabel.getStyleClass().add("filter-error");
 
-    searchField.textProperty().addListener((obs, oldValue, newValue) -> applyFilters());
-    typeComboBox.valueProperty().addListener((obs, oldValue, newValue) -> applyFilters());
-    weekField.textProperty().addListener((obs, oldValue, newValue) -> applyFilters());
-    clearButton.setOnAction(event -> resetFilters());
+    searchField.textProperty().addListener((_, _, _) -> applyFilters());
+    typeComboBox.valueProperty().addListener((_, _, _) -> applyFilters());
+    weekField.textProperty().addListener((_, _, _) -> applyFilters());
+    clearButton.setOnAction(_ -> resetFilters());
 
     HBox.setHgrow(searchField, Priority.ALWAYS);
 
@@ -206,7 +206,8 @@ public class TransactionArchiveView extends MillionsView {
 
       weekErrorLabel.setText("");
       return week;
-    } catch (NumberFormatException e) {
+    } catch (NumberFormatException
+        _) {
       weekErrorLabel.setText("Enter a valid week");
       return null;
     }

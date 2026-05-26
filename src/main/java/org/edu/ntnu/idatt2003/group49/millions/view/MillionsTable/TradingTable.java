@@ -11,7 +11,7 @@ import java.util.Objects;
 /**
  * Table view for displaying tradable stocks.
  *
- * <p>The table shows stock details and buy actions, and updates the provided selection model
+ * <p>The table shows stock details and buy actions and updates the provided selection model
  * when a stock row is clicked.</p>
  */
 public class TradingTable extends MillionsTable<Stock> {
@@ -35,7 +35,7 @@ public class TradingTable extends MillionsTable<Stock> {
     table.setRowFactory(_ -> {
       TableRow<Stock> row = new TableRow<>();
 
-      row.setOnMouseClicked(e -> {
+      row.setOnMouseClicked(_ -> {
         if (!row.isEmpty()) {
           selectionModel.setSelectedItem(row.getItem());
         }

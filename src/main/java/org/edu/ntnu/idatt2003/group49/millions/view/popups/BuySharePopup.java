@@ -5,6 +5,12 @@ import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Objects;
+import java.util.function.Consumer;
+
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.model.calculator.PurchaseCalculator;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
@@ -12,10 +18,6 @@ import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Request;
 import org.edu.ntnu.idatt2003.group49.millions.view.helper.ViewUtils;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.util.Objects;
-import java.util.function.Consumer;
 
 /**
  * Popup for buying shares in a selected stock.
@@ -37,7 +39,7 @@ public class BuySharePopup extends Popup {
 
   private Stock stock;
   private Consumer<Request> onBuy;
-  private BigDecimal price = new BigDecimal("1");
+
 
   /**
    * Creates a buy-share popup for the given player controller.
@@ -57,7 +59,7 @@ public class BuySharePopup extends Popup {
     buyButton.setMaxHeight(Double.MAX_VALUE);
     buyButton.setMaxWidth(Double.MAX_VALUE);
 
-    buyButton.setOnAction(event -> {
+    buyButton.setOnAction(_ -> {
       BigDecimal quantity = new BigDecimal(quantityField.getText());
 
       Request request = new Request(stock.getSymbol(), quantity, playerController.player());
@@ -117,9 +119,10 @@ public class BuySharePopup extends Popup {
    * @throws NullPointerException if stock or onBuy is null
    */
   public void show(Stock stock, Consumer<Request> onBuy) {
+    BigDecimal price;
     this.stock = Objects.requireNonNull(stock, "stock cannot be null");
     this.onBuy = Objects.requireNonNull(onBuy, "onBuy cannot be null");
-    this.price = stock.getSalesPrice();
+    price = stock.getSalesPrice();
 
     setTitle("Buy " + stock.getCompany() + " Shares");
     quantityField.clear();
@@ -142,18 +145,7 @@ public class BuySharePopup extends Popup {
 
     setPopupSize(400, 250);
 
-    Label idCompanyLabel = new Label("Company:");
-    Label idSymbolLabel = new Label("Symbol:");
-    Label idCashLabel = new Label("Cash:");
-    Label idPriceLabel = new Label("Price:");
-    Label idQuantityLabel = new Label("Quantity:");
-    Label idTotalLabel = new Label("Total:");
-
-    VBox identifiers = new VBox(idCompanyLabel, idSymbolLabel, idCashLabel, idPriceLabel, idQuantityLabel, idTotalLabel);
-
-    VBox info = new VBox(new Label(stock.getCompany()), symbolLabel, cashLabel, priceLabel, new Label(request.quantity().toString()), totalLabel);
-
-    HBox infoBox = new HBox(identifiers, info);
+    HBox infoBox = getHBox(request);
     infoBox.getStyleClass().add("info-box");
 
     infoBox.setMaxHeight(Double.MAX_VALUE);
@@ -161,9 +153,7 @@ public class BuySharePopup extends Popup {
     Button closeButton = new Button("Close");
     closeButton.getStyleClass().addAll("button-reset", "close-button");
 
-    closeButton.setOnAction(e -> {
-      hide();
-    });
+    closeButton.setOnAction(_ -> hide());
 
     closeButton.setMaxHeight(Double.MAX_VALUE);
     closeButton.setMaxWidth(Double.MAX_VALUE);
@@ -176,6 +166,21 @@ public class BuySharePopup extends Popup {
     VBox.setVgrow(infoBox, Priority.ALWAYS);
 
     return receiptBox;
+  }
+
+  private HBox getHBox(Request request) {
+    Label idCompanyLabel = new Label("Company:");
+    Label idSymbolLabel = new Label("Symbol:");
+    Label idCashLabel = new Label("Cash:");
+    Label idPriceLabel = new Label("Price:");
+    Label idQuantityLabel = new Label("Quantity:");
+    Label idTotalLabel = new Label("Total:");
+
+    VBox identifiers = new VBox(idCompanyLabel, idSymbolLabel, idCashLabel, idPriceLabel, idQuantityLabel, idTotalLabel);
+
+    VBox info = new VBox(new Label(stock.getCompany()), symbolLabel, cashLabel, priceLabel, new Label(request.quantity().toString()), totalLabel);
+
+    return new HBox(identifiers, info);
   }
 
   private HBox createInfoBox() {
@@ -199,7 +204,7 @@ public class BuySharePopup extends Popup {
 
     buyButton.setDisable(true);
 
-    quantityField.textProperty().addListener((obs, oldValue, newValue) -> validateInput());
+    quantityField.textProperty().addListener((_, _, _) -> validateInput());
 
     return new VBox(quantityField, errorLabel);
   }
@@ -249,7 +254,7 @@ public class BuySharePopup extends Popup {
       hideError(errorLabel);
       buyButton.setDisable(false);
 
-    } catch (NumberFormatException e) {
+    } catch (NumberFormatException _) {
       showError("Quantity must be a number", errorLabel);
       buyButton.setDisable(true);
     }

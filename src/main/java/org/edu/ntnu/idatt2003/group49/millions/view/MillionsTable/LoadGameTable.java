@@ -35,7 +35,7 @@ public class LoadGameTable extends MillionsTable<GameSave> {
     table.setRowFactory(_ -> {
       TableRow<GameSave> row = new TableRow<>();
 
-      row.setOnMouseClicked(e -> {
+      row.setOnMouseClicked(_ -> {
         if (!row.isEmpty()) {
           selectionModel.setSelectedItem(row.getItem());
         }
