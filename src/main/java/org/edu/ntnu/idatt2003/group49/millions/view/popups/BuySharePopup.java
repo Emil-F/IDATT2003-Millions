@@ -140,7 +140,7 @@ public class BuySharePopup extends Popup {
   private Node createReceipt(Request request) {
     setTitle("Purchase Receipt");
 
-    setPopupSize(250, 250);
+    setPopupSize(400, 250);
 
     Label idCompanyLabel = new Label("Company:");
     Label idSymbolLabel = new Label("Symbol:");

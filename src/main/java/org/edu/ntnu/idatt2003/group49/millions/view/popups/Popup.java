@@ -63,7 +63,7 @@ public abstract class Popup extends MillionsView {
   protected Pane build() {
     popupPane.getStyleClass().add("popup");
 
-    setPopupSize(300, 350);
+    setPopupSize(600, 350);
 
     popupPane.setTop(createPopupControls());
     popupPane.setCenter(createContent());
