@@ -18,14 +18,14 @@ public class Share {
   private final BigDecimal purchasePrice;
 
   /**
-   * Constructs a Share object representing the owned quantity of a specific stock
-   * and the purchase price per share.
+   * Creates a share holding for a stock at a specific purchase price.
    *
-   * @param stock          the stock associated with the share (cannot be null)
-   * @param quantity       the quantity of shares owned (must be non-negative and cannot be null)
-   * @param purchasePrice  the purchase price per share (must be non-negative and cannot be null)
-   * @throws NullPointerException     if any of the parameters are null
-   * @throws IllegalArgumentException if quantity or purchasePrice is negative
+   * @param stock the stock associated with the share
+   * @param quantity the quantity of shares owned
+   * @param purchasePrice the purchase price per share
+   * @throws NullPointerException if any parameter is {@code null}
+   * @throws IllegalArgumentException if {@code quantity} is negative or
+   *                                  {@code purchasePrice} is less than or equal to zero
    */
   public Share(Stock stock, BigDecimal quantity, BigDecimal purchasePrice) {
     this.stock = Objects.requireNonNull(stock, "Stock cannot be null");
@@ -34,7 +34,7 @@ public class Share {
     if (quantity.compareTo(BigDecimal.ZERO) < 0) {
       throw new IllegalArgumentException("Quantity cannot be negative");
     }
-    if (purchasePrice.compareTo(BigDecimal.ZERO) < 0) {
+    if (purchasePrice.compareTo(BigDecimal.ZERO) <= 0) {
       throw new IllegalArgumentException("Purchase price cannot be negative");
     }
   }
@@ -48,16 +48,16 @@ public class Share {
   }
 
   /**
-   * Returns the stock associated with this share.
+   * Returns the quantity of shares owned.
    *
-   * @return the stock associated with this share
+   * @return the quantity of shares
    */
   public Stock getStock() {
     return stock;
   }
 
   /**
-   * Return the quantity of shares owned.
+   * Returns the quantity of shares owned.
    *
    * @return the quantity of shares
    */
@@ -74,6 +74,12 @@ public class Share {
     return purchasePrice;
   }
 
+
+  /**
+   * Calculates the percentage change from the purchase price to the stock's current sales price.
+   *
+   * @return the percentage change since the share was purchased
+   */
   public BigDecimal getChangeSincePurchase() {
     return ChangeCalculator.calculatePercentageChange(purchasePrice, stock.getSalesPrice());
   }
