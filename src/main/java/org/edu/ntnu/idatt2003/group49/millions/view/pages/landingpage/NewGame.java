@@ -148,21 +148,21 @@ public class NewGame extends MillionsView {
     capitalChoices.getStyleClass().add("capital-choices");
 
     ToggleButton capital1 = createCapitalButton(
-        ViewUtils.formatNumber(new BigDecimal("10000")),
+        new BigDecimal("10000").toString(),
         new BigDecimal("10000"),
         capitalGroup,
         customCapitalField
     );
 
     ToggleButton capital2 = createCapitalButton(
-        ViewUtils.formatNumber(new BigDecimal("100000")),
+        new BigDecimal("100000").toString(),
         new BigDecimal("100000"),
         capitalGroup,
         customCapitalField
     );
 
     ToggleButton capital3 = createCapitalButton(
-        ViewUtils.formatNumber(new BigDecimal("1000000")),
+        new BigDecimal("1000000").toString(),
         new BigDecimal("1000000"),
         capitalGroup,
         customCapitalField
