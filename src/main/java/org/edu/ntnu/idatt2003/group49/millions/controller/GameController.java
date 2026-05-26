@@ -26,14 +26,13 @@ import java.util.*;
 import java.util.logging.Logger;
 
 /**
- * Handles setup and lifecycle state for the active game session.
- * Creates a new player, loads stock data, creates an exchange, and stores
- * the resulting {@link GameSession}.
+ * Handles setup, persistence, and lifecycle operations for the active game session.
+ *
+ * <p>The controller creates new sessions, loads saved sessions, saves the current state,
+ * and finishes games by delegating end-game calculation to {@link EndGameService}.</p>
  */
 public class GameController {
   static Logger logger = Logger.getLogger(GameSession.class.getName());
-  private static final DateTimeFormatter FILE_TIME_FORMAT =
-    DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
 
   private GameSession activeSession;
   private final MillionsCSVFileHandler fileReader;
@@ -44,23 +43,29 @@ public class GameController {
   private int currentSaveVersion = 1;
 
   /**
-   * Creates a game controller with the file reader used to load stock data.
+   * Creates a game controller with handlers for stock data and save files.
    *
-   * @param fileReader reader used to load stocks from a selected file
-   * @throws NullPointerException if fileReader is null
+   * @param fileReader the file handler used to load and save stock data
+   * @param saveFileHandler the file handler used to save game state
+   * @throws NullPointerException if fileReader or saveFileHandler is null
    */
   public GameController(MillionsCSVFileHandler fileReader, MillionsSaveFileHandler saveFileHandler) {
-    this.fileReader = Objects.requireNonNull(fileReader, "fileReader requires non null");
+    this.fileReader = Objects.requireNonNull(fileReader, "fileReader cannot be null");
     this.endGameService = new EndGameService();
-    this.saveFileHandler = Objects.requireNonNull(saveFileHandler, "saveFileHandler is null");
+    this.saveFileHandler = Objects.requireNonNull(saveFileHandler, "saveFileHandler cannot be null");
   }
 
+  /**
+   * Sets the JavaFX scene used for keyboard input handling.
+   *
+   * @param scene the scene receiving keyboard input
+   */
   public void setScene(Scene scene) {
     this.scene = scene;
   }
 
   /**
-   * Returns the currently active game session, if one has been started.
+   * Returns the currently active game session, if one has been started or loaded.
    *
    * @return an Optional containing the active session, or empty if no game is active
    */
@@ -69,19 +74,18 @@ public class GameController {
   }
 
   /**
-   * Starts a new game using the provided player name, starting money, and stock data file.
+   * Starts a new game using the provided player data and stock data file.
    *
    * @param name the player's name
    * @param startingMoney the player's starting cash
    * @param csvPath path to the CSV file containing stock data
-   * @return empty Optional if the game was started successfully, otherwise an error message
+   * @return an empty Optional if the game starts successfully, otherwise an error message
    */
   public Optional<String> startNewGame(String name, BigDecimal startingMoney, Path csvPath) {
     try{
       Player player = new Player(name, startingMoney);
       List<Stock> stocks = fileReader.readStocks(csvPath);
       Exchange exchange = new Exchange("S&P 500", stocks);
-      KeyboardInputHandler keyboardInputHandler = new KeyboardInputHandler(scene, new ExchangeController(exchange), this);
 
       activeSession = new GameSession(UUID.randomUUID(), player, exchange);
 
@@ -92,12 +96,17 @@ public class GameController {
     }
   }
 
+  /**
+   * Loads a saved game and makes it the active session.
+   *
+   * @param save the saved game data to load
+   * @return an empty Optional if the game loads successfully, otherwise an error message
+   */
   public Optional<String> loadGame(GameSave save) {
     try{
       Player player = new Player(save.player().name(), save.player().startingMoney());
       List<Stock> stocks = fileReader.readStocks(Path.of(save.stockDataPath()));
       Exchange exchange = new Exchange("S&P 500", stocks);
-      KeyboardInputHandler keyboardInputHandler = new KeyboardInputHandler(scene, new ExchangeController(exchange), this);
 
       exchange.setWeek(save.currentWeek());
       player.setMoney(save.player().money());
@@ -136,6 +145,11 @@ public class GameController {
     }
   }
 
+  /**
+   * Saves the active game session.
+   *
+   * <p>If no session is active, the method logs a warning and returns without saving.</p>
+   */
   public void saveGame() {
     if (activeSession == null) {
       logger.warning("Trying to save with no active session");
@@ -209,17 +223,24 @@ public class GameController {
   }
 
   /**
-   * Finishes the active game by selling all owned shares and returning a final summary.
+   * Finishes the active game and returns the final game summary.
+   *
+   * <p>The method also tries to delete the save files belonging to the completed game.</p>
    *
    * @return a summary of the completed game, or empty if no game is active
    */
   public Optional<GameSummary> finishActiveGame() {
+    if (activeSession == null) {
+      return Optional.empty();
+    }
+
     try {
       Files.deleteIfExists(Path.of("saves/" + activeSession.getGameId() + ".json"));
       Files.deleteIfExists(Path.of("data/" + activeSession.getGameId() + ".csv"));
     } catch (IOException e) {
       logger.severe("Could not delete file. " + e.getMessage());
     }
-    return getActiveSession().map(endGameService::finishGame);
+
+    return Optional.of(endGameService.finishGame(activeSession));
   }
 }
