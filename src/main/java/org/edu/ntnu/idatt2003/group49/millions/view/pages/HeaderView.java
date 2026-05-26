@@ -186,7 +186,7 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
   }
 
   private HBox createControls() {
-    Button advanceButton = createNavButton("Press SPACE to Advance");
+    Button advanceButton = createNavButton("Press to Advance");
     advanceButton.getStyleClass().removeAll();
     advanceButton.getStyleClass().add("advance-btn");
     advanceButton.setOnAction(e -> exchangeController.advance());
