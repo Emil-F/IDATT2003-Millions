@@ -21,6 +21,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+/**
+ * Trading page view for browsing and buying stocks.
+ *
+ * <p>The page displays a filterable stock table, detailed information about the selected stock,
+ * and a buy popup. It observes exchange updates to refresh stock data while the game runs.</p>
+ */
 public class TradingPageView extends MillionsView implements ExchangeObserver {
   private final GameSession session;
   private final ExchangeController exchangeController;
@@ -38,9 +44,18 @@ public class TradingPageView extends MillionsView implements ExchangeObserver {
   private final ToggleButton losersButton = new ToggleButton("Losers");
   private final Label resultStatusLabel = new Label();
 
+  /**
+   * Creates a trading page view.
+   *
+   * @param session the active game session containing the selected stock
+   * @param exchangeController the controller used to access and filter exchange data
+   * @param playerController the controller used when buying shares
+   * @throws NullPointerException if session, exchangeController, or playerController is null
+   */
   public TradingPageView(GameSession session, ExchangeController exchangeController, PlayerController playerController) {
-    this.session = session;
-    this.exchangeController = exchangeController;
+    this.session = Objects.requireNonNull(session, "session cannot be null");
+    this.exchangeController = Objects.requireNonNull(exchangeController, "exchangeController cannot be null");
+    Objects.requireNonNull(playerController, "playerController cannot be null");
     this.selectionModel = new TableSelectionModel<>();
     BuySharePopup buyStockPopup = new BuySharePopup(playerController);
     this.tradingTable = new TradingTable(new StocksColumnFactory(exchangeController, playerController, buyStockPopup),  selectionModel);
@@ -62,13 +77,17 @@ public class TradingPageView extends MillionsView implements ExchangeObserver {
     getChildren().addAll(build(), buyStockPopup);
   }
 
+  /**
+   * Builds the trading page layout.
+   *
+   * @return the pane containing the stock table, filters, and stock information panel
+   */
   @Override
   protected Pane build() {
     selectionModel.selectedItemProperty().addListener((obs, oldStock, newStock) -> {
       stockInfo.setStock(newStock);
       stockInfo.updateStockInfo();
       session.setSelectedStock(newStock);
-      System.out.println("updated from: " + oldStock + " to " + newStock);
     });
 
     updateTable();
@@ -123,6 +142,12 @@ public class TradingPageView extends MillionsView implements ExchangeObserver {
     tradingTable.setItems(stocks);
   }
 
+  /**
+   * Refreshes visible stock data when the exchange state changes.
+   *
+   * @param stockMap the updated stock data
+   * @param week the updated exchange week
+   */
   @Override
   public void update(Map<String, Stock> stockMap, int week) {
     stockInfo.updateStockInfo();

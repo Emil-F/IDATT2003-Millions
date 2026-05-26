@@ -9,10 +9,17 @@ import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsStyler;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsChart.MillionsChart;
+import org.edu.ntnu.idatt2003.group49.millions.view.helper.ViewUtils;
 
 import java.math.BigDecimal;
 import java.util.Objects;
 
+/**
+ * View component displaying details for the selected stock.
+ *
+ * <p>The component shows identifying stock information, price statistics, current change,
+ * and a chart of historical prices.</p>
+ */
 public class StockInfo extends MillionsView {
   private Stock stock;
   private final MillionsChart chart;
@@ -25,6 +32,9 @@ public class StockInfo extends MillionsView {
   private Label highestLabel;
   private Label lowestLabel;
 
+  /**
+   * Creates a stock information component with a placeholder stock.
+   */
   public StockInfo() {
     this.chart = new MillionsChart();
     this.stock = new Stock("-", "-", BigDecimal.valueOf(100));
@@ -35,10 +45,21 @@ public class StockInfo extends MillionsView {
    getChildren().add(build());
   }
 
+  /**
+   * Sets the stock displayed by this component.
+   *
+   * @param stock the stock to display
+   * @throws NullPointerException if stock is null
+   */
   public void setStock(Stock stock) {
-    this.stock = stock;
+    this.stock = Objects.requireNonNull(stock, "stock cannot be null");
   }
 
+  /**
+   * Builds the stock information layout.
+   *
+   * @return the pane containing the stock chart and information section
+   */
   @Override
   protected Pane build() {
     HBox infoSection = createInfoSection();
@@ -81,10 +102,10 @@ public class StockInfo extends MillionsView {
   private HBox createInfoSection() {
     this.symbolLabel = new Label(stock.getSymbol());
     this.sectorLabel = new Label(stock.getSector());
-    this.priceLabel = new Label(stock.getSalesPrice().toString());
+    this.priceLabel = new Label(formatMoney(stock.getSalesPrice()));
     this.changeLabel = new Label(stock.getCurrentChange().toString());
-    this.highestLabel = new Label(stock.getHighestPrice().toString());
-    this.lowestLabel = new Label(stock.getLowestPrice().toString());
+    this.highestLabel = new Label(formatMoney(stock.getHighestPrice()));
+    this.lowestLabel = new Label(formatMoney(stock.getLowestPrice()));
 
     symbolLabel.getStyleClass().addAll("info-label", "symbol-label");
     sectorLabel.getStyleClass().addAll("info-label", "sector-label");
@@ -169,14 +190,17 @@ public class StockInfo extends MillionsView {
     return infoBox;
   }
 
+  /**
+   * Refreshes labels and chart data from the currently selected stock.
+   */
   public void updateStockInfo() {
     companyLabel.setText(stock.getCompany());
     symbolLabel.setText(stock.getSymbol());
     sectorLabel.setText(stock.getSector());
-    priceLabel.setText(stock.getSalesPrice().toString());
+    priceLabel.setText(formatMoney(stock.getSalesPrice()));
     changeLabel.setText(stock.getCurrentChange().toString());
-    highestLabel.setText(stock.getHighestPrice().toString());
-    lowestLabel.setText(stock.getLowestPrice().toString());
+    highestLabel.setText(formatMoney(stock.getHighestPrice()));
+    lowestLabel.setText(formatMoney(stock.getLowestPrice()));
 
     MillionsStyler.updateChangeStyle(stock.getCurrentChange().doubleValue(), changeLabel);
 
@@ -188,5 +212,9 @@ public class StockInfo extends MillionsView {
     }
 
     chart.updateYAxis(stock.getHighestPrice(), stock.getLowestPrice());
+  }
+
+  private String formatMoney(BigDecimal value) {
+    return "$" + ViewUtils.formatNumber(value);
   }
 }
