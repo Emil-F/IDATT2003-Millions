@@ -174,8 +174,6 @@ public class DashboardView extends MillionsView implements ExchangeObserver {
 
     table.setItems(playerController.getOwnedShares());
 
-    playerController.getOwnedShares().forEach(s -> System.out.println(s.toString()));
-
     VBox vBox = new VBox(title, table);
     vBox.getStyleClass().add("owned-shares");
     vBox.setSpacing(5);
