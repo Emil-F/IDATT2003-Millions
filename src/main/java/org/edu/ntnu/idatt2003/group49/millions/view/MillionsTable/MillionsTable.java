@@ -66,8 +66,9 @@ public abstract class MillionsTable<T> extends MillionsView {
   }
 
   /**
-   * Initializes the table columns using the columns supplied by the subclass.
+   * Configures shared table sizing and column resize behavior.
    */
+
   private void configureTable() {
     table.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
     table.setMinHeight(0);
@@ -77,8 +78,6 @@ public abstract class MillionsTable<T> extends MillionsView {
 
   /**
    * Creates the columns displayed by this table.
-   *
-   * @return the table columns for this table type
    */
   protected final void initializeColumns() {
     table.getColumns().setAll(createColumns());
