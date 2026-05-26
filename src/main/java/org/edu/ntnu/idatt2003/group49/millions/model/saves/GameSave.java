@@ -19,13 +19,13 @@ import java.util.UUID;
  * @param transactionArchive the saved transaction archive state
  */
 public record GameSave(
-  UUID saveId,
-  String timestamp,
-  String stockDataPath,
-  int saveVersion,
-  int currentWeek,
-  PlayerSave player,
-  PortfolioSave portfolio,
-  TransactionArchiveSave transactionArchive
+    UUID saveId,
+    String timestamp,
+    String stockDataPath,
+    int saveVersion,
+    int currentWeek,
+    PlayerSave player,
+    PortfolioSave portfolio,
+    TransactionArchiveSave transactionArchive
 ) {
 }

@@ -1,5 +1,16 @@
 package org.edu.ntnu.idatt2003.group49.millions.controller;
 
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.logging.Logger;
 import javafx.scene.Scene;
 import org.edu.ntnu.idatt2003.group49.millions.model.GameSession;
 import org.edu.ntnu.idatt2003.group49.millions.model.endgame.GameSummary;
@@ -9,19 +20,16 @@ import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Portfolio;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.TransactionArchive;
-import org.edu.ntnu.idatt2003.group49.millions.model.saves.*;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.PlayerSave;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.PortfolioSave;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.ShareSave;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.TransactionArchiveSave;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.TransactionSave;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.TransactionFactory;
+import org.edu.ntnu.idatt2003.group49.millions.service.EndGameService;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsCSVFileHandler;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsSaveFileHandler;
-import org.edu.ntnu.idatt2003.group49.millions.service.EndGameService;
-
-import java.io.IOException;
-import java.math.BigDecimal;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.time.LocalDateTime;
-import java.util.*;
-import java.util.logging.Logger;
 
 /**
  * Handles setup, persistence, and lifecycle operations for the active game session.
@@ -36,7 +44,6 @@ public class GameController {
   private final MillionsCSVFileHandler fileReader;
   private final MillionsSaveFileHandler saveFileHandler;
   private final EndGameService endGameService;
-  private Scene scene;
 
   private int currentSaveVersion = 1;
 
@@ -47,10 +54,12 @@ public class GameController {
    * @param saveFileHandler the file handler used to save game state
    * @throws NullPointerException if fileReader or saveFileHandler is null
    */
-  public GameController(MillionsCSVFileHandler fileReader, MillionsSaveFileHandler saveFileHandler) {
+  public GameController(MillionsCSVFileHandler fileReader,
+                        MillionsSaveFileHandler saveFileHandler) {
     this.fileReader = Objects.requireNonNull(fileReader, "fileReader cannot be null");
     this.endGameService = new EndGameService();
-    this.saveFileHandler = Objects.requireNonNull(saveFileHandler, "saveFileHandler cannot be null");
+    this.saveFileHandler = Objects.requireNonNull(saveFileHandler,
+      "saveFileHandler cannot be null");
   }
 
   /**
@@ -59,7 +68,6 @@ public class GameController {
    * @param scene the scene receiving keyboard input
    */
   public void setScene(Scene scene) {
-    this.scene = scene;
   }
 
   /**
@@ -80,7 +88,7 @@ public class GameController {
    * @return an empty Optional if the game starts successfully, otherwise an error message
    */
   public Optional<String> startNewGame(String name, BigDecimal startingMoney, Path csvPath) {
-    try{
+    try {
       Player player = new Player(name, startingMoney);
       List<Stock> stocks = fileReader.readStocks(csvPath);
       Exchange exchange = new Exchange("S&P 500", stocks);
@@ -102,7 +110,7 @@ public class GameController {
    * @return an empty Optional if the game loads successfully, otherwise an error message
    */
   public Optional<String> loadGame(GameSave save) {
-    try{
+    try {
       Player player = new Player(save.player().name(), save.player().startingMoney());
       List<Stock> stocks = fileReader.readStocks(Path.of(save.stockDataPath()));
       Exchange exchange = new Exchange("S&P 500", stocks);
@@ -111,8 +119,8 @@ public class GameController {
       player.setMoney(save.player().money());
 
       save.portfolio().shares().forEach(s ->
-        player.getPortfolio().addShare(
-          new Share(exchange.getStock(s.symbol()), s.quantity(), s.purchasePrice())));
+          player.getPortfolio().addShare(
+            new Share(exchange.getStock(s.symbol()), s.quantity(), s.purchasePrice())));
 
       restorePortfolioValueMap(player, save.portfolio().valueMap(), exchange.getWeek());
       registerPortfolioValueRecorder(exchange, player);
@@ -123,16 +131,17 @@ public class GameController {
 
         if (transaction.type().equals("Buy")) {
           transactionArchive.add(transactionFactory
-            .createPurchase(exchange.getStock(transaction.symbol()), transaction.quantity(), transaction.week()));
+              .createPurchase(exchange.getStock(transaction.symbol()), transaction.quantity(),
+              transaction.week()));
         } else if (transaction.type().equals("Sell")) {
           transactionArchive.add(transactionFactory
-            .createSale(
-              new Share(exchange.getStock(
-                transaction.symbol()),
+              .createSale(
+                new Share(exchange.getStock(
+                  transaction.symbol()),
+                  transaction.quantity(),
+                  transaction.purchasePrice()),
                 transaction.quantity(),
-                transaction.purchasePrice()),
-              transaction.quantity(),
-              transaction.week()));
+                transaction.week()));
         }
       });
 
@@ -179,52 +188,52 @@ public class GameController {
     TransactionArchive transactionArchive = player.getTransactionArchive();
 
     PlayerSave playerSave = new PlayerSave(
-      player.getName(),
-      player.getStartingMoney(),
-      player.getMoney(),
-      player.getNetWorth()
+        player.getName(),
+        player.getStartingMoney(),
+        player.getMoney(),
+        player.getNetWorth()
     );
 
     List<ShareSave> portfolioShares = portfolio.getShares()
-      .stream()
-      .map(share -> {
-        Stock stock = share.getStock();
-        return new ShareSave(stock.getSymbol(), share.getQuantity(), share.getPurchasePrice());
-      }).toList();
+        .stream()
+        .map(share -> {
+          Stock stock = share.stock();
+          return new ShareSave(stock.getSymbol(), share.quantity(), share.purchasePrice());
+        }).toList();
 
     PortfolioSave portfolioSave = new PortfolioSave(
-      portfolioShares,
-      portfolio.getValueMap()
+        portfolioShares,
+        portfolio.getValueMap()
     );
 
     List<TransactionSave> transactions = transactionArchive.getAllTransactions()
-      .stream()
-      .map(transaction -> {
-        Share share = transaction.getShare();
-        Stock stock = share.getStock();
-        return new TransactionSave(
-          stock.getSymbol(),
-          share.getQuantity(),
-          share.getPurchasePrice(),
-          transaction.getWeek(),
-          transaction.isCommitted(),
-          transaction.getTransactionType()
-        );
-      }).toList();
+        .stream()
+        .map(transaction -> {
+          Share share = transaction.getShare();
+          Stock stock = share.stock();
+          return new TransactionSave(
+            stock.getSymbol(),
+            share.quantity(),
+            share.purchasePrice(),
+            transaction.getWeek(),
+            transaction.isCommitted(),
+            transaction.getTransactionType()
+          );
+        }).toList();
 
     TransactionArchiveSave transactionArchiveSave = new TransactionArchiveSave(transactions);
 
     Path stockDataPath = Path.of("data/" + activeSession.getGameId() + ".csv");
 
     GameSave gameSave = new GameSave(
-      activeSession.getGameId(),
-      LocalDateTime.now().toString(),
-      stockDataPath.toString(),
-      currentSaveVersion,
-      exchange.getWeek(),
-      playerSave,
-      portfolioSave,
-      transactionArchiveSave
+        activeSession.getGameId(),
+        LocalDateTime.now().toString(),
+        stockDataPath.toString(),
+        currentSaveVersion,
+        exchange.getWeek(),
+        playerSave,
+        portfolioSave,
+        transactionArchiveSave
     );
 
     saveFileHandler.saveGame(gameSave);

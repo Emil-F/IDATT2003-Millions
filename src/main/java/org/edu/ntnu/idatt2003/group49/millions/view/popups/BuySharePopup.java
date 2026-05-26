@@ -60,7 +60,7 @@ public class BuySharePopup extends Popup {
     buyButton.setOnAction(event -> {
       BigDecimal quantity = new BigDecimal(quantityField.getText());
 
-      Request request = new Request(stock.getSymbol(), quantity, playerController.getPlayer());
+      Request request = new Request(stock.getSymbol(), quantity, playerController.player());
 
       if (onBuy != null) {
         onBuy.accept(request);

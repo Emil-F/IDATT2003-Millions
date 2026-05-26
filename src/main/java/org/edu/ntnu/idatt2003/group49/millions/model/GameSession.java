@@ -1,12 +1,11 @@
 package org.edu.ntnu.idatt2003.group49.millions.model;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
-import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
-
 import java.math.BigDecimal;
 import java.util.Objects;
 import java.util.UUID;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
+import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 
 /**
  * Represents the active state of a game session.

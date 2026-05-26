@@ -64,10 +64,10 @@ class TransactionFactoryTest {
     assertAll(
             () -> assertInstanceOf(Purchase.class, transaction),
             () -> assertInstanceOf(PurchaseCalculator.class, transaction.getCalculator()),
-            () -> assertEquals(nvidiaStock, transaction.getShare().getStock()),
-            () -> assertEquals(0, new BigDecimal("10").compareTo(transaction.getShare().getQuantity())),
+            () -> assertEquals(nvidiaStock, transaction.getShare().stock()),
+            () -> assertEquals(0, new BigDecimal("10").compareTo(transaction.getShare().quantity())),
             () -> assertEquals(1, transaction.getWeek()),
-            () -> assertEquals(0, nvidiaStock.getSalesPrice().compareTo(transaction.getShare().getPurchasePrice()))
+            () -> assertEquals(0, nvidiaStock.getSalesPrice().compareTo(transaction.getShare().purchasePrice()))
     );
   }
 
@@ -110,9 +110,9 @@ class TransactionFactoryTest {
             () -> assertInstanceOf(Sale.class, transaction),
             () -> assertInstanceOf(SaleCalculator.class, transaction.getCalculator()),
             () -> assertEquals(1, transaction.getWeek()),
-            () -> assertEquals(ownedShare.getStock(), transaction.getShare().getStock()),
-            () -> assertEquals(0, new BigDecimal("3").compareTo(transaction.getShare().getQuantity())),
-            () -> assertEquals(0, ownedShare.getPurchasePrice().compareTo(transaction.getShare().getPurchasePrice()))
+            () -> assertEquals(ownedShare.stock(), transaction.getShare().stock()),
+            () -> assertEquals(0, new BigDecimal("3").compareTo(transaction.getShare().quantity())),
+            () -> assertEquals(0, ownedShare.purchasePrice().compareTo(transaction.getShare().purchasePrice()))
     );
   }
 
@@ -128,8 +128,8 @@ class TransactionFactoryTest {
     Transaction transaction = transactionFactory.createAggregatedSale(allocations, new BigDecimal("20"), 1);
 
     assertInstanceOf(Sale.class, transaction);
-    assertEquals(nvidiaStock, transaction.getShare().getStock());
-    assertEquals(0, new BigDecimal("20").compareTo(transaction.getShare().getQuantity()));
-    assertEquals(0, new BigDecimal("150").compareTo(transaction.getShare().getPurchasePrice()));
+    assertEquals(nvidiaStock, transaction.getShare().stock());
+    assertEquals(0, new BigDecimal("20").compareTo(transaction.getShare().quantity()));
+    assertEquals(0, new BigDecimal("150").compareTo(transaction.getShare().purchasePrice()));
   }
 }

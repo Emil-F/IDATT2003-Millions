@@ -1,12 +1,11 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.player;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Purchase;
-import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Sale;
-import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Purchase;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Sale;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 
 /**
  * Stores a player's completed transactions.
@@ -67,7 +66,8 @@ public class TransactionArchive {
       throw new IllegalArgumentException("week number cannot be negative");
     }
     if (transactions.stream().noneMatch(t -> t.getWeek() == week)) {
-      throw new IllegalArgumentException("no transactions in the given week present in the archive");
+      throw new IllegalArgumentException("no transactions in the given week present"
+          + " in the archive");
     }
 
     return transactions.stream()
@@ -88,7 +88,8 @@ public class TransactionArchive {
       throw new IllegalArgumentException("week number cannot be negative");
     }
     if (transactions.stream().noneMatch(t -> t.getWeek() == week)) {
-      throw new IllegalArgumentException("no transactions in the given week present in the archive");
+      throw new IllegalArgumentException("no transactions in the given week "
+          + "present in the archive");
     }
 
     return transactions.stream()
@@ -110,7 +111,8 @@ public class TransactionArchive {
       throw new IllegalArgumentException("week number cannot be negative");
     }
     if (transactions.stream().noneMatch(t -> t.getWeek() == week)) {
-      throw new IllegalArgumentException("no transactions in the given week present in the archive");
+      throw new IllegalArgumentException("no transactions in the given week present"
+          + " in the archive");
     }
 
     return transactions.stream()

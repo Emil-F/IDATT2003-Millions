@@ -211,7 +211,7 @@ public class StockInfo extends MillionsView {
       week++;
     }
 
-    chart.updateYAxis(stock.getHighestPrice(), stock.getLowestPrice());
+    chart.updateAxisY(stock.getHighestPrice(), stock.getLowestPrice());
   }
 
   private String formatMoney(BigDecimal value) {

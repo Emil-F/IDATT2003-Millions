@@ -1,9 +1,8 @@
 package org.edu.ntnu.idatt2003.group49.millions.controller;
 
+import java.util.logging.Logger;
 import javafx.scene.layout.BorderPane;
 import org.edu.ntnu.idatt2003.group49.millions.helper.ViewFactory;
-
-import java.util.logging.Logger;
 
 /**
  * Controls navigation between the main application pages.

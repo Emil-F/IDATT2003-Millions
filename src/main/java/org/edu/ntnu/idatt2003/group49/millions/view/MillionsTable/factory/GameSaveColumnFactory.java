@@ -1,13 +1,12 @@
 package org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.scene.control.TableColumn;
 import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
-
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 /**
  * Factory for creating table columns that display saved game data.
@@ -27,14 +26,14 @@ public class GameSaveColumnFactory extends TableColumnFactory {
   public TableColumn<GameSave, Number> createWeekColumn() {
     TableColumn<GameSave, Number> weekCol = createTableColumn(
       new TableColumn<>("Week"),
-      (save, value) -> {
-      },
-      (cell, save, value) -> {
-      }
+        (_, value) -> {
+        },
+        (_, save, value) -> {
+        }
     );
 
     weekCol.setCellValueFactory(cellData ->
-      new SimpleIntegerProperty(cellData.getValue().currentWeek())
+        new SimpleIntegerProperty(cellData.getValue().currentWeek())
     );
 
     return weekCol;
@@ -48,14 +47,14 @@ public class GameSaveColumnFactory extends TableColumnFactory {
   public TableColumn<GameSave, String> createNameColumn() {
     TableColumn<GameSave, String> nameCol = createTableColumn(
       new TableColumn<>("Name"),
-      (save, value) -> {
-      },
-      (cell, save, value) -> {
-      }
+        (save, value) -> {
+        },
+        (cell, save, value) -> {
+        }
     );
 
     nameCol.setCellValueFactory(cellData ->
-      new SimpleStringProperty(cellData.getValue().player().name())
+        new SimpleStringProperty(cellData.getValue().player().name())
     );
 
     return nameCol;
@@ -69,15 +68,15 @@ public class GameSaveColumnFactory extends TableColumnFactory {
   public TableColumn<GameSave, Number> createNetWorthColumn() {
     TableColumn<GameSave, Number> netWorthCol = createTableColumn(
       new TableColumn<>("Net Worth"),
-      (save, value) -> {
-      },
-      (cell, save, value) -> {
-        cell.setText("$" + value);
-      }
+        (save, value) -> {
+        },
+        (cell, save, value) -> {
+          cell.setText("$" + value);
+        }
     );
 
     netWorthCol.setCellValueFactory(cellData ->
-      new SimpleDoubleProperty(cellData.getValue().player().netWorth().doubleValue())
+        new SimpleDoubleProperty(cellData.getValue().player().netWorth().doubleValue())
     );
 
     return netWorthCol;
@@ -91,10 +90,10 @@ public class GameSaveColumnFactory extends TableColumnFactory {
   public TableColumn<GameSave, String> createDateColumn() {
     TableColumn<GameSave, String> dateCol = createTableColumn(
       new TableColumn<>("Last Saved"),
-      (save, value) -> {
-      },
-      (cell, save, value) -> {
-      }
+        (save, value) -> {
+        },
+        (cell, save, value) -> {
+        }
     );
 
     dateCol.setCellValueFactory(cellData -> {

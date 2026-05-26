@@ -1,9 +1,8 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.endgame;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.player.Status;
-
 import java.math.BigDecimal;
 import java.util.Objects;
+import org.edu.ntnu.idatt2003.group49.millions.model.player.Status;
 
 /**
  * Immutable snapshot of a completed game's final state.

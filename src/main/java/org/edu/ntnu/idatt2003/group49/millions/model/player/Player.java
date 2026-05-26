@@ -1,9 +1,8 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.player;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
-
 import java.math.BigDecimal;
 import java.util.Objects;
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
 
 /**
  * Represents a player in the game.
@@ -25,7 +24,8 @@ public class Player {
    * @param name the player's name
    * @param startingMoney the player's initial amount of money
    * @throws NullPointerException if {@code name} or {@code startingMoney} is {@code null}
-   * @throws IllegalArgumentException if {@code name} is blank or {@code startingMoney} is not positive
+   * @throws IllegalArgumentException if {@code name} is blank or {@code startingMoney}
+   *      is not positive
    */
   public Player(String name, BigDecimal startingMoney) {
     this.name = Objects.requireNonNull(name, "name cannot be null");
@@ -48,9 +48,9 @@ public class Player {
    */
   @Override
   public String toString() {
-    return "Player [name=" + name +
-      ", startingMoney=" + startingMoney +
-      ", money=" + money + "]";
+    return "Player [name=" + name
+        + ", startingMoney=" + startingMoney
+        + ", money=" + money + "]";
   }
 
   /**
@@ -112,13 +112,13 @@ public class Player {
     BigDecimal investorThreshold = startingMoney.multiply(new BigDecimal("1.20"));
     BigDecimal speculatorThreshold = startingMoney.multiply(new BigDecimal("2.00"));
 
-    if (weeksTraded >= 20 &&
-        netWorth.compareTo(speculatorThreshold) >= 0) {
+    if (weeksTraded >= 20
+        && netWorth.compareTo(speculatorThreshold) >= 0) {
       return Status.SPECULATOR;
     }
 
-    if (weeksTraded >= 10 &&
-        netWorth.compareTo(investorThreshold) >= 0) {
+    if (weeksTraded >= 10
+        && netWorth.compareTo(investorThreshold) >= 0) {
       return Status.INVESTOR;
     }
 

@@ -1,7 +1,5 @@
 package org.edu.ntnu.idatt2003.group49.millions.view.pages.dashboard;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
@@ -80,10 +78,10 @@ public class DashboardView extends MillionsView implements ExchangeObserver {
 
     if (!valueMap.isEmpty()) {
       Integer startX = valueMap.keySet().stream().toList().getFirst();
-      chart.setXStartPos(startX);
+      chart.setStartPosX(startX);
     }
 
-    chart.updateYAxis(playerController.getHighestPortfolioValue(), playerController.getLowestPortfolioValue());
+    chart.updateAxisY(playerController.getHighestPortfolioValue(), playerController.getLowestPortfolioValue());
     valueMap.forEach(chart::addData);
 
     chart.updateChartBasedOnMode();
@@ -199,10 +197,10 @@ public class DashboardView extends MillionsView implements ExchangeObserver {
   private void updateChart(int week) {
     if (!playerController.getPortfolioValueMap().isEmpty()) {
       chart.addData(week, playerController.getPortfolioValue());
-      chart.updateYAxis(playerController.getHighestPortfolioValue(), playerController.getLowestPortfolioValue());
+      chart.updateAxisY(playerController.getHighestPortfolioValue(), playerController.getLowestPortfolioValue());
 
       Integer startX = playerController.getPortfolioValueMap().keySet().stream().toList().getFirst();
-      chart.setXStartPos(startX);
+      chart.setStartPosX(startX);
 
       chart.updateChartBasedOnMode();
 

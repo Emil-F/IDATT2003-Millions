@@ -73,7 +73,7 @@ class PortfolioTest {
     assertFalse(result.isEmpty());
     assertTrue(
         result.stream()
-            .allMatch(s -> s.getStock().getSymbol().equals("APPL")));
+            .allMatch(s -> s.stock().getSymbol().equals("APPL")));
   }
 
   @Test
@@ -106,8 +106,8 @@ class PortfolioTest {
 
     Share remainingShare = portfolio.getShares().getFirst();
 
-    assertEquals(0, new BigDecimal("30").compareTo(remainingShare.getQuantity()));
-    assertEquals(share.getStock(),remainingShare.getStock());
+    assertEquals(0, new BigDecimal("30").compareTo(remainingShare.quantity()));
+    assertEquals(share.stock(),remainingShare.stock());
   }
 
   @Test
@@ -124,11 +124,11 @@ class PortfolioTest {
 
     assertEquals(2, allocations.size());
 
-    assertEquals(firstShare, allocations.get(0).getShare());
-    assertEquals(0, BigDecimal.TEN.compareTo(allocations.get(0).getQuantity()));
+    assertEquals(firstShare, allocations.get(0).share());
+    assertEquals(0, BigDecimal.TEN.compareTo(allocations.get(0).quantity()));
 
-    assertEquals(secondShare, allocations.get(1).getShare());
-    assertEquals(0, new BigDecimal("5").compareTo(allocations.get(1).getQuantity()));
+    assertEquals(secondShare, allocations.get(1).share());
+    assertEquals(0, new BigDecimal("5").compareTo(allocations.get(1).quantity()));
   }
 
   @Test
@@ -160,8 +160,8 @@ class PortfolioTest {
 
     assertTrue(portfolio.contains(firstShare));
     assertTrue(portfolio.contains(secondShare));
-    assertEquals(0, BigDecimal.TEN.compareTo(firstShare.getQuantity()));
-    assertEquals(0, BigDecimal.TEN.compareTo(secondShare.getQuantity()));
+    assertEquals(0, BigDecimal.TEN.compareTo(firstShare.quantity()));
+    assertEquals(0, BigDecimal.TEN.compareTo(secondShare.quantity()));
   }
 
   @Test
@@ -182,8 +182,8 @@ class PortfolioTest {
     List<Share> remainingShares = portfolio.getShares(stock.getSymbol());
 
     assertEquals(1, remainingShares.size());
-    assertEquals(0, new BigDecimal("5").compareTo(remainingShares.getFirst().getQuantity()));
-    assertEquals(0, new BigDecimal("150").compareTo(remainingShares.getFirst().getPurchasePrice()));
+    assertEquals(0, new BigDecimal("5").compareTo(remainingShares.getFirst().quantity()));
+    assertEquals(0, new BigDecimal("150").compareTo(remainingShares.getFirst().purchasePrice()));
   }
 
   @Test

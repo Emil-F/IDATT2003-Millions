@@ -233,10 +233,10 @@ class ExchangeTest {
     assertEquals(1, remainingShares.size());
 
     // tester at FIFO fjernet første NVDA-lot og bare rest-lot står igjen
-    assertEquals(0, new BigDecimal("5").compareTo(remainingShares.getFirst().getQuantity()));
+    assertEquals(0, new BigDecimal("5").compareTo(remainingShares.getFirst().quantity()));
 
     //tester at kjøpsprisen på de resterende sharesene er 200 per
-    assertEquals(0, new BigDecimal("200").compareTo(remainingShares.getFirst().getPurchasePrice()));
+    assertEquals(0, new BigDecimal("200").compareTo(remainingShares.getFirst().purchasePrice()));
   }
 
 

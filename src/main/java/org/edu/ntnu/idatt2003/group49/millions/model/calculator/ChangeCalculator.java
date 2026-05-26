@@ -14,7 +14,6 @@ public class ChangeCalculator {
 
   private ChangeCalculator() {}
 
-
   /**
    * Calculates the percentage change from a start price to a current price.
    *
@@ -28,7 +27,8 @@ public class ChangeCalculator {
    * @throws NullPointerException if {@code startPrice} or {@code currentPrice} is {@code null}
    * @throws IllegalArgumentException if {@code startPrice} is zero
    */
-  public static BigDecimal calculatePercentageChange(BigDecimal startPrice, BigDecimal currentPrice) {
+  public static BigDecimal calculatePercentageChange(BigDecimal startPrice,
+                                                     BigDecimal currentPrice) {
     Objects.requireNonNull(startPrice, "startPrice must not be null");
     Objects.requireNonNull(currentPrice, "currentPrice must not be null");
 
