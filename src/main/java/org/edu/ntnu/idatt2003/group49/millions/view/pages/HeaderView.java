@@ -31,6 +31,7 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
   private final Label netWorthChangeLabel = new Label("0%");
   private final Label statusLabel = new Label("NOVICE");
   private final Label playerNameLabel = new Label("Player");
+  private final Label weekLabel = new Label("1");
 
   public HeaderView(ExchangeController exchangeController, Navigator navigator, PlayerController playerController) {
     this.exchangeController = exchangeController;
@@ -116,8 +117,15 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
   private VBox createNetWorth() {
     Label idNetWorthLabel = new Label("Net Worth:");
     idNetWorthLabel.getStyleClass().add("net-worth-id");
+    Label idWeekLabel = new Label("Week:");
+    idWeekLabel.getStyleClass().add("net-worth-id");
+    weekLabel.getStyleClass().add("net-worth-id");
 
-    VBox netWorth = new VBox(idNetWorthLabel, netWorthLabel, netWorthChangeLabel);
+    HBox weekBox = new HBox(idWeekLabel, weekLabel);
+    weekBox.setSpacing(5);
+    weekBox.getStyleClass().add("cash-box");
+
+    VBox netWorth = new VBox(idNetWorthLabel, netWorthLabel, netWorthChangeLabel, weekBox);
     netWorth.getStyleClass().add("net-worth");
 
     return netWorth;
@@ -150,7 +158,7 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
     VBox cashBox = new VBox(idPlayerMoneyLabel, playerMoneyLabel);
     cashBox.getStyleClass().add("cash-box");
 
-    VBox statsBox = new VBox(cashBox, statusBox);
+    VBox statsBox = new VBox(statusBox, cashBox);
     statsBox.getStyleClass().add("stats-box");
 
     return statsBox;
@@ -188,6 +196,7 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
     MillionsStyler.updateChangeStyle(playerController.getNetWorthChange().doubleValue(), netWorthChangeLabel);
     statusLabel.setText(playerController.getStatus().name());
     playerNameLabel.setText(playerController.getName());
+    weekLabel.setText(String.valueOf(exchangeController.getWeek()));
   }
 
   @Override

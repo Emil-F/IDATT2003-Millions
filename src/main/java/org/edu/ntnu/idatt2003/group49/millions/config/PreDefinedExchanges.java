@@ -8,6 +8,6 @@ public class PreDefinedExchanges {
 
     public static final Map<String, Path> FILES = Map.of(
             "S&P 500", Path.of("src/main/resources/sp500.csv"),
-            "Nasdaq with sectors", Path.of("src/main/resources/NasdaqWithSectors.csv")
+            "Nasdaq", Path.of("src/main/resources/nasdaq.csv")
     );
 }
