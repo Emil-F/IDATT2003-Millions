@@ -26,9 +26,10 @@ public class Stock {
    *
    * @param symbol the unique symbol representing the stock (cannot be null or blank)
    * @param company the company name (cannot be null or blank)
-   * @param salesPrice the initial sales price (cannot be null)
+   * @param salesPrice the initial sales price, which must be greater than zero
    * @throws NullPointerException if symbol, company or salesPrice is null
-   * @throws IllegalArgumentException if symbol or company is blank
+   * @throws IllegalArgumentException if {@code symbol} or {@code company} is blank,
+   *                                  or if {@code salesPrice} is not positive
    */
 
   public Stock(String symbol, String company, BigDecimal salesPrice) {
@@ -41,17 +42,22 @@ public class Stock {
    *
    * @param symbol the unique symbol representing the stock (cannot be null or blank)
    * @param company the company name (cannot be null or blank)
-   * @param salesPrice the initial sales price (cannot be null)
+   * @param salesPrice the initial sales price, which must be greater than zero
    * @param sector the stock sector; set to "-" if null or blank
    * @throws NullPointerException if symbol, company or salesPrice is null
-   * @throws IllegalArgumentException if symbol or company is blank
+   * @throws IllegalArgumentException if {@code symbol} or {@code company} is blank,
+   *                                  or if {@code salesPrice} is not positive
    */
   public Stock(String symbol, String company, BigDecimal salesPrice, String sector) {
     this.symbol = Objects.requireNonNull(symbol, "symbol cannot be null");
     this.company = Objects.requireNonNull(company, "company cannot be null");
     this.prices = new ArrayList<>();
 
-    this.prices.add(Objects.requireNonNull(salesPrice, "salesPrice cannot be null"));
+    Objects.requireNonNull(salesPrice, "salesPrice cannot be null");
+    if (salesPrice.compareTo(BigDecimal.ZERO) <= 0) {
+      throw new IllegalArgumentException("salesPrice must be greater than zero");
+    }
+    this.prices.add(salesPrice);
     if (symbol.isBlank()) {
       throw new IllegalArgumentException("Symbol cannot be blank");
     }
@@ -96,12 +102,40 @@ public class Stock {
     return company;
   }
 
+  /**
+   * Returns the stock sector.
+   *
+   * @return the stock sector, or {@code "-"} if no sector is registered
+   */
   public String getSector() {
     return sector;
   }
 
+  /**
+   * Replaces the price history for this stock.
+   *
+   * <p>This method is primarily used when restoring saved stock history.
+   *
+   * @param prices the complete price history to set
+   * @throws NullPointerException if {@code prices} or any price is {@code null}
+   * @throws IllegalArgumentException if {@code prices} is empty or contains a non-positive price
+   */
   public void setPrices(List<BigDecimal> prices) {
-    this.prices = prices;
+    Objects.requireNonNull(prices, "prices cannot be null");
+    if (prices.isEmpty()) {
+      throw new IllegalArgumentException("prices cannot be empty");
+    }
+
+    List<BigDecimal> validatedPrices = new ArrayList<>();
+    for (BigDecimal price : prices) {
+      Objects.requireNonNull(price, "prices cannot contain null");
+      if (price.compareTo(BigDecimal.ZERO) <= 0) {
+        throw new IllegalArgumentException("prices cannot contain non-positive values");
+      }
+      validatedPrices.add(price);
+    }
+
+    this.prices = validatedPrices;
   }
 
   /**
@@ -109,7 +143,6 @@ public class Stock {
    *
    * @return the current sales price of the stock
    */
-
   public BigDecimal getSalesPrice() {
     return prices.getLast();
   }
@@ -117,14 +150,14 @@ public class Stock {
   /**
    * Adds a new sales price to the price history.
    *
-   * @param price the new sales price (must not be null or negative)
-   * @throws NullPointerException if price is null
-   * @throws IllegalArgumentException if price is negative
+   * @param price the new sales price, which must be greater than zero
+   * @throws NullPointerException if {@code price} is {@code null}
+   * @throws IllegalArgumentException if {@code price} is not positive
    */
   public void addNewSalesPrice (BigDecimal price) {
     Objects.requireNonNull(price, "price cannot be null");
-    if (price.compareTo(BigDecimal.ZERO) < 0) {
-      throw new IllegalArgumentException("Price cannot be negative");
+    if (price.compareTo(BigDecimal.ZERO) <= 0) {
+      throw new IllegalArgumentException("price must be greater than zero");
     }
     prices.add(price);
   }
@@ -176,7 +209,16 @@ public class Stock {
     return latestPrice.subtract(previousPrice);
   }
 
-  // TODO: make tests for this
+  /**
+   * Calculates the percentage price change over the given week range.
+   *
+   * <p>If the price history is shorter than the requested range, the calculation
+   * uses the first available price as the starting point.
+   *
+   * @param weekRange the number of weeks to look back
+   * @return the percentage price change over the requested range
+   * @throws IllegalArgumentException if {@code weekRange} is negative
+   */
   public BigDecimal getChangeInWeekRange(int weekRange) {
     if (weekRange < 0) {
       throw new IllegalArgumentException("weekRange cannot be less than 0");
@@ -194,8 +236,13 @@ public class Stock {
     return ChangeCalculator.calculatePercentageChange(startPrice, currentPrice);
   }
 
-  // TODO: make test for this
+  /**
+   * Calculates the percentage price change from the first registered price to the current price.
+   *
+   * @return the current percentage change since the first registered price
+   */
   public BigDecimal getCurrentChange() {
+
     return ChangeCalculator.calculatePercentageChange(
       prices.getFirst(),
       prices.getLast()

@@ -5,16 +5,18 @@ import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.SaleAllocation;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.TransactionFactory;
-import org.edu.ntnu.idatt2003.group49.millions.utils.io.CSVWriter;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.nio.file.Path;
 import java.util.*;
-import java.util.logging.Logger;
 
+/**
+ * Represents a stock exchange in the game.
+ *
+ * <p>The exchange stores available stocks, handles buy and sell transactions,
+ * advances weekly stock prices, and notifies observers when exchange state changes.
+ */
 public class Exchange extends ExchangeSubject {
-  static Logger logger = Logger.getLogger(Exchange.class.getName());
 
   private final String name;
   private int week = 1;
@@ -22,14 +24,35 @@ public class Exchange extends ExchangeSubject {
   private final Random random;
   private final TransactionFactory transactionFactory;
 
+  /**
+   * Creates an exchange with the default transaction factory.
+   *
+   * @param name the exchange name
+   * @param stocks the stocks listed on the exchange
+   * @throws NullPointerException if {@code name}, {@code stocks}, or any stock is {@code null}
+   * @throws IllegalArgumentException if {@code name} is blank, {@code stocks} is empty,
+   *                                  or duplicate stock symbols are provided
+   */
   public Exchange(String name, List<Stock> stocks) {
     this(name, stocks, new TransactionFactory());
   }
 
+  /**
+   * Creates an exchange with an explicit transaction factory.
+   *
+   * @param name the exchange name
+   * @param stocks the stocks listed on the exchange
+   * @param transactionFactory the factory used to create transactions
+   * @throws NullPointerException if any required argument is {@code null}
+   * @throws IllegalArgumentException if the exchange name or stock list is invalid
+   */
   public Exchange(String name, List<Stock> stocks, TransactionFactory transactionFactory) {
     this.name = Objects.requireNonNull(name, "name cannot be null");
-    Objects.requireNonNull(stocks, "stocks cannot be null");
+    if (name.isBlank()) {
+      throw new IllegalArgumentException("name cannot be blank");
+    }
 
+    Objects.requireNonNull(stocks, "stocks cannot be null");
     if (stocks.isEmpty()) {
       throw new IllegalArgumentException("stocks cannot be empty");
     }
@@ -40,36 +63,81 @@ public class Exchange extends ExchangeSubject {
     );
 
     this.stockMap = new LinkedHashMap<>();
-    stocks.forEach(stock -> stockMap.put(stock.getSymbol(), stock));
+    for (Stock stock : stocks) {
+      Objects.requireNonNull(stock, "stocks cannot contain null");
+
+      Stock previousStock = stockMap.put(stock.getSymbol(), stock);
+      if (previousStock != null) {
+        throw new IllegalArgumentException(
+            "stocks cannot contain duplicate symbol: " + stock.getSymbol()
+        );
+      }
+    }
     this.random = new Random();
   }
 
+  /** @return the exchange name */
   public String getName() {
     return name;
   }
 
+  /** @return the current exchange week */
   public int getWeek() {
     return week;
   }
 
+  /**
+   * Sets the current exchange week, mainly when restoring saved games.
+   *
+   * @param week the week to set
+   * @throws IllegalArgumentException if {@code week} is less than 1
+   */
   public void setWeek(int week) {
+    if (week < 1) {
+      throw new IllegalArgumentException("week must be greater than zero");
+    }
     this.week = week;
   }
-
+  /**
+   * Returns the stocks listed on the exchange, indexed by symbol.
+   *
+   * @return an unmodifiable map of stock symbols to stocks
+   */
   public Map<String, Stock> getStockMap() {
-    return stockMap;
+    return Collections.unmodifiableMap(stockMap);
   }
 
+  /**
+   * Checks whether a stock symbol exists on the exchange.
+   *
+   * @param symbol the stock symbol to check
+   * @return {@code true} if the symbol exists
+   * @throws NullPointerException if {@code symbol} is {@code null}
+   */
   public boolean hasStock(String symbol) {
     Objects.requireNonNull(symbol, "symbol cannot be null");
     return stockMap.containsKey(symbol);
   }
 
+  /**
+   * Returns the stock with the given symbol.
+   *
+   * @param symbol the stock symbol to look up
+   * @return the stock with the given symbol, or {@code null} if no stock exists
+   * @throws NullPointerException if {@code symbol} is {@code null}
+   */
   public Stock getStock(String symbol) {
     Objects.requireNonNull(symbol, "symbol cannot be null");
     return stockMap.get(symbol);
   }
 
+  /**
+   * Finds stocks whose symbol or company name contains the search term.
+   *
+   * @param searchTerm the text to search for
+   * @return a list of matching stocks
+   * @throws NullPointerException if {@code searchTerm} is {@code null}
+   */
   public List<Stock> findStocks(String searchTerm) {
     Objects.requireNonNull(searchTerm, "searchTerm cannot be null");
     String lowerCaseSearch = searchTerm.toLowerCase();
@@ -79,6 +147,17 @@ public class Exchange extends ExchangeSubject {
         stock.getCompany().toLowerCase().contains(lowerCaseSearch)).toList();
   }
 
+  /**
+   * Buys a quantity of the stock with the given symbol for a player.
+   *
+   * @param symbol the symbol of the stock to buy
+   * @param quantity the quantity to buy
+   * @param player the player making the purchase
+   * @return the committed purchase transaction
+   * @throws NullPointerException if any argument is {@code null}
+   * @throws IllegalArgumentException if the stock does not exist or quantity is not positive
+   * @throws IllegalStateException if the player cannot afford the purchase
+   */
   public Transaction buy(String symbol, BigDecimal quantity, Player player) {
     Objects.requireNonNull(symbol, "symbol cannot be null");
     Objects.requireNonNull(quantity, "quantity cannot be null");
@@ -98,6 +177,21 @@ public class Exchange extends ExchangeSubject {
     return purchase;
   }
 
+  /**
+   * Sells part or all of a specific owned share lot.
+   *
+   * <p>This method only sells from the provided {@link Share}. Use
+   * {@link #sell(String, BigDecimal, Player)} when the sale should be planned
+   * across the player's total holding for a stock symbol.
+   *
+   * @param ownedShare the owned share lot to sell from
+   * @param quantityToSell the quantity to sell
+   * @param player the player selling the share
+   * @return the committed sale transaction
+   * @throws NullPointerException if any argument is {@code null}
+   * @throws IllegalStateException if the player does not own the share
+   * @throws IllegalArgumentException if the quantity is not positive or exceeds the owned quantity
+   */
   public Transaction sell(Share ownedShare, BigDecimal quantityToSell, Player player) {
     Objects.requireNonNull(ownedShare, "ownedShare cannot be null");
     Objects.requireNonNull(quantityToSell, "quantityToSell cannot be null");
@@ -117,6 +211,22 @@ public class Exchange extends ExchangeSubject {
     return sale;
   }
 
+
+  /**
+   * Sells a quantity of a stock from the player's total holding.
+   *
+   * <p>The sale is planned by stock symbol and may be allocated across multiple
+   * owned share lots. Use {@link #sell(Share, BigDecimal, Player)} when selling
+   * from one specific share lot.
+   *
+   * @param symbol the symbol of the stock to sell
+   * @param quantityToSell the quantity to sell
+   * @param player the player making the sale
+   * @return the committed sale transaction
+   * @throws NullPointerException if any argument is {@code null}
+   * @throws IllegalArgumentException if the stock does not exist or the quantity is not positive
+   * @throws IllegalStateException if the player does not own enough shares to complete the sale
+   */
   public Transaction sell(String symbol, BigDecimal quantityToSell, Player player) {
     Objects.requireNonNull(symbol, "symbol cannot be null");
     Objects.requireNonNull(quantityToSell, "quantityToSell cannot be null");
@@ -139,6 +249,9 @@ public class Exchange extends ExchangeSubject {
     return sale;
   }
 
+  /**
+   * Advances the exchange by one week and updates all stock prices.
+   */
   public void advance() {
 
     double maxPercentage = 0.11;
@@ -158,6 +271,14 @@ public class Exchange extends ExchangeSubject {
     notifyObservers(stockMap, week);
   }
 
+  /**
+   * Returns the stocks with the largest positive price changes.
+   *
+   * @param limit the maximum number of gainers to return
+   * @return a list of gaining stocks, sorted by highest recent percentage change first
+   * @throws IllegalArgumentException if {@code limit} is negative or greater than
+   *                                  the number of available gainers
+   */
   public List<Stock> getGainers(int limit) {
     if (limit < 0) {
       throw new IllegalArgumentException("limit cannot be negative");
@@ -178,6 +299,15 @@ public class Exchange extends ExchangeSubject {
     return gainerList;
   }
 
+
+  /**
+   * Returns the stocks with the largest negative price changes.
+   *
+   * @param limit the maximum number of losers to return
+   * @return a list of losing stocks, sorted by lowest recent percentage change first
+   * @throws IllegalArgumentException if {@code limit} is negative or greater than
+   *                                  the number of available losers
+   */
   public List<Stock> getLosers(int limit) {
     if (limit < 0) {
       throw new IllegalArgumentException("limit cannot be negative");
