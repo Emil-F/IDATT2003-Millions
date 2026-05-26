@@ -15,7 +15,6 @@ import org.edu.ntnu.idatt2003.group49.millions.view.MillionsStyler;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 import org.edu.ntnu.idatt2003.group49.millions.view.helper.ViewUtils;
 
-import java.math.RoundingMode;
 import java.util.Map;
 import java.util.Objects;
 
