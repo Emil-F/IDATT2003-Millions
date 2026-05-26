@@ -176,7 +176,7 @@ public class GameController {
           share.getQuantity(),
           share.getPurchasePrice(),
           transaction.getWeek(),
-          transaction.isCommited(),
+          transaction.isCommitted(),
           transaction.getTransactionType()
         );
       }).toList();

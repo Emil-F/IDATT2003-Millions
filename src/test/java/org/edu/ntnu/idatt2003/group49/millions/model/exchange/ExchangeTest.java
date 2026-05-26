@@ -147,7 +147,7 @@ class ExchangeTest {
     Transaction purchase = exchange
         .buy("NVDA", new BigDecimal("1"), new Player("Steve", new BigDecimal("1000")));
 
-    assertTrue(purchase.isCommited());
+    assertTrue(purchase.isCommitted());
   }
   @Test
   void sell_ThrowsWhenShareIsNull() {
@@ -181,7 +181,7 @@ class ExchangeTest {
     player.getPortfolio().addShare(share);
 
     Transaction sale = exchange.sell(share, new BigDecimal("1"), player);
-    assertTrue(sale.isCommited());
+    assertTrue(sale.isCommitted());
   }
 
   @Test
@@ -225,7 +225,7 @@ class ExchangeTest {
 
     Transaction sale = exchange.sell("NVDA", new BigDecimal("15"), player);
 
-    assertTrue(sale.isCommited());
+    assertTrue(sale.isCommitted());
 
     List<Share> remainingShares = player.getPortfolio().getShares("NVDA");
 

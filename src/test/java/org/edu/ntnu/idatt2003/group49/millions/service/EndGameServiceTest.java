@@ -56,7 +56,7 @@ class EndGameServiceTest {
         () -> assertTrue(player.getPortfolio().getShares().isEmpty()),
         () -> assertEquals(1, transactions.size()),
         () -> assertInstanceOf(Sale.class, transactions.getFirst()),
-        () -> assertTrue(transactions.getFirst().isCommited()),
+        () -> assertTrue(transactions.getFirst().isCommitted()),
         () -> assertEquals(0, player.getMoney().compareTo(summary.finalCash())),
         () -> assertEquals(0, player.getNetWorth().compareTo(summary.finalNetWorth())),
         () -> assertEquals(1, summary.transactionCount())

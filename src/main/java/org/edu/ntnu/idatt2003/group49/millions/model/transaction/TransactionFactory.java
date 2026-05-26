@@ -66,6 +66,7 @@ public class TransactionFactory {
     if (quantityToSell.compareTo(BigDecimal.ZERO) <= 0) {
       throw new IllegalArgumentException("quantity must be greater than zero");
     }
+
     if (quantityToSell.compareTo(ownedShare.getQuantity()) > 0) {
       throw new IllegalArgumentException("Cannot sell more shares than owned");
     }
@@ -78,6 +79,23 @@ public class TransactionFactory {
     return new Sale(shareToSell, week, calculator, List.of(allocation));
   }
 
+  /**
+   * Creates a sale transaction for a quantity sold from several owned share lots.
+   *
+   * <p>This is used when a sale must be allocated across multiple purchases of the same stock.
+   * The method creates one aggregated share for the transaction while preserving the original
+   * allocations so the portfolio can remove the correct quantities when the sale is committed.</p>
+   *
+   * @param allocations the share lots and quantities used to fulfill the sale
+   * @param quantityToSell the total quantity to sell
+   * @param week the current game week
+   * @return a sale transaction representing the aggregated sale
+   * @throws NullPointerException if allocations or quantityToSell is null
+   * @throws IllegalArgumentException if allocations is empty, quantityToSell is less than or equal
+   *                                  to zero, allocations contain different stocks,
+   *                                  quantityToSell does not match the total allocated quantity,
+   *                                  or week is negative
+   */
   public Transaction createAggregatedSale(List<SaleAllocation> allocations, BigDecimal quantityToSell, int week) {
     Objects.requireNonNull(allocations, "'allocations' cannot be null");
     Objects.requireNonNull(quantityToSell, "'quantityToSell' cannot be null");
@@ -91,6 +109,21 @@ public class TransactionFactory {
     }
 
     Stock stock = allocations.getFirst().getShare().getStock();
+
+    boolean hasDifferentStocks = allocations.stream()
+        .anyMatch(allocation -> !allocation.getShare().getStock().equals(stock));
+
+    if (hasDifferentStocks) {
+      throw new IllegalArgumentException("allocations must belong to the same stock");
+    }
+
+    BigDecimal allocatedQuantity = allocations.stream()
+        .map(SaleAllocation::getQuantity)
+        .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+    if (allocatedQuantity.compareTo(quantityToSell) != 0) {
+      throw new IllegalArgumentException("quantityToSell must match the total allocated quantity");
+    }
 
     BigDecimal totalPurchaseCost = allocations.stream()
             .map(allocation -> allocation.getShare().getPurchasePrice()
