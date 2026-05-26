@@ -10,12 +10,19 @@ import org.edu.ntnu.idatt2003.group49.millions.model.calculator.PurchaseCalculat
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Request;
+import org.edu.ntnu.idatt2003.group49.millions.view.helper.ViewUtils;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
 import java.util.function.Consumer;
 
+/**
+ * Popup for buying shares in a selected stock.
+ *
+ * <p>The popup displays stock and player cash information, validates the requested quantity,
+ * sends a buy request through a callback, and shows a purchase receipt.</p>
+ */
 public class BuySharePopup extends Popup {
   private final PlayerController playerController;
 
@@ -32,8 +39,15 @@ public class BuySharePopup extends Popup {
   private Consumer<Request> onBuy;
   private BigDecimal price = new BigDecimal("1");
 
+  /**
+   * Creates a buy-share popup for the given player controller.
+   *
+   * @param playerController the controller used to access player cash and player data
+   * @throws NullPointerException if playerController is null
+   */
   public BuySharePopup(PlayerController playerController) {
-    this.playerController = playerController;
+    this.playerController = Objects.requireNonNull(
+        playerController, "playerController cannot be null");
     super("Buy Share");
 
     quantityField.getStyleClass().add("quantity-field");
@@ -58,6 +72,11 @@ public class BuySharePopup extends Popup {
     initializePopup();
   }
 
+  /**
+   * Creates the buy-share form content.
+   *
+   * @return the popup content node
+   */
   @Override
   protected Node createContent() {
     HBox infoBox = createInfoBox();
@@ -90,9 +109,16 @@ public class BuySharePopup extends Popup {
     return content;
   }
 
+  /**
+   * Opens the popup for the given stock.
+   *
+   * @param stock the stock to buy
+   * @param onBuy callback invoked with the created buy request
+   * @throws NullPointerException if stock or onBuy is null
+   */
   public void show(Stock stock, Consumer<Request> onBuy) {
-    this.stock = Objects.requireNonNull(stock);
-    this.onBuy = Objects.requireNonNull(onBuy);
+    this.stock = Objects.requireNonNull(stock, "stock cannot be null");
+    this.onBuy = Objects.requireNonNull(onBuy, "onBuy cannot be null");
     this.price = stock.getSalesPrice();
 
     setTitle("Buy " + stock.getCompany() + " Shares");
@@ -102,8 +128,8 @@ public class BuySharePopup extends Popup {
     setPopupSize(300, 350);
 
     symbolLabel.setText(stock.getSymbol());
-    cashLabel.setText("$" + playerController.getMoney().toEngineeringString());
-    priceLabel.setText("$" + price.toEngineeringString());
+    cashLabel.setText(formatMoney(playerController.getMoney()));
+    priceLabel.setText(formatMoney(price));
 
     validateInput();
 
@@ -195,7 +221,7 @@ public class BuySharePopup extends Popup {
   private void validateInput() {
     if (quantityField.getText().isBlank()) {
       buyButton.setDisable(true);
-      totalLabel.setText("0");
+      totalLabel.setText(formatMoney(BigDecimal.ZERO));
       hideError(errorLabel);
       return;
     }
@@ -227,5 +253,9 @@ public class BuySharePopup extends Popup {
       showError("Quantity must be a number", errorLabel);
       buyButton.setDisable(true);
     }
+  }
+
+  private String formatMoney(BigDecimal value) {
+    return "$" + ViewUtils.formatNumber(value);
   }
 }
