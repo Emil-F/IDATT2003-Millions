@@ -19,20 +19,20 @@ class CSVReaderTest {
 
   @Test
   void convertCSVFileToStocksList_readsAllStocksFrom() {
-    List<Stock> data = CSVReader.convertCSVToStocksList(Path.of("src/main/resources/sp500.csv"));
+    List<Stock> data = CSVReader.convertCSVToStocksList(Path.of("src/main/resources/exchanges/sp500.csv"));
     assertEquals(503, data.size());
   }
 
   @Test
   void convertCSVFileToStocksList_setsDashSectorWhenCsvHasNoSector() {
-    List<Stock> data = CSVReader.convertCSVToStocksList(Path.of("src/main/resources/sp500.csv"));
+    List<Stock> data = CSVReader.convertCSVToStocksList(Path.of("src/main/resources/exchanges/sp500.csv"));
 
     assertEquals("-", data.getFirst().getSector());
   }
 
   @Test
   void convertCSVFileToStocksList_readsSectorWhenCsvHasSector() {
-    List<Stock> data = CSVReader.convertCSVToStocksList(Path.of("src/main/resources/nasdaq.csv"));
+    List<Stock> data = CSVReader.convertCSVToStocksList(Path.of("src/main/resources/exchanges/nasdaq.csv"));
 
     Stock nvidia = data.getFirst();
 
@@ -43,7 +43,7 @@ class CSVReaderTest {
   @Test
   void convertCSVFileToStocksList_skipsRowsWithInvalidPrice() {
     List<Stock> data = assertDoesNotThrow(() ->
-        CSVReader.convertCSVToStocksList(Path.of("src/main/resources/nasdaq.csv"))
+        CSVReader.convertCSVToStocksList(Path.of("src/main/resources/exchanges/nasdaq.csv"))
     );
 
     assertEquals(3300, data.size());
@@ -51,7 +51,7 @@ class CSVReaderTest {
 
   @Test
   void readStocks_readsSp500File() throws Exception {
-    List<Stock> data = CSVReader.readStocks(Path.of("src/main/resources/sp500.csv"));
+    List<Stock> data = CSVReader.readStocks(Path.of("src/main/resources/exchanges/sp500.csv"));
 
     assertEquals(503, data.size());
     assertEquals("-", data.getFirst().getSector());
@@ -59,7 +59,7 @@ class CSVReaderTest {
 
   @Test
   void readStocks_readsNasdaqFileWithSectors() throws Exception {
-    List<Stock> data = CSVReader.readStocks(Path.of("src/main/resources/nasdaq.csv"));
+    List<Stock> data = CSVReader.readStocks(Path.of("src/main/resources/exchanges/nasdaq.csv"));
 
     Stock nvidia = data.getFirst();
 
@@ -70,7 +70,7 @@ class CSVReaderTest {
 
   @Test
   void readStocks_returnsUniqueSymbolsThatCanCreateExchange() throws Exception {
-    List<Stock> data = CSVReader.readStocks(Path.of("src/main/resources/nasdaq.csv"));
+    List<Stock> data = CSVReader.readStocks(Path.of("src/main/resources/exchanges/nasdaq.csv"));
 
     assertDoesNotThrow(() -> new Exchange("Nasdaq", data));
   }
