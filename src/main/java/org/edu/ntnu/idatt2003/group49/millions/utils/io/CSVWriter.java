@@ -7,12 +7,16 @@ import java.io.Writer;
 import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * Utility class for writing stock data to CSV files.
+ *
+ * <p>The writer saves current stock data together with sector and historical price values.</p>
+ */
 public class CSVWriter {
   private final static Logger logger = Logger.getLogger(CSVWriter.class.getName());
 
