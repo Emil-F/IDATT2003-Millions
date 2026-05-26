@@ -132,7 +132,7 @@ public class TransactionDetailView extends MillionsView {
     commissionLabel.setText("$" + transaction.getCalculator().calculateCommission());
     taxLabel.setText("$" + transaction.getCalculator().calculateTax());
     totalLabel.setText("$" + transaction.getCalculator().calculateTotal());
-    committedLabel.setText(String.valueOf(transaction.isCommited()));
+    committedLabel.setText(String.valueOf(transaction.isCommitted()));
   }
 
   private HBox createInfoRow(String labelText, Label valueLabel) {
