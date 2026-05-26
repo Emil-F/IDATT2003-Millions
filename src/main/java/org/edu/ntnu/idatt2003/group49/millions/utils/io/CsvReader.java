@@ -1,15 +1,18 @@
 package org.edu.ntnu.idatt2003.group49.millions.utils.io;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 
 /**
  * Utility class for reading stock data from CSV files.

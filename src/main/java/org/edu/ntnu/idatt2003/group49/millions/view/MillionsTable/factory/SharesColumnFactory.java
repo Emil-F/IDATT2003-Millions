@@ -55,7 +55,7 @@ public class SharesColumnFactory extends TableColumnFactory {
     );
 
     qtyCol.setCellValueFactory(cellData ->
-      new SimpleDoubleProperty(cellData.getValue().getQuantity().doubleValue())
+      new SimpleDoubleProperty(cellData.getValue().quantity().doubleValue())
     );
 
     return qtyCol;
@@ -79,7 +79,7 @@ public class SharesColumnFactory extends TableColumnFactory {
     );
 
     symbolCol.setCellValueFactory(cellData ->
-      new SimpleStringProperty(cellData.getValue().getStock().getSymbol())
+      new SimpleStringProperty(cellData.getValue().stock().getSymbol())
     );
 
     return symbolCol;
@@ -102,7 +102,7 @@ public class SharesColumnFactory extends TableColumnFactory {
     );
 
     priceCol.setCellValueFactory(cellData ->
-      new SimpleDoubleProperty(cellData.getValue().getPurchasePrice().doubleValue())
+      new SimpleDoubleProperty(cellData.getValue().purchasePrice().doubleValue())
     );
 
     return priceCol;
@@ -142,10 +142,10 @@ public class SharesColumnFactory extends TableColumnFactory {
       (share, value) -> {
 
         sellSharePopup.show(share, request -> {
-          logger.info("Trying to purchase " + share.getStock().getCompany() + " shares");
+          logger.info("Trying to purchase " + share.stock().getCompany() + " shares");
           try {
             exchangeController.sell(request);
-            logger.info("Player [" + request.player().getName() + "] successfully sold [" + request.quantity() + "] shares of [" + share.getStock().getCompany() + "] stock");
+            logger.info("Player [" + request.player().getName() + "] successfully sold [" + request.quantity() + "] shares of [" + share.stock().getCompany() + "] stock");
           } catch (NullPointerException | IllegalArgumentException | IllegalStateException e) {
             logger.severe("Could not continue with sale! " + e.getMessage());
           }

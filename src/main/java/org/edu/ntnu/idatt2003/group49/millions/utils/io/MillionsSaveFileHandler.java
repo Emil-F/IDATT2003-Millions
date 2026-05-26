@@ -1,9 +1,8 @@
 package org.edu.ntnu.idatt2003.group49.millions.utils.io;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
-
 import java.nio.file.Path;
 import java.util.List;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
 
 /**
  * Defines operations for reading and writing game save files.

@@ -1,5 +1,9 @@
 package org.edu.ntnu.idatt2003.group49.millions.controller;
 
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import org.edu.ntnu.idatt2003.group49.millions.controller.filters.TransactionFilterValues;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
@@ -7,11 +11,6 @@ import org.edu.ntnu.idatt2003.group49.millions.model.player.Status;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Purchase;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Sale;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
-
-import java.math.BigDecimal;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
 
 /**
  * Controller for exposing player-related data to the view layer.
@@ -142,7 +141,7 @@ public record PlayerController(Player player) {
     List<Share> shares = player.getPortfolio().getShares(symbol);
 
     for (Share share : shares) {
-      sumOfQuantities = sumOfQuantities.add(share.getQuantity());
+      sumOfQuantities = sumOfQuantities.add(share.quantity());
     }
 
     return sumOfQuantities;
@@ -215,8 +214,8 @@ public record PlayerController(Player player) {
 
   private boolean matchesSearch(Transaction transaction, String searchText) {
     return searchText.isEmpty()
-        || transaction.getShare().getStock().getSymbol().toLowerCase().contains(searchText)
-        || transaction.getShare().getStock().getCompany().toLowerCase().contains(searchText);
+        || transaction.getShare().stock().getSymbol().toLowerCase().contains(searchText)
+        || transaction.getShare().stock().getCompany().toLowerCase().contains(searchText);
   }
 
   private boolean matchesTypeFilter(Transaction transaction, TransactionFilterValues typeFilter) {

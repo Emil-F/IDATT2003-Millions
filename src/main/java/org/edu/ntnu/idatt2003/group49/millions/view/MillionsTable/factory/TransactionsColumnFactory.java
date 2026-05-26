@@ -80,7 +80,7 @@ public class TransactionsColumnFactory extends TableColumnFactory {
     );
 
     symbolCol.setCellValueFactory(cellData ->
-        new SimpleStringProperty(cellData.getValue().getShare().getStock().getSymbol())
+        new SimpleStringProperty(cellData.getValue().getShare().stock().getSymbol())
     );
 
     return symbolCol;
@@ -101,7 +101,7 @@ public class TransactionsColumnFactory extends TableColumnFactory {
     );
 
     qtyCol.setCellValueFactory(cellData ->
-        new SimpleObjectProperty<>(cellData.getValue().getShare().getQuantity())
+        new SimpleObjectProperty<>(cellData.getValue().getShare().quantity())
     );
 
     return qtyCol;
@@ -123,7 +123,7 @@ public class TransactionsColumnFactory extends TableColumnFactory {
     );
 
     priceCol.setCellValueFactory(cellData ->
-        new SimpleObjectProperty<>(cellData.getValue().getShare().getPurchasePrice())
+        new SimpleObjectProperty<>(cellData.getValue().getShare().purchasePrice())
     );
 
     return priceCol;

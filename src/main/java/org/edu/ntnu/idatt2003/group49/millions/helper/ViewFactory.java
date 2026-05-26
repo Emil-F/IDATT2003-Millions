@@ -1,5 +1,6 @@
 package org.edu.ntnu.idatt2003.group49.millions.helper;
 
+import java.util.Objects;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.GameController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
@@ -7,15 +8,13 @@ import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.model.GameSession;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsSaveFileHandler;
-import org.edu.ntnu.idatt2003.group49.millions.view.pages.HeaderView;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
+import org.edu.ntnu.idatt2003.group49.millions.view.pages.HeaderView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.dashboard.DashboardView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.gamesummarypage.GameSummaryView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.landingpage.LandingPageView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.playerpage.PlayerPageView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.tradingpage.TradingPageView;
-
-import java.util.Objects;
 
 /**
  * Factory for creating the main application views.

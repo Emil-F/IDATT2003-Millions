@@ -1,14 +1,19 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.exchange;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Random;
 import org.edu.ntnu.idatt2003.group49.millions.model.ExchangeSubject;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.SaleAllocation;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.TransactionFactory;
-
-import java.math.RoundingMode;
-import java.math.BigDecimal;
-import java.util.*;
 
 /**
  * Represents a stock exchange in the game.
@@ -213,7 +218,7 @@ public class Exchange extends ExchangeSubject {
     if (quantityToSell.compareTo(BigDecimal.ZERO) <= 0) {
       throw new IllegalArgumentException("quantityToSell must be greater than zero");
     }
-    if (quantityToSell.compareTo(ownedShare.getQuantity()) > 0) {
+    if (quantityToSell.compareTo(ownedShare.quantity()) > 0) {
       throw new IllegalArgumentException("Cannot sell more shares than are owned");
     }
 

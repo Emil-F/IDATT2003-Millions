@@ -1,12 +1,17 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.player;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
-import org.edu.ntnu.idatt2003.group49.millions.model.calculator.SaleCalculator;
-import org.edu.ntnu.idatt2003.group49.millions.model.transaction.SaleAllocation;
-
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.TreeMap;
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.SaleCalculator;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.SaleAllocation;
 
 /**
  * Represents a player's portfolio of owned shares.
@@ -32,24 +37,22 @@ public class Portfolio {
    * Adds a share lot to the portfolio.
    *
    * @param share the share lot to add
-   * @return {@code true} if the share was added
    * @throws NullPointerException if {@code share} is {@code null}
    */
-  public boolean addShare(Share share) {
+  public void addShare(Share share) {
     Objects.requireNonNull(share, "'share' cannot be null");
 
-    return shares.add(share);
+    shares.add(share);
   }
 
   /**
    * Removes a share lot from the portfolio.
    *
    * @param share the share lot to remove
-   * @return {@code true} if the share was removed
    * @throws NullPointerException if {@code share} is {@code null}
    */
-  public boolean removeShare(Share share) {
-    return shares.remove(
+  public void removeShare(Share share) {
+    shares.remove(
         Objects.requireNonNull(share, "'share' cannot be null")
     );
   }
@@ -73,7 +76,7 @@ public class Portfolio {
   public List<Share> getShares(String symbol) {
     Objects.requireNonNull(symbol, "'symbol' cannot be null");
     return shares.stream()
-        .filter(s -> Objects.equals(s.getStock().getSymbol(), symbol))
+        .filter(s -> Objects.equals(s.stock().getSymbol(), symbol))
         .toList();
   }
 
@@ -248,9 +251,9 @@ public class Portfolio {
     BigDecimal total = playerMoney;
 
     for (Share share : shares) {
-      BigDecimal shareValue = share.getStock()
+      BigDecimal shareValue = share.stock()
           .getSalesPrice()
-          .multiply(share.getQuantity());
+          .multiply(share.quantity());
 
       total = total.add(shareValue);
     }
@@ -286,11 +289,11 @@ public class Portfolio {
       throw new IllegalStateException("Cannot reduce a share that is not owned");
     }
 
-    if (quantityToSell.compareTo(share.getQuantity()) > 0) {
+    if (quantityToSell.compareTo(share.quantity()) > 0) {
       throw new IllegalArgumentException("Cannot sell more shares than owned");
     }
 
-    BigDecimal remainingQuantity = share.getQuantity().subtract(quantityToSell);
+    BigDecimal remainingQuantity = share.quantity().subtract(quantityToSell);
 
     if (remainingQuantity.compareTo(BigDecimal.ZERO) == 0) {
       shares.remove(shareIndex);
@@ -298,9 +301,9 @@ public class Portfolio {
     }
 
     Share remainingShare = new Share(
-            share.getStock(),
+            share.stock(),
             remainingQuantity,
-            share.getPurchasePrice()
+            share.purchasePrice()
     );
 
     shares.set(shareIndex, remainingShare);
@@ -331,7 +334,7 @@ public class Portfolio {
     List<SaleAllocation> allocations = new ArrayList<>();
 
     for (Share share : getShares(symbol)) {
-      BigDecimal quantityFromThisShare = share.getQuantity().min(quantity);
+      BigDecimal quantityFromThisShare = share.quantity().min(quantity);
 
       SaleAllocation allocation = new SaleAllocation(share, quantityFromThisShare);
       allocations.add(allocation);

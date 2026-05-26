@@ -1,11 +1,10 @@
 package org.edu.ntnu.idatt2003.group49.millions.utils.io;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
-
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.logging.Logger;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
 
 /**
  * File handler for reading and writing game save files.

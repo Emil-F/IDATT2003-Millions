@@ -1,16 +1,14 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.transaction;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
-import org.edu.ntnu.idatt2003.group49.millions.model.calculator.PurchaseCalculator;
-import org.edu.ntnu.idatt2003.group49.millions.model.calculator.SaleCalculator;
-import org.edu.ntnu.idatt2003.group49.millions.model.calculator.TransactionCalculator;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 import java.util.Objects;
-
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.PurchaseCalculator;
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.SaleCalculator;
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.TransactionCalculator;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 
 /**
  * Factory responsible for creating transaction objects.
@@ -67,12 +65,12 @@ public class TransactionFactory {
       throw new IllegalArgumentException("quantity must be greater than zero");
     }
 
-    if (quantityToSell.compareTo(ownedShare.getQuantity()) > 0) {
+    if (quantityToSell.compareTo(ownedShare.quantity()) > 0) {
       throw new IllegalArgumentException("Cannot sell more shares than owned");
     }
 
-    Share shareToSell = new Share(ownedShare.getStock(), quantityToSell,
-        ownedShare.getPurchasePrice());
+    Share shareToSell = new Share(ownedShare.stock(), quantityToSell,
+        ownedShare.purchasePrice());
     TransactionCalculator calculator = new SaleCalculator(shareToSell);
 
     SaleAllocation allocation = new SaleAllocation(ownedShare, quantityToSell);
@@ -110,10 +108,10 @@ public class TransactionFactory {
       throw new IllegalArgumentException("quantity must be greater than zero");
     }
 
-    Stock stock = allocations.getFirst().share().getStock();
+    Stock stock = allocations.getFirst().share().stock();
 
     boolean hasDifferentStocks = allocations.stream()
-        .anyMatch(allocation -> !allocation.share().getStock().equals(stock));
+        .anyMatch(allocation -> !allocation.share().stock().equals(stock));
 
     if (hasDifferentStocks) {
       throw new IllegalArgumentException("allocations must belong to the same stock");
@@ -128,7 +126,7 @@ public class TransactionFactory {
     }
 
     BigDecimal totalPurchaseCost = allocations.stream()
-            .map(allocation -> allocation.share().getPurchasePrice()
+            .map(allocation -> allocation.share().purchasePrice()
                     .multiply(allocation.quantity()))
             .reduce(BigDecimal.ZERO, BigDecimal::add);
 

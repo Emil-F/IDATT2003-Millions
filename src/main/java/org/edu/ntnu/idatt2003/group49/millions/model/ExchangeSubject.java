@@ -1,11 +1,10 @@
 package org.edu.ntnu.idatt2003.group49.millions.model;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
-import org.edu.ntnu.idatt2003.group49.millions.view.ExchangeObserver;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
+import org.edu.ntnu.idatt2003.group49.millions.view.ExchangeObserver;
 
 /**
  * Base class for model objects that notify exchange observers about stock updates.

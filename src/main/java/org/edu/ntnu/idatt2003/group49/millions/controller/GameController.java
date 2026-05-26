@@ -1,5 +1,16 @@
 package org.edu.ntnu.idatt2003.group49.millions.controller;
 
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.logging.Logger;
 import javafx.scene.Scene;
 import org.edu.ntnu.idatt2003.group49.millions.model.GameSession;
 import org.edu.ntnu.idatt2003.group49.millions.model.endgame.GameSummary;
@@ -9,19 +20,16 @@ import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Portfolio;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.TransactionArchive;
-import org.edu.ntnu.idatt2003.group49.millions.model.saves.*;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.PlayerSave;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.PortfolioSave;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.ShareSave;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.TransactionArchiveSave;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.TransactionSave;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.TransactionFactory;
+import org.edu.ntnu.idatt2003.group49.millions.service.EndGameService;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsCSVFileHandler;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsSaveFileHandler;
-import org.edu.ntnu.idatt2003.group49.millions.service.EndGameService;
-
-import java.io.IOException;
-import java.math.BigDecimal;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.time.LocalDateTime;
-import java.util.*;
-import java.util.logging.Logger;
 
 /**
  * Handles setup, persistence, and lifecycle operations for the active game session.
@@ -189,8 +197,8 @@ public class GameController {
     List<ShareSave> portfolioShares = portfolio.getShares()
         .stream()
         .map(share -> {
-          Stock stock = share.getStock();
-          return new ShareSave(stock.getSymbol(), share.getQuantity(), share.getPurchasePrice());
+          Stock stock = share.stock();
+          return new ShareSave(stock.getSymbol(), share.quantity(), share.purchasePrice());
         }).toList();
 
     PortfolioSave portfolioSave = new PortfolioSave(
@@ -202,11 +210,11 @@ public class GameController {
         .stream()
         .map(transaction -> {
           Share share = transaction.getShare();
-          Stock stock = share.getStock();
+          Stock stock = share.stock();
           return new TransactionSave(
             stock.getSymbol(),
-            share.getQuantity(),
-            share.getPurchasePrice(),
+            share.quantity(),
+            share.purchasePrice(),
             transaction.getWeek(),
             transaction.isCommitted(),
             transaction.getTransactionType()

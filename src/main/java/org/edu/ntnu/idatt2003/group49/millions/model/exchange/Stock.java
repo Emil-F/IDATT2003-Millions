@@ -1,11 +1,10 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.exchange;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
 
 /**
  * Represents a stock.

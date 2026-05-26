@@ -1,10 +1,9 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.transaction;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
-import org.edu.ntnu.idatt2003.group49.millions.model.calculator.TransactionCalculator;
-import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
-
 import java.util.Objects;
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.TransactionCalculator;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
+import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 
 /**
  * Abstract base class for transactions involving a share in the game.
@@ -45,8 +44,8 @@ public abstract class Transaction {
   @Override
   public String toString() {
     return "Transaction [stock="
-        + share.getStock().getCompany()
-        + ", quantity=" + share.getQuantity()
+        + share.stock().getCompany()
+        + ", quantity=" + share.quantity()
         + ", week=" + week + "]";
   }
 

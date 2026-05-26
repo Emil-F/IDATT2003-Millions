@@ -1,15 +1,14 @@
 package org.edu.ntnu.idatt2003.group49.millions.controller;
 
-import org.edu.ntnu.idatt2003.group49.millions.controller.filters.StockFilterValues;
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
-import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Request;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.logging.Logger;
+import org.edu.ntnu.idatt2003.group49.millions.controller.filters.StockFilterValues;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Request;
 
 /**
  * Controller for accessing and updating exchange-related game data.
@@ -147,7 +146,8 @@ public class ExchangeController {
    * @param changeFilter the price-change filter to apply
    * @return the stocks matching the given filters
    */
-  public List<Stock> filterStocks(String searchText, String sector, StockFilterValues changeFilter) {
+  public List<Stock> filterStocks(String searchText, String sector,
+                                  StockFilterValues changeFilter) {
     String normalizedSearch = normalizeText(searchText);
     String normalizedSector = normalizeText(sector);
 

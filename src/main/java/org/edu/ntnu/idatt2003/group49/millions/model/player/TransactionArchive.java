@@ -1,12 +1,11 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.player;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Purchase;
-import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Sale;
-import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Purchase;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Sale;
+import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 
 /**
  * Stores a player's completed transactions.

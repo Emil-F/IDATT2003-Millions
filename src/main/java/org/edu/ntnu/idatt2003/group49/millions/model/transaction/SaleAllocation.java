@@ -1,9 +1,8 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.transaction;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
-
 import java.math.BigDecimal;
 import java.util.Objects;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 
 /**
  * Represents an allocated part of a sale.
@@ -31,7 +30,7 @@ public record SaleAllocation(Share share, BigDecimal quantity) {
       throw new IllegalArgumentException("quantity must be greater than zero");
     }
 
-    if (quantity.compareTo(share.getQuantity()) > 0) {
+    if (quantity.compareTo(share.quantity()) > 0) {
       throw new IllegalArgumentException("quantity cannot be greater than share quantity");
     }
   }
