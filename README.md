@@ -36,14 +36,14 @@ Generate API documentation with:
 mvn javadoc:javadoc
 ```
 
-The generated files are placed in `target/site/apidocs/`.
+The generated files are placed in `target/reports/apidocs/`.
 
 Open the generated Javadoc:
 
 Windows:
 
 ```bash
-start target\site\apidocs\index.html
+start target\reports\apidocs\index.html
 ```
 
 macOS:
