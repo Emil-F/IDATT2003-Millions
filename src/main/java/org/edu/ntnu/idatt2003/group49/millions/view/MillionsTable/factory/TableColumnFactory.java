@@ -20,21 +20,6 @@ public abstract class TableColumnFactory {
 
   }
 
-/**
- * Base class for table column factories used by the Millions table views.
- *
- * <p>The factory centralizes creation of table columns with shared cell styling and click
- * handling behavior.</p>
- */
-public abstract class TableColumnFactory {
-
-  /**
-   * Creates a table column factory.
-   */
-  public TableColumnFactory() {
-
-  }
-
   /**
    * Applies shared cell behavior to a table column.
    *
