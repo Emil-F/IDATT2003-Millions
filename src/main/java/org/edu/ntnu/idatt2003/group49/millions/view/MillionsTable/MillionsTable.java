@@ -83,9 +83,7 @@ public abstract class MillionsTable<T> extends MillionsView {
   protected final void initializeColumns() {
     table.getColumns().setAll(createColumns());
 
-    table.getColumns().forEach(col -> {
-      col.setReorderable(false);
-    });
+    table.getColumns().forEach(col -> col.setReorderable(false));
   }
 
   /**
