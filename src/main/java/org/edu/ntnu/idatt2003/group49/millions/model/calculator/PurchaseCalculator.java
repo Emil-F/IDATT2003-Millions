@@ -7,12 +7,24 @@ import java.math.RoundingMode;
 import java.util.Objects;
 
 /**
- * Class for calculations associated with purchases.
+ * Calculates the monetary values for a purchase transaction.
+ *
+ * <p>The calculator uses the purchase price and quantity from a {@link Share}
+ * to calculate gross cost, commission, tax, total cost, and transaction-specific
+ * values required by {@link TransactionCalculator}.
  */
 public class PurchaseCalculator implements TransactionCalculator {
   private final BigDecimal purchasePrice;
   private final BigDecimal quantity;
 
+  /**
+   * Creates a calculator for a purchase of the given share.
+   *
+   * <p>The relevant values are copied from the share when the calculator is created.
+   *
+   * @param share the share being purchased
+   * @throws NullPointerException if {@code share} is {@code null}
+   */
   public PurchaseCalculator(Share share) {
     Objects.requireNonNull(share, "'share' cannot be null");
     this.purchasePrice = share.getPurchasePrice();
@@ -20,9 +32,9 @@ public class PurchaseCalculator implements TransactionCalculator {
   }
 
   /**
-   * Calculates the gross value of the purchase as {@code purchasePrice * quantity}.
+   * Calculates the gross purchase value before commission and tax.
    *
-   * @return the gross purchase value as a {@link BigDecimal}
+   * @return the purchase price multiplied by the quantity
    */
   @Override
   public BigDecimal calculateGross() {
@@ -30,22 +42,25 @@ public class PurchaseCalculator implements TransactionCalculator {
   }
 
   /**
-   * Calculates the commission of the purchase as {@code gross * 0.5%}
+   * Calculates the commission charged for the purchase.
    *
-   * @return the commission purchase value as a {@link BigDecimal}
+   * @return the purchase commission, rounded to two decimal places
    */
   @Override
   public BigDecimal calculateCommission() {
     BigDecimal commissionRate = new BigDecimal("0.005");
 
-    return calculateGross().multiply(commissionRate)
-            .setScale(2, RoundingMode.HALF_UP);
+    return calculateGross()
+        .multiply(commissionRate)
+        .setScale(2, RoundingMode.HALF_UP);
   }
 
   /**
-   * Calculates the tax of the purchase. Purchases are not taxed.
+   * Returns the tax for the purchase.
    *
-   * @return the tax amount as a {@link BigDecimal}
+   * <p>Purchases are not taxed.
+   *
+   * @return zero, because purchases have no tax
    */
   @Override
   public BigDecimal calculateTax() {
@@ -53,22 +68,34 @@ public class PurchaseCalculator implements TransactionCalculator {
   }
 
   /**
-   * Calculates the purchase total as {@code gross + commission + tax}
+   * Calculates the total purchase cost including commission and tax.
    *
-   * @return the purchase total as a {@link BigDecimal}
+   * @return the gross purchase value plus commission and tax
    */
   @Override
   public BigDecimal calculateTotal() {
     return calculateGross()
-            .add(calculateCommission())
-                    .add(calculateTax());
+        .add(calculateCommission())
+        .add(calculateTax());
   }
-
+  /**
+   * Returns the purchase price per share.
+   *
+   * @return the unit purchase price
+   */
   @Override
   public BigDecimal calculateUnitPrice() {
     return purchasePrice;
   }
 
+  /**
+   * Returns the realized gain or loss for the purchase.
+   *
+   * <p>A purchase does not realize any gain or loss.
+   *
+   * @return zero, because gains and losses are only realized on sale
+   */
+  @Override
   public BigDecimal calculateGainOrLoss() {
     return BigDecimal.ZERO;
   }
