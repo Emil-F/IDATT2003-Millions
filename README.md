@@ -49,7 +49,7 @@ start target\reports\apidocs\index.html
 macOS:
 
 ```bash
-open target/site/apidocs/index.html
+open target/reports/apidocs/index.html
 ```
 
 ## Project Structure
