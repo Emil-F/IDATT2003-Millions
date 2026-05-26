@@ -7,7 +7,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -183,8 +186,47 @@ class PortfolioTest {
     assertEquals(0, new BigDecimal("150").compareTo(remainingShares.getFirst().getPurchasePrice()));
   }
 
+  @Test
+  void getValueMap_ReturnsWeeksInAscendingOrder() {
+    Map<Integer, BigDecimal> values = new LinkedHashMap<>();
+    values.put(3, new BigDecimal("300"));
+    values.put(1, new BigDecimal("100"));
+    values.put(2, new BigDecimal("200"));
+
+    portfolio.setValueMap(values);
+
+    assertEquals(List.of(1, 2, 3), new ArrayList<>(portfolio.getValueMap().keySet()));
+  }
+
+  @Test
+  void getValueMap_ReturnsUnmodifiableMap() {
+    portfolio.addValue(1);
+
+    assertThrows(
+        UnsupportedOperationException.class,
+        () -> portfolio.getValueMap().put(2, new BigDecimal("200"))
+    );
+  }
+
+  @Test
+  void addValue_RecordsZeroAfterHistoryExists() {
+    portfolio.addValue(1);
+    portfolio.removeShare(share);
+    portfolio.addValue(2);
+
+    assertEquals(BigDecimal.ZERO, portfolio.getValueMap().get(2));
+  }
+
+  @Test
+  void addValue_DoesNotRecordInitialZeroValue() {
+    Portfolio emptyPortfolio = new Portfolio();
+
+    emptyPortfolio.addValue(1);
+
+    assertTrue(emptyPortfolio.getValueMap().isEmpty());
+  }
+
 
 }
-
 
 

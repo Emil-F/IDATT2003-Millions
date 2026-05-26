@@ -26,7 +26,7 @@ public class MillionsApp extends Application {
   public void start(Stage stage) {
     nav.goToLandingPage();
 
-    this.scene = new Scene(root);
+    this.scene = new Scene(root,1024, 768);
     gameController.setScene(scene);
     stage.setFullScreen(true);
     stage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResource("/images/shrek.png")).toExternalForm()));

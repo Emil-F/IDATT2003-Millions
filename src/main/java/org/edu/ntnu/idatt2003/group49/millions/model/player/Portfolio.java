@@ -102,7 +102,7 @@ public class Portfolio {
    * @return an immutable map of portfolio values indexed by week
    */
   public Map<Integer, BigDecimal> getValueMap() {
-    return Map.copyOf(valueMap);
+    return Collections.unmodifiableMap(new LinkedHashMap<>(valueMap));
   }
 
   /**
@@ -117,7 +117,7 @@ public class Portfolio {
   public void setValueMap(Map<Integer, BigDecimal> valueMap) {
     Objects.requireNonNull(valueMap, "valueMap cannot be null");
 
-    Map<Integer, BigDecimal> validatedValueMap = new LinkedHashMap<>();
+    Map<Integer, BigDecimal> validatedValueMap = new TreeMap<>();
     for (Map.Entry<Integer, BigDecimal> entry : valueMap.entrySet()) {
       Objects.requireNonNull(entry.getKey(), "valueMap cannot contain null weeks");
       Objects.requireNonNull(entry.getValue(), "valueMap cannot contain null values");
@@ -132,7 +132,7 @@ public class Portfolio {
       validatedValueMap.put(entry.getKey(), entry.getValue());
     }
 
-    this.valueMap = validatedValueMap;
+    this.valueMap = new LinkedHashMap<>(validatedValueMap);
   }
 
   /**
@@ -151,7 +151,9 @@ public class Portfolio {
   /**
    * Records the current portfolio value for a week.
    *
-   * <p>Zero values are not recorded.
+   * <p>Zero values are recorded only after the portfolio already has value
+   * history, so a full sale can be represented without filling a new portfolio
+   * with empty zero entries.
    *
    * @param week the week to record the value for
    * @throws IllegalArgumentException if {@code week} is less than one
@@ -162,7 +164,7 @@ public class Portfolio {
     }
 
     BigDecimal value = getValue();
-    if (value.compareTo(BigDecimal.ZERO) != 0) {
+    if (value.compareTo(BigDecimal.ZERO) != 0 || !valueMap.isEmpty()) {
       valueMap.put(week, value);
     }
   }
