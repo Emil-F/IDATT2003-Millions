@@ -5,11 +5,9 @@
 }
 
 .left-body {
-    -fx-background-color: blue;
 }
 
 .right-body {
-    -fx-background-color: slateblue;
 }
 
 .stock-info {
@@ -52,7 +50,6 @@
 }
 
 .stock-info {
-    -fx-background-color: skyblue;
 }
 
 .identifier-label {
