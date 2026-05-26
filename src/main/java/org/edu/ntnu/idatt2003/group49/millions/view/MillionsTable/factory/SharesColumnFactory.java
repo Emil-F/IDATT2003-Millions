@@ -147,8 +147,6 @@ public class SharesColumnFactory extends TableColumnFactory {
             exchangeController.sell(request);
             logger.info("Player [" + request.player().getName() + "] successfully sold [" + request.quantity() + "] shares of [" + share.getStock().getCompany() + "] stock");
             request.player().getTransactionArchive().getSales(exchangeController.getWeek()).forEach(System.out::println);
-
-            playerController.addValue(exchangeController.getWeek());
           } catch (NullPointerException | IllegalArgumentException | IllegalStateException e) {
             logger.severe("Could not continue with sale! " + e.getMessage());
           }

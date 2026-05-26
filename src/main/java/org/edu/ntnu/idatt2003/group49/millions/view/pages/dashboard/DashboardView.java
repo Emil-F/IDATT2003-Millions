@@ -214,14 +214,12 @@ public class DashboardView extends MillionsView implements ExchangeObserver {
   }
 
   private void updateChart(int week) {
-    if (playerController.getPortfolioValue().compareTo(BigDecimal.ZERO) != 0) {
+    if (!playerController.getPortfolioValueMap().isEmpty()) {
       chart.addData(week, playerController.getPortfolioValue());
       chart.updateYAxis(playerController.getHighestPortfolioValue(), playerController.getLowestPortfolioValue());
 
-      if (!playerController.getPortfolioValueMap().isEmpty()) {
-        Integer startX = playerController.getPortfolioValueMap().keySet().stream().toList().getFirst();
-        chart.setXStartPos(startX);
-      }
+      Integer startX = playerController.getPortfolioValueMap().keySet().stream().toList().getFirst();
+      chart.setXStartPos(startX);
 
       chart.updateChartBasedOnMode();
 
@@ -236,8 +234,6 @@ public class DashboardView extends MillionsView implements ExchangeObserver {
    */
   @Override
   public void update(Map<String, Stock> stockMap, int week) {
-    playerController.addValue(week);
-
     updateChart(week);
     updateInfoBar();
     updateOwnedShares();

@@ -87,6 +87,7 @@ public class GameController {
       List<Stock> stocks = fileReader.readStocks(csvPath);
       Exchange exchange = new Exchange("S&P 500", stocks);
 
+      registerPortfolioValueRecorder(exchange, player);
       activeSession = new GameSession(UUID.randomUUID(), player, exchange);
 
       return Optional.empty();
@@ -115,7 +116,8 @@ public class GameController {
         player.getPortfolio().addShare(
           new Share(exchange.getStock(s.symbol()), s.quantity(), s.purchasePrice())));
 
-      player.getPortfolio().setValueMap(save.portfolio().valueMap());
+      restorePortfolioValueMap(player, save.portfolio().valueMap(), exchange.getWeek());
+      registerPortfolioValueRecorder(exchange, player);
 
       save.transactionArchive().transactions().forEach(transaction -> {
         TransactionArchive transactionArchive = player.getTransactionArchive();
@@ -143,6 +145,23 @@ public class GameController {
     } catch (Exception e) {
       return Optional.of("Could not load game");
     }
+  }
+
+  private void restorePortfolioValueMap(
+      Player player,
+      Map<Integer, BigDecimal> savedValueMap,
+      int currentWeek
+  ) {
+    if (savedValueMap == null || savedValueMap.isEmpty()) {
+      player.getPortfolio().addValue(currentWeek);
+      return;
+    }
+
+    player.getPortfolio().setValueMap(savedValueMap);
+  }
+
+  private void registerPortfolioValueRecorder(Exchange exchange, Player player) {
+    exchange.addObserver((stockMap, week) -> player.getPortfolio().addValue(week));
   }
 
   /**
