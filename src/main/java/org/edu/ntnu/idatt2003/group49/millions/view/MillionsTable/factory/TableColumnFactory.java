@@ -6,20 +6,33 @@ import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableCellStyle
 
 import java.util.function.BiConsumer;
 
+/**
+ * Base class for table column factories used by the Millions table views.
+ *
+ * <p>The factory centralizes creation of table columns with shared cell styling and click
+ * handling behavior.</p>
+ */
 public abstract class TableColumnFactory {
+
+  /**
+   * Creates a table column factory.
+   */
   public TableColumnFactory() {
 
   }
 
   /**
+   * Applies shared cell behavior to a table column.
    *
+   * <p>The configured column displays cell values, applies custom styling when row data is
+   * available, and invokes the click handler when a non-empty cell is clicked.</p>
    *
-   * @param column
-   * @param onClick
-   * @param styler
-   * @return
-   * @param <T>
-   * @param <V>
+   * @param column the table column to configure
+   * @param onClick the action to run when a non-empty cell is clicked
+   * @param styler the styling callback applied to non-empty cells
+   * @param <T> the row item type
+   * @param <V> the cell value type
+   * @return the configured table column
    */
   public <T, V> TableColumn<T, V> createTableColumn(
     TableColumn<T, V> column,

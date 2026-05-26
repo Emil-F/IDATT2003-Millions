@@ -15,6 +15,12 @@ import java.util.List;
 import java.util.Objects;
 import java.util.logging.Logger;
 
+/**
+ * JavaFX chart view for displaying time-series values.
+ *
+ * <p>The chart supports selectable time ranges and manages its own axes, data series,
+ * and range-filter buttons.</p>
+ */
 public class MillionsChart extends MillionsView {
   private final Logger logger = Logger.getLogger(MillionsChart.class.getName());
   private AreaChart<Number, Number> chart;
@@ -27,6 +33,9 @@ public class MillionsChart extends MillionsView {
 
   private List<Button> filterButtons;
 
+  /**
+   * Creates an empty chart with filter controls and chart styling.
+   */
   public MillionsChart() {
     getStylesheets().add(Objects.requireNonNull(
       getClass().getResource("/styles/chart.css")
@@ -37,6 +46,11 @@ public class MillionsChart extends MillionsView {
     getChildren().add(build());
   }
 
+  /**
+   * Builds the chart view content.
+   *
+   * @return the pane containing the chart controls and chart
+   */
   @Override
   protected Pane build() {
     VBox chartContainer = new VBox(filters(), createChart());
@@ -45,10 +59,25 @@ public class MillionsChart extends MillionsView {
     return chartContainer;
   }
 
+  /**
+   * Sets the first x-axis value shown when the chart is in max range mode.
+   *
+   * @param x the starting x-axis value
+   * @throws IllegalArgumentException if x is not finite or is less than 1
+   */
   public void setXStartPos(double x) {
+    if (Double.isNaN(x) || Double.isInfinite(x) || x < 1) {
+      throw new IllegalArgumentException("xStartPos must be a finite number greater than or equal to 1");
+    }
+
     xStartPos = x;
   }
 
+  /**
+   * Returns the underlying JavaFX area chart.
+   *
+   * @return the area chart used by this view
+   */
   public AreaChart<Number, Number> getChart() {
     return chart;
   }
@@ -85,7 +114,17 @@ public class MillionsChart extends MillionsView {
     return chart;
   }
 
+  /**
+   * Adds a data point to the chart and updates the visible x-axis range.
+   *
+   * @param x the x-axis value
+   * @param y the y-axis value
+   * @throws NullPointerException if x or y is null
+   */
   public void addData(Number x, Number y) {
+    Objects.requireNonNull(x, "x cannot be null");
+    Objects.requireNonNull(y, "y cannot be null");
+
     XYChart.Data<Number, Number> data = new XYChart.Data<>(x, y);
 
     this.series.getData().add(data);
@@ -96,17 +135,32 @@ public class MillionsChart extends MillionsView {
     updateChartBasedOnMode();
   }
 
+  /**
+   * Removes all data points from the chart.
+   */
   public void clearData() {
     this.series.getData().clear();
   }
 
+  /**
+   * Updates the y-axis bounds using the given highest and lowest prices.
+   *
+   * <p>The method adds padding around the values and prevents the axis from using
+   * negative lower bounds.</p>
+   *
+   * @param highestPrice the highest value that should be visible
+   * @param lowestPrice the lowest value that should be visible
+   * @throws NullPointerException if highestPrice or lowestPrice is null
+   */
   public void updateYAxis(BigDecimal highestPrice, BigDecimal lowestPrice) {
+    Objects.requireNonNull(highestPrice, "highestPrice cannot be null");
+    Objects.requireNonNull(lowestPrice, "lowestPrice cannot be null");
+
     yAxis.setAutoRanging(false);
 
     double high = highestPrice.doubleValue();
     double low = lowestPrice.doubleValue();
 
-    // Do not allow negative input values to affect the axis
     high = Math.max(0, high);
     low = Math.max(0, low);
 
@@ -173,6 +227,9 @@ public class MillionsChart extends MillionsView {
     return niceFraction * base;
   }
 
+  /**
+   * Updates the x-axis range and tick unit according to the selected chart mode.
+   */
   public void updateChartBasedOnMode() {
     switch (chartMode) {
       case ONE_MONTH -> {

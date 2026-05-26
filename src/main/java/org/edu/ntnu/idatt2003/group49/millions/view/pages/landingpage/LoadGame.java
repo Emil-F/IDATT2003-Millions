@@ -15,7 +15,14 @@ import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.GameSa
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 
 import java.nio.file.Path;
+import java.util.Objects;
 
+/**
+ * Landing-page subview for loading a saved game.
+ *
+ * <p>The view displays available saves, tracks the selected save, and delegates loading
+ * to the game controller when the user confirms.</p>
+ */
 public class LoadGame extends MillionsView {
   private final Navigator navigator;
   private final GameController gameController;
@@ -26,12 +33,20 @@ public class LoadGame extends MillionsView {
   private final LoadGameTable loadGameTable;
   private GameSave selectedSave;
 
-  private Button loadGameBtn = LandingPageView.createMenuButton("Load Game");
+  private final Button loadGameBtn = LandingPageView.createMenuButton("Load Game");
 
+  /**
+   * Creates a load-game view.
+   *
+   * @param navigator the navigator used to return to the landing page or open the dashboard
+   * @param gameController the controller used to load the selected save
+   * @param saveFileHandler the handler used to read available save files
+   * @throws NullPointerException if navigator, gameController, or saveFileHandler is null
+   */
   public LoadGame(Navigator navigator, GameController gameController, MillionsSaveFileHandler saveFileHandler) {
-    this.navigator = navigator;
-    this.gameController = gameController;
-    this.saveFileHandler = saveFileHandler;
+    this.navigator = Objects.requireNonNull(navigator, "navigator cannot be null");
+    this.gameController = Objects.requireNonNull(gameController, "gameController cannot be null");
+    this.saveFileHandler = Objects.requireNonNull(saveFileHandler, "saveFileHandler cannot be null");
     this.selectionModel = new TableSelectionModel<>();
     this.loadGameTable = new LoadGameTable(new GameSaveColumnFactory(), selectionModel);
 
@@ -40,6 +55,11 @@ public class LoadGame extends MillionsView {
     getChildren().add(build());
   }
 
+  /**
+   * Builds the load-game layout.
+   *
+   * @return the pane containing the save table and load controls
+   */
   @Override
   protected Pane build() {
     selectionModel.selectedItemProperty().addListener((obs, oldSave, newSave) -> {

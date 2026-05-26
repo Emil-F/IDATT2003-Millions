@@ -8,9 +8,16 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
+import org.edu.ntnu.idatt2003.group49.millions.view.helper.ViewUtils;
 
 import java.util.Objects;
 
+/**
+ * Panel displaying summary information about the current player.
+ *
+ * <p>The panel shows the player's name, cash balance, portfolio value, net worth,
+ * and status, and can be refreshed from the player controller.</p>
+ */
 public class PlayerInfoPanel extends MillionsView {
   private final PlayerController playerController;
   private final Label nameValue = new Label("-");
@@ -19,12 +26,23 @@ public class PlayerInfoPanel extends MillionsView {
   private final Label netWorthValue = new Label("-");
   private final Label statusValue = new Label("-");
 
+  /**
+   * Creates a player information panel.
+   *
+   * @param playerController the controller used to retrieve player information
+   * @throws NullPointerException if playerController is null
+   */
   public PlayerInfoPanel(PlayerController playerController) {
     this.playerController = Objects.requireNonNull(playerController, "playerController cannot be null");
 
     getChildren().add(build());
   }
 
+  /**
+   * Builds the player information panel.
+   *
+   * @return the pane containing player information rows
+   */
   @Override
   protected Pane build() {
     VBox panel = new VBox();
@@ -34,8 +52,8 @@ public class PlayerInfoPanel extends MillionsView {
         createTitle(),
         createInfoRow("Name", nameValue),
         createInfoRow("Cash", cashValue),
-        createInfoRow("Portfolio", portfolioValue ),
-        createInfoRow("Net Worth", netWorthValue  ),
+        createInfoRow("Portfolio", portfolioValue),
+        createInfoRow("Net Worth", netWorthValue),
         createInfoRow("Status", statusValue)
     );
 
@@ -68,12 +86,19 @@ public class PlayerInfoPanel extends MillionsView {
     return row;
   }
 
+  /**
+   * Refreshes the displayed player information from the player controller.
+   */
   public void updateInfo() {
     nameValue.setText(playerController.getName());
-    cashValue.setText("$" + playerController.getMoney());
-    portfolioValue.setText("$" + playerController.getPortfolioValue());
-    netWorthValue.setText("$" + playerController.getNetWorth());
+    cashValue.setText(formatMoney(playerController.getMoney()));
+    portfolioValue.setText(formatMoney(playerController.getPortfolioValue()));
+    netWorthValue.setText(formatMoney(playerController.getNetWorth()));
     statusValue.setText(playerController.getStatus().toString());
+  }
+
+  private String formatMoney(java.math.BigDecimal value) {
+    return "$" + ViewUtils.formatNumber(value);
   }
 
 }

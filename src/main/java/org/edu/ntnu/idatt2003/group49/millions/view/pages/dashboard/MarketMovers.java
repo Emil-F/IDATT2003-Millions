@@ -14,6 +14,12 @@ import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Dashboard component showing the strongest weekly stock gainers and losers.
+ *
+ * <p>The component displays two market mover lists and refreshes them from the
+ * {@link ExchangeController} when updated.</p>
+ */
 public class MarketMovers extends MillionsView {
   private static final int LIMIT = 5;
 
@@ -21,8 +27,14 @@ public class MarketMovers extends MillionsView {
   private final VBox gainersList;
   private final VBox losersList;
 
+  /**
+   * Creates a market movers component for the given exchange controller.
+   *
+   * @param exchangeController the controller used to retrieve gaining and losing stocks
+   * @throws NullPointerException if exchangeController is null
+   */
   public MarketMovers(ExchangeController exchangeController) {
-    this.exchangeController = Objects.requireNonNull(exchangeController, "exchangeController requires non null");
+    this.exchangeController = Objects.requireNonNull(exchangeController, "exchangeController cannot be null");
     this.gainersList = new VBox();
     this.losersList = new VBox();
 
@@ -30,6 +42,11 @@ public class MarketMovers extends MillionsView {
     update();
   }
 
+  /**
+   * Builds the market movers layout.
+   *
+   * @return the container holding the gainers and losers panels
+   */
   @Override
   protected HBox build() {
     VBox gainersPanel = createPanel("This Week's Gainers", gainersList);
@@ -61,6 +78,9 @@ public class MarketMovers extends MillionsView {
     return panel;
   }
 
+  /**
+   * Refreshes the gainers and losers lists from the exchange controller.
+   */
   public void update() {
     updateList(gainersList, exchangeController.getGainers(LIMIT), "No gainers this week");
     updateList(losersList, exchangeController.getLosers(LIMIT), "No losers this week");

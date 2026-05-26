@@ -22,6 +22,13 @@ import java.math.BigDecimal;
 import java.util.Map;
 import java.util.Objects;
 
+/**
+ * Dashboard page showing the player's portfolio overview.
+ *
+ * <p>The view displays portfolio value, portfolio change, a value chart, market movers,
+ * and the player's owned shares. It observes exchange updates to refresh dashboard data
+ * during the game.</p>
+ */
 public class DashboardView extends MillionsView implements ExchangeObserver {
   private final ExchangeController exchangeController;
   private final PlayerController playerController;
@@ -34,11 +41,17 @@ public class DashboardView extends MillionsView implements ExchangeObserver {
   private Label valueLabel;
   private Label changeLabel;
 
-  private final ObservableList<BigDecimal> stockData = FXCollections.observableArrayList();
 
+  /**
+   * Creates a dashboard view for the given exchange and player controllers.
+   *
+   * @param exchangeController the controller used to access exchange data
+   * @param playerController the controller used to access player and portfolio data
+   * @throws NullPointerException if exchangeController or playerController is null
+   */
   public DashboardView(ExchangeController exchangeController, PlayerController playerController) {
-    this.exchangeController = exchangeController;
-    this.playerController = playerController;
+    this.exchangeController = Objects.requireNonNull(exchangeController, "exchangeController cannot be null");
+    this.playerController = Objects.requireNonNull(playerController, "playerController cannot be null");
 
     SellSharePopup sellSharePopup = new SellSharePopup(playerController);
     this.chart = new MillionsChart();
@@ -56,6 +69,11 @@ public class DashboardView extends MillionsView implements ExchangeObserver {
     getChildren().addAll(build(), sellSharePopup);
   }
 
+  /**
+   * Builds the dashboard layout.
+   *
+   * @return the pane containing the dashboard content
+   */
   @Override
   protected Pane build() {
     Map<Integer, BigDecimal> valueMap = playerController.getPortfolioValueMap();
@@ -184,6 +202,9 @@ public class DashboardView extends MillionsView implements ExchangeObserver {
     table.setItems(playerController.getOwnedShares());
   }
 
+  /**
+   * Updates the portfolio value and change labels.
+   */
   public void updateInfoBar() {
     nameLabel.setText("Portfolio");
     valueLabel.setText(playerController.getPortfolioValue().toString());
@@ -207,11 +228,17 @@ public class DashboardView extends MillionsView implements ExchangeObserver {
     }
   }
 
+  /**
+   * Updates the dashboard when the exchange state changes.
+   *
+   * @param stockMap the updated stock data
+   * @param week the updated exchange week
+   */
   @Override
   public void update(Map<String, Stock> stockMap, int week) {
-    playerController.addValue(exchangeController.getWeek());
+    playerController.addValue(week);
 
-    updateChart(exchangeController.getWeek());
+    updateChart(week);
     updateInfoBar();
     updateOwnedShares();
     marketMovers.update();

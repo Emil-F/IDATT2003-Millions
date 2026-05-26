@@ -11,27 +11,43 @@ import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsStyler;
 import org.edu.ntnu.idatt2003.group49.millions.view.popups.BuySharePopup;
 
-import java.util.Objects;
 import java.util.logging.Logger;
 
+/**
+ * Factory for creating table columns that display stock data.
+ *
+ * <p>The created columns are used in stock tables and include values such as index, company,
+ * symbol, price, change, sector, and purchase actions.</p>
+ */
 public class StocksColumnFactory extends TableColumnFactory {
   static Logger logger = Logger.getLogger(StocksColumnFactory.class.getName());
   private final PlayerController playerController;
   private final ExchangeController exchangeController;
   private BuySharePopup buyStockPopup;
 
+  /**
+   * Creates a stock column factory with the controllers and popup needed by action columns.
+   *
+   * @param exchangeController the controller used to perform exchange actions
+   * @param playerController the controller used to update player-related view data
+   * @param buyStockPopup the popup used when buying shares
+   */
   public StocksColumnFactory(ExchangeController exchangeController, PlayerController playerController, BuySharePopup buyStockPopup) {
     this.exchangeController = exchangeController;
     this.playerController = playerController;
     this.buyStockPopup = buyStockPopup;
   }
 
+  /**
+   * Creates a column showing the visible index of each stock.
+   *
+   * @param originalItems the original stock list used to calculate row numbers
+   * @return a table column displaying stock row numbers
+   */
   public TableColumn<Stock, Number> createIndexColumn(ObservableList<Stock> originalItems) {
     TableColumn<Stock, Number> indexCol = createTableColumn(
       new TableColumn<>("#"),
       (stock, value) -> {
-        System.out.println("Clicked stock: " + stock);
-        System.out.println("Clicked value: " + value);
       },
 
       (cell, stock, value) -> {
@@ -50,12 +66,15 @@ public class StocksColumnFactory extends TableColumnFactory {
     return indexCol;
   }
 
+  /**
+   * Creates a column showing the company name for each stock.
+   *
+   * @return a table column displaying company names
+   */
   public TableColumn<Stock, String> createCompanyColumn() {
     TableColumn<Stock, String> companyCol = createTableColumn(
       new TableColumn<>("Company"),
       (stock, value) -> {
-        System.out.println("Clicked stock: " + stock);
-        System.out.println("Clicked value: " + value);
       },
 
       (cell, stock, value) -> {
@@ -72,12 +91,15 @@ public class StocksColumnFactory extends TableColumnFactory {
     return companyCol;
   }
 
+  /**
+   * Creates a column showing the stock symbol.
+   *
+   * @return a table column displaying stock symbols
+   */
   public TableColumn<Stock, String> createSymbolColumn() {
     TableColumn<Stock, String> symbolCol = createTableColumn(
       new TableColumn<>("Symbol"),
       (stock, value) -> {
-        System.out.println("Clicked stock: " + stock);
-        System.out.println("Clicked value: " + value);
       },
 
       (cell, stock, value) -> {
@@ -93,12 +115,15 @@ public class StocksColumnFactory extends TableColumnFactory {
     return symbolCol;
   }
 
+  /**
+   * Creates a column showing the current stock price.
+   *
+   * @return a table column displaying stock prices
+   */
   public TableColumn<Stock, Number> createPriceColumn() {
     TableColumn<Stock, Number> priceCol = createTableColumn(
       new TableColumn<>("Price"),
       (stock, value) -> {
-        System.out.println("Clicked stock: " + stock);
-        System.out.println("Clicked value: " + value);
       },
 
       (cell, stock, value) -> {
@@ -113,12 +138,15 @@ public class StocksColumnFactory extends TableColumnFactory {
     return priceCol;
   }
 
+  /**
+   * Creates a column showing the current percentage change for each stock.
+   *
+   * @return a table column displaying stock price changes
+   */
   public TableColumn<Stock, Number> createChangeColumn() {
     TableColumn<Stock, Number> changeCol = createTableColumn(
       new TableColumn<>("Change"),
       (stock, value) -> {
-        System.out.println("Clicked stock: " + stock);
-        System.out.println("Clicked value: " + value);
       },
 
       (cell, stock, value) -> {
@@ -133,6 +161,11 @@ public class StocksColumnFactory extends TableColumnFactory {
     return changeCol;
   }
 
+  /**
+   * Creates a column with a buy action for each stock.
+   *
+   * @return a table column used to open the buy-share popup
+   */
   public TableColumn<Stock, String> createBuyColumn() {
     TableColumn<Stock, String> buyColumn = createTableColumn(
       new TableColumn<>(""),
@@ -152,8 +185,6 @@ public class StocksColumnFactory extends TableColumnFactory {
           }
         });
 
-        System.out.println("Clicked stock: " + stock);
-        System.out.println("Clicked value: " + value);
       },
 
       (cell, stock, value) -> {
@@ -168,11 +199,15 @@ public class StocksColumnFactory extends TableColumnFactory {
     return buyColumn;
   }
 
+  /**
+   * Creates a column showing the sector for each stock.
+   *
+   * @return a table column displaying stock sectors
+   */
   public TableColumn<Stock, String> createSectorColumn() {
     TableColumn<Stock, String> sectorCol = createTableColumn(
         new TableColumn<>("Sector"),
         (stock, value) -> {
-          System.out.println("Clicked sector for stock: " + stock.getSymbol());
         },
         (cell, stock, value) -> {
         }

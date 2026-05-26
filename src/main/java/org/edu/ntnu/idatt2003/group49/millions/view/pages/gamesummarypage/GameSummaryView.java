@@ -10,17 +10,32 @@ import org.edu.ntnu.idatt2003.group49.millions.controller.GameController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
 import org.edu.ntnu.idatt2003.group49.millions.model.endgame.GameSummary;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
+import org.edu.ntnu.idatt2003.group49.millions.view.helper.ViewUtils;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
 
+/**
+ * View for confirming and displaying the end-game summary.
+ *
+ * <p>The view lets the user cancel, save and exit, or finish the active game.
+ * When the game is finished, it displays summary values such as final net worth,
+ * profit or loss, status, transactions, and weeks played.</p>
+ */
 public class GameSummaryView extends MillionsView {
   private final Navigator navigator;
   private final GameController gameController;
 
   private final VBox content = new VBox();
 
+  /**
+   * Creates a game summary view.
+   *
+   * @param navigator the navigator used to leave the summary page
+   * @param gameController the controller used to save, clear, and finish the game
+   * @throws NullPointerException if navigator or gameController is null
+   */
   public GameSummaryView(Navigator navigator, GameController gameController) {
     this.navigator = Objects.requireNonNull(navigator, "navigator cannot be null");
     this.gameController = Objects.requireNonNull(gameController, "gameController cannot be null");
@@ -36,6 +51,11 @@ public class GameSummaryView extends MillionsView {
     getChildren().add(build());
   }
 
+  /**
+   * Builds the end-game page layout.
+   *
+   * @return the pane containing the confirmation or summary content
+   */
   @Override
   protected Pane build() {
     content.getStyleClass().add("end-game-content");
@@ -93,7 +113,7 @@ public class GameSummaryView extends MillionsView {
 
   private void handleFinishGame() {
     gameController.finishActiveGame()
-        .ifPresent(this::showSummary);
+        .ifPresentOrElse(this::showSummary, this::returnToMainMenu);
   }
 
   private void showSummary(GameSummary summary) {
@@ -138,7 +158,7 @@ public class GameSummaryView extends MillionsView {
   }
 
   private String formatMoney(BigDecimal value) {
-    return "$" + value.setScale(2, RoundingMode.HALF_UP);
+    return "$" + ViewUtils.formatNumber(value);
   }
 
   private HBox createProfitLossRow(GameSummary summary) {

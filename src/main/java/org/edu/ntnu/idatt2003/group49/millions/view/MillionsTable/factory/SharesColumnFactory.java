@@ -6,7 +6,6 @@ import javafx.scene.control.TableColumn;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsStyler;
 import org.edu.ntnu.idatt2003.group49.millions.view.popups.SellSharePopup;
 
@@ -14,23 +13,39 @@ import java.math.RoundingMode;
 
 import static org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.StocksColumnFactory.logger;
 
+/**
+ * Factory for creating table columns that display shares owned by the player.
+ *
+ * <p>The created columns show share quantities, symbols, purchase prices, price changes,
+ * and sale actions.</p>
+ */
 public class SharesColumnFactory extends TableColumnFactory {
   private final ExchangeController exchangeController;
   private final PlayerController playerController;
   private final SellSharePopup sellSharePopup;
 
+  /**
+   * Creates a shares column factory with the controllers and popup needed by action columns.
+   *
+   * @param exchangeController the controller used to perform exchange actions
+   * @param playerController the controller used to update player-related view data
+   * @param sellSharePopup the popup used when selling shares
+   */
   public SharesColumnFactory(ExchangeController exchangeController, PlayerController playerController, SellSharePopup sellSharePopup) {
     this.exchangeController = exchangeController;
     this.playerController = playerController;
     this.sellSharePopup = sellSharePopup;
   }
 
+  /**
+   * Creates a column showing the quantity owned for each share entry.
+   *
+   * @return a table column displaying owned quantities
+   */
   public TableColumn<Share, Number> createQuantityColumn() {
     TableColumn<Share, Number> qtyCol = createTableColumn(
       new TableColumn<>("QTY"),
       (share, value) -> {
-        System.out.println("Clicked share: " + share);
-        System.out.println("Clicked value: " + value);
       },
 
       (cell, share, quantity) -> {
@@ -46,12 +61,15 @@ public class SharesColumnFactory extends TableColumnFactory {
     return qtyCol;
   }
 
+  /**
+   * Creates a column showing the stock symbol for each share entry.
+   *
+   * @return a table column displaying stock symbols
+   */
   public TableColumn<Share, String> createSymbolColumn() {
     TableColumn<Share, String> symbolCol = createTableColumn(
       new TableColumn<>("Symbol"),
       (share, value) -> {
-        System.out.println("Clicked share: " + share);
-        System.out.println("Clicked value: " + value);
       },
 
       (cell, share, value) -> {
@@ -67,12 +85,15 @@ public class SharesColumnFactory extends TableColumnFactory {
     return symbolCol;
   }
 
+  /**
+   * Creates a column showing the purchase price for each share entry.
+   *
+   * @return a table column displaying purchase prices
+   */
   public TableColumn<Share, Number> createPriceColumn() {
     TableColumn<Share, Number> priceCol = createTableColumn(
       new TableColumn<>("Price"),
       (share, value) -> {
-        System.out.println("Clicked share: " + share);
-        System.out.println("Clicked value: " + value);
       },
 
       (cell, share, value) -> {
@@ -87,12 +108,15 @@ public class SharesColumnFactory extends TableColumnFactory {
     return priceCol;
   }
 
+  /**
+   * Creates a column showing the percentage change since each share was purchased.
+   *
+   * @return a table column displaying price changes since purchase
+   */
   public TableColumn<Share, Number> createChangeColumn() {
     TableColumn<Share, Number> changeCol = createTableColumn(
       new TableColumn<>("Change"),
       (share, value) -> {
-        System.out.println("Clicked share: " + share);
-        System.out.println("Clicked value: " + value);
       },
 
       (cell, share, value) -> {
@@ -107,12 +131,15 @@ public class SharesColumnFactory extends TableColumnFactory {
     return changeCol;
   }
 
+  /**
+   * Creates a column with a sell action for each share entry.
+   *
+   * @return a table column used to open the sell-share popup
+   */
   public TableColumn<Share, String> createSellColumn() {
     TableColumn<Share, String> sellColumn = createTableColumn(
       new TableColumn<>(""),
       (share, value) -> {
-        System.out.println("Clicked share: " + share);
-        System.out.println("Clicked value: " + value);
 
         sellSharePopup.show(share, request -> {
           logger.info("Trying to purchase " + share.getStock().getCompany() + " shares");
@@ -124,11 +151,7 @@ public class SharesColumnFactory extends TableColumnFactory {
             playerController.addValue(exchangeController.getWeek());
           } catch (NullPointerException | IllegalArgumentException | IllegalStateException e) {
             logger.severe("Could not continue with sale! " + e.getMessage());
-            System.out.println("Total: " + exchangeController.getStock(request.symbol()).getSalesPrice().multiply(request.quantity()));
-            System.out.println("QTY: " + request.quantity());
           }
-
-          System.out.println(request.player().getMoney());
         });
       },
 

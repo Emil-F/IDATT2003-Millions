@@ -5,21 +5,29 @@ import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.scene.control.TableColumn;
 import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
-import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+/**
+ * Factory for creating table columns that display saved game data.
+ */
 public class GameSaveColumnFactory extends TableColumnFactory {
+
+  /**
+   * Creates a game save column factory.
+   */
   public GameSaveColumnFactory() {}
 
+  /**
+   * Creates a column showing the week stored in a game save.
+   *
+   * @return a table column displaying the saved game week
+   */
   public TableColumn<GameSave, Number> createWeekColumn() {
     TableColumn<GameSave, Number> weekCol = createTableColumn(
       new TableColumn<>("Week"),
       (save, value) -> {
-        System.out.println("Clicked save: " + save);
-        System.out.println("Clicked value: " + value);
       },
       (cell, save, value) -> {
       }
@@ -32,12 +40,15 @@ public class GameSaveColumnFactory extends TableColumnFactory {
     return weekCol;
   }
 
+  /**
+   * Creates a column showing the saved player's name.
+   *
+   * @return a table column displaying the player name
+   */
   public TableColumn<GameSave, String> createNameColumn() {
     TableColumn<GameSave, String> nameCol = createTableColumn(
       new TableColumn<>("Name"),
       (save, value) -> {
-        System.out.println("Clicked save: " + save);
-        System.out.println("Clicked value: " + value);
       },
       (cell, save, value) -> {
       }
@@ -50,12 +61,15 @@ public class GameSaveColumnFactory extends TableColumnFactory {
     return nameCol;
   }
 
+  /**
+   * Creates a column showing the saved player's net worth.
+   *
+   * @return a table column displaying the net worth
+   */
   public TableColumn<GameSave, Number> createNetWorthColumn() {
     TableColumn<GameSave, Number> netWorthCol = createTableColumn(
       new TableColumn<>("Net Worth"),
       (save, value) -> {
-        System.out.println("Clicked save: " + save);
-        System.out.println("Clicked value: " + value);
       },
       (cell, save, value) -> {
         cell.setText("$" + value);
@@ -69,12 +83,15 @@ public class GameSaveColumnFactory extends TableColumnFactory {
     return netWorthCol;
   }
 
+  /**
+   * Creates a column showing when the game was last saved.
+   *
+   * @return a table column displaying the formatted save timestamp
+   */
   public TableColumn<GameSave, String> createDateColumn() {
     TableColumn<GameSave, String> dateCol = createTableColumn(
       new TableColumn<>("Last Saved"),
       (save, value) -> {
-        System.out.println("Clicked save: " + save);
-        System.out.println("Clicked value: " + value);
       },
       (cell, save, value) -> {
       }

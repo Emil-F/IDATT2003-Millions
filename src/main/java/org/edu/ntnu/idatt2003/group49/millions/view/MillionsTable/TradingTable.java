@@ -8,13 +8,27 @@ import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.Stocks
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Table view for displaying tradable stocks.
+ *
+ * <p>The table shows stock details and buy actions, and updates the provided selection model
+ * when a stock row is clicked.</p>
+ */
 public class TradingTable extends MillionsTable<Stock> {
   private final StocksColumnFactory columnFactory;
 
+  /**
+   * Creates a trading table with stock columns and row selection handling.
+   *
+   * @param columnFactory the factory used to create stock table columns
+   * @param selectionModel the selection model updated when a stock row is clicked
+   * @throws NullPointerException if columnFactory or selectionModel is null
+   */
   public TradingTable(StocksColumnFactory columnFactory, TableSelectionModel<Stock> selectionModel) {
     super();
 
-    this.columnFactory = columnFactory;
+    this.columnFactory = Objects.requireNonNull(columnFactory, "columnFactory cannot be null");
+    Objects.requireNonNull(selectionModel, "selectionModel cannot be null");
 
     initializeColumns();
 
@@ -31,6 +45,11 @@ public class TradingTable extends MillionsTable<Stock> {
     });
   }
 
+  /**
+   * Creates the columns used to display tradable stocks.
+   *
+   * @return the table columns for stocks
+   */
   @Override
   protected List<TableColumn<Stock, ?>> createColumns() {
     return List.of(
