@@ -102,7 +102,6 @@ public class LoadGame extends MillionsView {
   }
 
   private void updateLoadGameButton() {
-    System.out.println(selectedSave);
     if (selectedSave == null) {
       loadGameBtn.setDisable(true);
       return;
