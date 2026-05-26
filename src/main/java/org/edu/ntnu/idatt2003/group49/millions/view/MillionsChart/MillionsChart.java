@@ -1,7 +1,13 @@
 package org.edu.ntnu.idatt2003.group49.millions.view.MillionsChart;
 
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Objects;
+import java.util.logging.Logger;
 import javafx.geometry.Side;
-import javafx.scene.chart.*;
+import javafx.scene.chart.AreaChart;
+import javafx.scene.chart.NumberAxis;
+import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -9,11 +15,6 @@ import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
 import org.edu.ntnu.idatt2003.group49.millions.config.TimeConstants;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsView;
-
-import java.math.BigDecimal;
-import java.util.List;
-import java.util.Objects;
-import java.util.logging.Logger;
 
 /**
  * JavaFX chart view for displaying time-series values.
@@ -25,11 +26,11 @@ public class MillionsChart extends MillionsView {
   private final Logger logger = Logger.getLogger(MillionsChart.class.getName());
   private AreaChart<Number, Number> chart;
   private final XYChart.Series<Number, Number> series;
-  private NumberAxis xAxis;
-  private NumberAxis yAxis;
+  private NumberAxis axisX;
+  private NumberAxis axisY;
   private ChartMode chartMode = ChartMode.MAX;
 
-  private double xStartPos = 1;
+  private double startPosX = 1;
 
   private List<Button> filterButtons;
 
@@ -38,7 +39,7 @@ public class MillionsChart extends MillionsView {
    */
   public MillionsChart() {
     getStylesheets().add(Objects.requireNonNull(
-      getClass().getResource("/styles/chart.css")
+         getClass().getResource("/styles/chart.css")
     ).toExternalForm());
 
     this.series = new XYChart.Series<>();
@@ -65,12 +66,13 @@ public class MillionsChart extends MillionsView {
    * @param x the starting x-axis value
    * @throws IllegalArgumentException if x is not finite or is less than 1
    */
-  public void setXStartPos(double x) {
+  public void setStartPosX(double x) {
     if (Double.isNaN(x) || Double.isInfinite(x) || x < 1) {
-      throw new IllegalArgumentException("xStartPos must be a finite number greater than or equal to 1");
+      throw new IllegalArgumentException("startPosX must be a finite "
+          + "number greater than or equal to 1");
     }
 
-    xStartPos = x;
+    startPosX = x;
   }
 
   /**
@@ -83,12 +85,12 @@ public class MillionsChart extends MillionsView {
   }
 
   private AreaChart<Number, Number> createChart() {
-    this.xAxis = new NumberAxis(1, 2, 1);
+    this.axisX = new NumberAxis(1, 2, 1);
 
-    this.yAxis = new NumberAxis();
-    yAxis.setSide(Side.RIGHT);
+    this.axisY = new NumberAxis();
+    axisY.setSide(Side.RIGHT);
 
-    yAxis.setTickLabelFormatter(new StringConverter<Number>() {
+    axisY.setTickLabelFormatter(new StringConverter<Number>() {
       @Override
       public String toString(Number value) {
         return "$" + String.format("%.0f", value.doubleValue());
@@ -100,10 +102,10 @@ public class MillionsChart extends MillionsView {
       }
     });
 
-    this.chart = new AreaChart<>(xAxis, yAxis);
+    this.chart = new AreaChart<>(axisX, axisY);
     chart.setAnimated(false);
-    xAxis.setAnimated(false);
-    yAxis.setAnimated(false);
+    axisX.setAnimated(false);
+    axisY.setAnimated(false);
     chart.setCreateSymbols(false);
     chart.setLegendVisible(false);
 
@@ -129,8 +131,8 @@ public class MillionsChart extends MillionsView {
 
     this.series.getData().add(data);
 
-    double xValue = x.doubleValue();
-    xAxis.setUpperBound(xValue);
+    double valueX = x.doubleValue();
+    axisX.setUpperBound(valueX);
 
     updateChartBasedOnMode();
   }
@@ -152,11 +154,11 @@ public class MillionsChart extends MillionsView {
    * @param lowestPrice the lowest value that should be visible
    * @throws NullPointerException if highestPrice or lowestPrice is null
    */
-  public void updateYAxis(BigDecimal highestPrice, BigDecimal lowestPrice) {
+  public void updateAxisY(BigDecimal highestPrice, BigDecimal lowestPrice) {
     Objects.requireNonNull(highestPrice, "highestPrice cannot be null");
     Objects.requireNonNull(lowestPrice, "lowestPrice cannot be null");
 
-    yAxis.setAutoRanging(false);
+    axisY.setAutoRanging(false);
 
     double high = highestPrice.doubleValue();
     double low = lowestPrice.doubleValue();
@@ -183,7 +185,7 @@ public class MillionsChart extends MillionsView {
     double rawLowerBound = low - padding;
     double rawUpperBound = high + padding;
 
-    double tickUnit = calculateRoundTickUnit(rawUpperBound - rawLowerBound, 5);
+    double tickUnit = calculateRoundTickUnit(rawUpperBound - rawLowerBound);
 
     double lowerBound = Math.floor(rawLowerBound / tickUnit) * tickUnit;
     double upperBound = Math.ceil(rawUpperBound / tickUnit) * tickUnit;
@@ -196,17 +198,17 @@ public class MillionsChart extends MillionsView {
       upperBound = lowerBound + tickUnit;
     }
 
-    yAxis.setLowerBound(lowerBound);
-    yAxis.setUpperBound(upperBound);
-    yAxis.setTickUnit(tickUnit);
+    axisY.setLowerBound(lowerBound);
+    axisY.setUpperBound(upperBound);
+    axisY.setTickUnit(tickUnit);
   }
 
-  private double calculateRoundTickUnit(double range, int targetTickCount) {
+  private double calculateRoundTickUnit(double range) {
     if (range <= 0 || Double.isNaN(range) || Double.isInfinite(range)) {
       return 1;
     }
 
-    double roughTickUnit = range / targetTickCount;
+    double roughTickUnit = range / 5;
 
     double exponent = Math.floor(Math.log10(roughTickUnit));
     double base = Math.pow(10, exponent);
@@ -233,35 +235,36 @@ public class MillionsChart extends MillionsView {
   public void updateChartBasedOnMode() {
     switch (chartMode) {
       case ONE_MONTH -> {
-        if (this.xAxis.getUpperBound() > TimeConstants.ONE_MONTH_IN_WEEKS) {
-          xAxis.setLowerBound(xAxis.getUpperBound() - TimeConstants.ONE_MONTH_IN_WEEKS);
+        if (this.axisX.getUpperBound() > TimeConstants.ONE_MONTH_IN_WEEKS) {
+          axisX.setLowerBound(axisX.getUpperBound() - TimeConstants.ONE_MONTH_IN_WEEKS);
         }
-        xAxis.setTickUnit(1);
+        axisX.setTickUnit(1);
       }
       case THREE_MONTHS -> {
-        if (this.xAxis.getUpperBound() > TimeConstants.THREE_MONTHS_IN_WEEKS) {
-          xAxis.setLowerBound(xAxis.getUpperBound() - TimeConstants.THREE_MONTHS_IN_WEEKS);
+        if (this.axisX.getUpperBound() > TimeConstants.THREE_MONTHS_IN_WEEKS) {
+          axisX.setLowerBound(axisX.getUpperBound() - TimeConstants.THREE_MONTHS_IN_WEEKS);
         }
-        xAxis.setTickUnit(1);
+        axisX.setTickUnit(1);
       }
       case SIX_MONTHS -> {
-        if (this.xAxis.getUpperBound() > TimeConstants.SIX_MONTHS_IN_WEEKS) {
-          xAxis.setLowerBound(xAxis.getUpperBound() - TimeConstants.SIX_MONTHS_IN_WEEKS);
+        if (this.axisX.getUpperBound() > TimeConstants.SIX_MONTHS_IN_WEEKS) {
+          axisX.setLowerBound(axisX.getUpperBound() - TimeConstants.SIX_MONTHS_IN_WEEKS);
         }
-        xAxis.setTickUnit(Math.round((double) TimeConstants.SIX_MONTHS_IN_WEEKS / 10));
+        axisX.setTickUnit(Math.round((double) TimeConstants.SIX_MONTHS_IN_WEEKS / 10));
       }
       case ONE_YEAR -> {
-        if (this.xAxis.getUpperBound() > TimeConstants.ONE_YEAR_IN_WEEKS) {
-          xAxis.setLowerBound(xAxis.getUpperBound() - TimeConstants.ONE_YEAR_IN_WEEKS);
+        if (this.axisX.getUpperBound() > TimeConstants.ONE_YEAR_IN_WEEKS) {
+          axisX.setLowerBound(axisX.getUpperBound() - TimeConstants.ONE_YEAR_IN_WEEKS);
         }
-        xAxis.setTickUnit(Math.round((double) TimeConstants.ONE_YEAR_IN_WEEKS / 10));
+        axisX.setTickUnit(Math.round((double) TimeConstants.ONE_YEAR_IN_WEEKS / 10));
       }
       case MAX -> {
-        xAxis.setLowerBound(xStartPos);
-        if (xAxis.getUpperBound() >= TimeConstants.THREE_MONTHS_IN_WEEKS) {
-          xAxis.setTickUnit(Math.round(xAxis.getUpperBound() / 10));
+        axisX.setLowerBound(startPosX);
+        if (axisX.getUpperBound() >= TimeConstants.THREE_MONTHS_IN_WEEKS) {
+          axisX.setTickUnit(Math.round(axisX.getUpperBound() / 10));
         }
       }
+      default -> logger.info("Invalid chart mode");
     }
   }
 
