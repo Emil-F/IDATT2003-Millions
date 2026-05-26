@@ -1,18 +1,17 @@
 package org.edu.ntnu.idatt2003.group49.millions.service;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.GameSession;
-import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
-import org.edu.ntnu.idatt2003.group49.millions.model.endgame.GameSummary;
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
-import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import org.edu.ntnu.idatt2003.group49.millions.model.GameSession;
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
+import org.edu.ntnu.idatt2003.group49.millions.model.endgame.GameSummary;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Exchange;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
+import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 
 /**
  * Coordinates the process of ending an active game.
@@ -57,10 +56,10 @@ public class EndGameService {
 
     Map<String, BigDecimal> quantitiesBySymbol = sharesToSell.stream()
         .collect(Collectors.groupingBy(
-            share -> share.getStock().getSymbol(),
+            share -> share.stock().getSymbol(),
             Collectors.reducing(
                 BigDecimal.ZERO,
-                Share::getQuantity,
+                Share::quantity,
                 BigDecimal::add
             )
         ));
@@ -99,6 +98,4 @@ public class EndGameService {
         player.getTransactionArchive().getAllTransactions().size()
     );
   }
-
-
 }

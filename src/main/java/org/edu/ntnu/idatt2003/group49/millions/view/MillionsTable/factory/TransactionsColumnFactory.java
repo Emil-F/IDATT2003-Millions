@@ -1,13 +1,12 @@
 package org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory;
 
+import java.math.BigDecimal;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.scene.control.TableColumn;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 import org.edu.ntnu.idatt2003.group49.millions.view.helper.ViewUtils;
-
-import java.math.BigDecimal;
 
 /**
  * Factory for creating table columns that display transaction history.
@@ -80,7 +79,7 @@ public class TransactionsColumnFactory extends TableColumnFactory {
     );
 
     symbolCol.setCellValueFactory(cellData ->
-        new SimpleStringProperty(cellData.getValue().getShare().getStock().getSymbol())
+        new SimpleStringProperty(cellData.getValue().getShare().stock().getSymbol())
     );
 
     return symbolCol;
@@ -91,7 +90,7 @@ public class TransactionsColumnFactory extends TableColumnFactory {
    *
    * @return a table column displaying transaction quantities
    */
-  public TableColumn<Transaction, BigDecimal> createQTYColumn() {
+  public TableColumn<Transaction, BigDecimal> createQtyColumn() {
     TableColumn<Transaction, BigDecimal> qtyCol = createTableColumn(
         new TableColumn<>("QTY"),
         (transaction, value) -> {
@@ -101,7 +100,7 @@ public class TransactionsColumnFactory extends TableColumnFactory {
     );
 
     qtyCol.setCellValueFactory(cellData ->
-        new SimpleObjectProperty<>(cellData.getValue().getShare().getQuantity())
+        new SimpleObjectProperty<>(cellData.getValue().getShare().quantity())
     );
 
     return qtyCol;
@@ -123,7 +122,7 @@ public class TransactionsColumnFactory extends TableColumnFactory {
     );
 
     priceCol.setCellValueFactory(cellData ->
-        new SimpleObjectProperty<>(cellData.getValue().getShare().getPurchasePrice())
+        new SimpleObjectProperty<>(cellData.getValue().getShare().purchasePrice())
     );
 
     return priceCol;

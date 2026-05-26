@@ -1,5 +1,6 @@
 package org.edu.ntnu.idatt2003.group49.millions.helper;
 
+import java.util.Objects;
 import org.edu.ntnu.idatt2003.group49.millions.controller.ExchangeController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.GameController;
 import org.edu.ntnu.idatt2003.group49.millions.controller.Navigator;
@@ -7,16 +8,13 @@ import org.edu.ntnu.idatt2003.group49.millions.controller.PlayerController;
 import org.edu.ntnu.idatt2003.group49.millions.model.GameSession;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsSaveFileHandler;
-import org.edu.ntnu.idatt2003.group49.millions.view.pages.HeaderView;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableSelectionModel;
+import org.edu.ntnu.idatt2003.group49.millions.view.pages.HeaderView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.dashboard.DashboardView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.gamesummarypage.GameSummaryView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.landingpage.LandingPageView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.playerpage.PlayerPageView;
 import org.edu.ntnu.idatt2003.group49.millions.view.pages.tradingpage.TradingPageView;
-
-import java.util.Objects;
-
 
 /**
  * Factory for creating the main application views.
@@ -38,10 +36,12 @@ public class ViewFactory {
    * @param saveFileHandler the handler used by landing-page save views
    * @throws NullPointerException if navigator, gameController, or saveFileHandler is null
    */
-  public ViewFactory(Navigator navigator, GameController gameController, MillionsSaveFileHandler saveFileHandler) {
+  public ViewFactory(Navigator navigator, GameController gameController,
+                     MillionsSaveFileHandler saveFileHandler) {
     this.navigator = Objects.requireNonNull(navigator, "navigator cannot be null");
     this.gameController = Objects.requireNonNull(gameController, "gameController cannot be null");
-    this.saveFileHandler = Objects.requireNonNull(saveFileHandler, "saveFileHandler cannot be null");
+    this.saveFileHandler = Objects.requireNonNull(saveFileHandler,
+      "saveFileHandler cannot be null");
   }
 
   /**
@@ -53,7 +53,8 @@ public class ViewFactory {
   public HeaderView createHeaderView() {
     GameSession session = gameController.getActiveSession()
             .orElseThrow(() -> new IllegalStateException("No active game session"));
-    HeaderView headerView = new HeaderView(new ExchangeController(session.getExchange()), navigator, new PlayerController(session.getPlayer()));
+    HeaderView headerView = new HeaderView(new ExchangeController(session.getExchange()),
+        navigator, new PlayerController(session.getPlayer()));
     session.getExchange().addObserver(headerView);
     return headerView;
   }
@@ -67,7 +68,8 @@ public class ViewFactory {
   public DashboardView createDashboardView() {
     GameSession session = gameController.getActiveSession()
         .orElseThrow(() -> new IllegalStateException("No active game session"));
-    DashboardView dashboard = new DashboardView(new ExchangeController(session.getExchange()), new PlayerController(session.getPlayer()));
+    DashboardView dashboard = new DashboardView(new ExchangeController(session.getExchange()),
+        new PlayerController(session.getPlayer()));
     session.getExchange().addObserver(dashboard);
     return dashboard;
   }

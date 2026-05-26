@@ -11,6 +11,6 @@ import java.util.List;
  * @param transactions the saved transactions in the archive
  */
 public record TransactionArchiveSave(
-  List<TransactionSave> transactions
+    List<TransactionSave> transactions
 ) {
 }

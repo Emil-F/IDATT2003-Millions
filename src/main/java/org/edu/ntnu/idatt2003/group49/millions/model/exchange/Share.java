@@ -1,10 +1,8 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.exchange;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
-
 import java.math.BigDecimal;
 import java.util.Objects;
-
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
 
 /**
  * Represents a share of a particular stock.
@@ -12,18 +10,14 @@ import java.util.Objects;
  * and the purchase price per share.
  * The class is immutable.
  */
-public class Share {
-  private final Stock stock;
-  private final BigDecimal quantity;
-  private final BigDecimal purchasePrice;
-
+public record Share(Stock stock, BigDecimal quantity, BigDecimal purchasePrice) {
   /**
    * Creates a share holding for a stock at a specific purchase price.
    *
-   * @param stock the stock associated with the share
-   * @param quantity the quantity of shares owned
+   * @param stock         the stock associated with the share
+   * @param quantity      the quantity of shares owned
    * @param purchasePrice the purchase price per share
-   * @throws NullPointerException if any parameter is {@code null}
+   * @throws NullPointerException     if any parameter is {@code null}
    * @throws IllegalArgumentException if {@code quantity} is negative or
    *                                  {@code purchasePrice} is less than or equal to zero
    */
@@ -39,20 +33,13 @@ public class Share {
     }
   }
 
-  @Override
-  public String toString() {
-    return "[stock=" + stock.getSymbol() +
-      ", quantity=" + quantity +
-      ", purchasePrice=" + purchasePrice +
-      ", change=" + getChangeSincePurchase() + "]";
-  }
-
   /**
    * Returns the quantity of shares owned.
    *
    * @return the quantity of shares
    */
-  public Stock getStock() {
+  @Override
+  public Stock stock() {
     return stock;
   }
 
@@ -61,7 +48,8 @@ public class Share {
    *
    * @return the quantity of shares
    */
-  public BigDecimal getQuantity() {
+  @Override
+  public BigDecimal quantity() {
     return quantity;
   }
 
@@ -70,10 +58,10 @@ public class Share {
    *
    * @return the purchase price per share
    */
-  public BigDecimal getPurchasePrice() {
+  @Override
+  public BigDecimal purchasePrice() {
     return purchasePrice;
   }
-
 
   /**
    * Calculates the percentage change from the purchase price to the stock's current sales price.

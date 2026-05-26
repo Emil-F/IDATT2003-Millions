@@ -1,10 +1,24 @@
 package org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory;
 
+import java.util.function.BiConsumer;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.TableCellStyler;
 
-import java.util.function.BiConsumer;
+/**
+ * Base class for table column factories used by the Millions table views.
+ *
+ * <p>The factory centralizes creation of table columns with shared cell styling and click
+ * handling behavior.</p>
+ */
+public abstract class TableColumnFactory {
+
+  /**
+   * Creates a table column factory.
+   */
+  public TableColumnFactory() {
+
+  }
 
 /**
  * Base class for table column factories used by the Millions table views.
@@ -35,9 +49,9 @@ public abstract class TableColumnFactory {
    * @return the configured table column
    */
   public <T, V> TableColumn<T, V> createTableColumn(
-    TableColumn<T, V> column,
-    BiConsumer<T, V> onClick,
-    TableCellStyler<T, V> styler
+      TableColumn<T, V> column,
+      BiConsumer<T, V> onClick,
+      TableCellStyler<T, V> styler
   ) {
     column.setCellFactory(_ -> {
       TableCell<T, V> cell = new TableCell<T, V>() {

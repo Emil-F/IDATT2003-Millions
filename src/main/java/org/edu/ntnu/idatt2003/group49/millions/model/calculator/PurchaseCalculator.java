@@ -1,10 +1,9 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.calculator;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 
 /**
  * Calculates the monetary values for a purchase transaction.
@@ -27,8 +26,8 @@ public class PurchaseCalculator implements TransactionCalculator {
    */
   public PurchaseCalculator(Share share) {
     Objects.requireNonNull(share, "'share' cannot be null");
-    this.purchasePrice = share.getPurchasePrice();
-    this.quantity      = share.getQuantity();
+    this.purchasePrice = share.purchasePrice();
+    this.quantity      = share.quantity();
   }
 
   /**
@@ -78,6 +77,7 @@ public class PurchaseCalculator implements TransactionCalculator {
         .add(calculateCommission())
         .add(calculateTax());
   }
+
   /**
    * Returns the purchase price per share.
    *

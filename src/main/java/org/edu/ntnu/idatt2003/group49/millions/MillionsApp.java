@@ -8,7 +8,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.edu.ntnu.idatt2003.group49.millions.helper.ViewFactory;
-import org.edu.ntnu.idatt2003.group49.millions.utils.io.CSVFileHandler;
+import org.edu.ntnu.idatt2003.group49.millions.utils.io.CsvFileHandler;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsCSVFileHandler;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.MillionsSaveFileHandler;
 import org.edu.ntnu.idatt2003.group49.millions.utils.io.SaveFileHandler;
@@ -47,7 +47,7 @@ public class MillionsApp extends Application {
    */
   @Override
   public void init() {
-    MillionsCSVFileHandler csvFileHandler = new CSVFileHandler();
+    MillionsCSVFileHandler csvFileHandler = new CsvFileHandler();
     MillionsSaveFileHandler saveFileHandler = new SaveFileHandler();
     this.gameController = new GameController(csvFileHandler, saveFileHandler);
     this.root = new BorderPane();

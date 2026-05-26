@@ -1,7 +1,5 @@
 package org.edu.ntnu.idatt2003.group49.millions.utils.io;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
-
 import java.io.IOException;
 import java.io.Writer;
 import java.math.BigDecimal;
@@ -11,14 +9,15 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 
 /**
  * Utility class for writing stock data to CSV files.
  *
  * <p>The writer saves current stock data together with sector and historical price values.</p>
  */
-public class CSVWriter {
-  private final static Logger logger = Logger.getLogger(CSVWriter.class.getName());
+public class CsvWriter {
+  static Logger logger = Logger.getLogger(CsvWriter.class.getName());
 
   /**
    * Writes Stock Data to a file with the format: [symbol, company, price].
@@ -45,8 +44,9 @@ public class CSVWriter {
 
         stockMap.forEach((symbol, stock) -> {
           try {
-            writer.append("%s, %s, %s, %s".formatted(stock.getSymbol(), stock.getCompany(), stock.getSalesPrice(), stock.getSector()));
-            for(BigDecimal price : stock.getHistoricalPrices()) {
+            writer.append("%s, %s, %s, %s".formatted(stock.getSymbol(), stock.getCompany(),
+                stock.getSalesPrice(), stock.getSector()));
+            for (BigDecimal price : stock.getHistoricalPrices()) {
               writer.append(", ").append(String.valueOf(price));
             }
             writer.append(System.lineSeparator());

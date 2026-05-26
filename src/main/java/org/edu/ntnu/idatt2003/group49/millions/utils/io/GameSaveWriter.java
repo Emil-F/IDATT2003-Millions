@@ -2,12 +2,11 @@ package org.edu.ntnu.idatt2003.group49.millions.utils.io;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
-import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.logging.Logger;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
 
 /**
  * Writes game save data to JSON files.
@@ -43,8 +42,8 @@ public class GameSaveWriter {
     }
     
     Path path = Path.of(
-      "saves",
-      save.saveId().toString() + ".json"
+        "saves",
+        save.saveId().toString() + ".json"
     );
 
     Path parentFolder = path.getParent();

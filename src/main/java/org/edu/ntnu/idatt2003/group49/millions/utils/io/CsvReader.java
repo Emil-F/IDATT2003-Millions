@@ -1,15 +1,18 @@
 package org.edu.ntnu.idatt2003.group49.millions.utils.io;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Stock;
 
 /**
  * Utility class for reading stock data from CSV files.
@@ -25,10 +28,10 @@ import java.util.logging.Logger;
  * ensures the returned list can be used to create an exchange, where stock
  * symbols must be unique.
  */
-public class CSVReader {
-  static Logger logger = Logger.getLogger(CSVReader.class.getName());
+public class CsvReader {
+  static Logger logger = Logger.getLogger(CsvReader.class.getName());
 
-  private CSVReader() {
+  private CsvReader() {
   }
 
   /**
@@ -42,7 +45,7 @@ public class CSVReader {
    * @return the non-comment CSV rows split into column arrays
    * @throws NullPointerException if {@code path} is {@code null}
    */
-  public static List<String[]> readCSV(Path path) {
+  public static List<String[]> readCsv(Path path) {
     Objects.requireNonNull(path, "path is null");
     List<String[]> data = new ArrayList<>();
     try (BufferedReader bufferedReader = Files.newBufferedReader(path)) {
@@ -71,17 +74,17 @@ public class CSVReader {
    *
    * <p>This method is retained for compatibility with older code and tests. It
    * uses the same parsing rules as {@link #readStocks(Path)}, but delegates file
-   * reading to {@link #readCSV(Path)}, which logs {@link IOException}s instead
+   * reading to {@link #readCsv(Path)}, which logs {@link IOException}s instead
    * of throwing them.
    *
    * @param path the path to the CSV file
    * @return valid stocks from the file, with duplicate symbols removed
    * @throws NullPointerException if {@code path} is {@code null}
    */
-  public static List<Stock> convertCSVToStocksList(Path path) {
+  public static List<Stock> convertCsvToStocksList(Path path) {
     Objects.requireNonNull(path, "path is null");
     Map<String, Stock> stocks = new LinkedHashMap<>();
-    for (String[] stocksArray : readCSV(path)) {
+    for (String[] stocksArray : readCsv(path)) {
       Stock stock = parseStockColumns(stocksArray);
       if (stock != null) {
         addIfSymbolIsUnique(stocks, stock);
@@ -167,13 +170,14 @@ public class CSVReader {
     String sector = "-";
     int firstHistoricalPriceColumn = 3;
 
-    if (columns.length >= 4 && !isPositiveDecimal(columns[3].trim())) {
+    if (columns.length >= 4 && isPositiveDecimal(columns[3].trim())) {
       sector = columns[3].trim();
       firstHistoricalPriceColumn = 4;
     }
 
-    if (!isPositiveDecimal(startPrice)) {
-      logger.fine("Skipping stock " + symbol + " because price is missing or invalid: " + startPrice);
+    if (isPositiveDecimal(startPrice)) {
+      logger.fine("Skipping stock " + symbol + " because price is missing or invalid: "
+          + startPrice);
       return null;
     }
 
@@ -183,8 +187,9 @@ public class CSVReader {
 
       for (int i = firstHistoricalPriceColumn; i < columns.length; i++) {
         String historicalPrice = columns[i].trim();
-        if (!isPositiveDecimal(historicalPrice)) {
-          logger.fine("Skipping stock " + symbol + " because price history contains invalid value: " + historicalPrice);
+        if (isPositiveDecimal(historicalPrice)) {
+          logger.fine("Skipping stock " + symbol + " because price history contains invalid value: "
+              + historicalPrice);
           return null;
         }
         prices.add(new BigDecimal(historicalPrice));
@@ -212,9 +217,9 @@ public class CSVReader {
 
   private static boolean isPositiveDecimal(String value) {
     try {
-      return new BigDecimal(value).compareTo(BigDecimal.ZERO) > 0;
+      return new BigDecimal(value).compareTo(BigDecimal.ZERO) <= 0;
     } catch (NumberFormatException e) {
-      return false;
+      return true;
     }
   }
 

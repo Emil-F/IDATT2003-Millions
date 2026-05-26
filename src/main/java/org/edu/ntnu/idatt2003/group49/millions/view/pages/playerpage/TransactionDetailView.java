@@ -137,9 +137,9 @@ public class TransactionDetailView extends MillionsView {
 
     typeLabel.setText(transaction.getTransactionType());
     weekValue.setText(String.valueOf(transaction.getWeek()));
-    companyLabel.setText(transaction.getShare().getStock().getCompany());
-    symbolLabel.setText(transaction.getShare().getStock().getSymbol());
-    quantityLabel.setText(transaction.getShare().getQuantity().toString());
+    companyLabel.setText(transaction.getShare().stock().getCompany());
+    symbolLabel.setText(transaction.getShare().stock().getSymbol());
+    quantityLabel.setText(transaction.getShare().quantity().toString());
     gainLossLabel.setText(formatMoney(transaction.getCalculator().calculateGainOrLoss()));
     priceLabel.setText(formatMoney(transaction.getCalculator().calculateUnitPrice()));
     valueLabel.setText(formatMoney(transaction.getCalculator().calculateGross()));

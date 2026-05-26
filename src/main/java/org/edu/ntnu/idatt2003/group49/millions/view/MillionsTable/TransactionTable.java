@@ -58,7 +58,7 @@ public class TransactionTable extends MillionsTable<Transaction> {
         columnFactory.createWeekColumn(),
         columnFactory.createTypeColumn(),
         columnFactory.createSymbolColumn(),
-        columnFactory.createQTYColumn(),
+        columnFactory.createQtyColumn(),
         columnFactory.createPriceColumn(),
         columnFactory.createTotalPriceColumn()
     );

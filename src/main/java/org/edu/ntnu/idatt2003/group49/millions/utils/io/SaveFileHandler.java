@@ -1,11 +1,10 @@
 package org.edu.ntnu.idatt2003.group49.millions.utils.io;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
-
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.logging.Logger;
+import org.edu.ntnu.idatt2003.group49.millions.model.saves.GameSave;
 
 /**
  * File handler for reading and writing game save files.
@@ -42,7 +41,8 @@ public class SaveFileHandler implements MillionsSaveFileHandler {
    * @param path the directory containing save files
    * @return the game saves found in the directory
    * @throws NullPointerException if path is null
-   * @throws IllegalStateException if the save directory cannot be read or a save file cannot be parsed
+   * @throws IllegalStateException if the save directory cannot be read
+   *      or a save file cannot be parsed
    */
   @Override
   public List<GameSave> readAllSaveFiles(Path path) {

@@ -1,5 +1,8 @@
 package org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory;
 
+import static org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.StocksColumnFactory.logger;
+
+import java.math.RoundingMode;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.scene.control.TableColumn;
@@ -9,10 +12,6 @@ import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.view.MillionsStyler;
 import org.edu.ntnu.idatt2003.group49.millions.view.popups.SellSharePopup;
 
-import java.math.RoundingMode;
-
-import static org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory.StocksColumnFactory.logger;
-
 /**
  * Factory for creating table columns that display shares owned by the player.
  *
@@ -21,7 +20,6 @@ import static org.edu.ntnu.idatt2003.group49.millions.view.MillionsTable.factory
  */
 public class SharesColumnFactory extends TableColumnFactory {
   private final ExchangeController exchangeController;
-  private final PlayerController playerController;
   private final SellSharePopup sellSharePopup;
 
   /**
@@ -31,9 +29,9 @@ public class SharesColumnFactory extends TableColumnFactory {
    * @param playerController the controller used to update player-related view data
    * @param sellSharePopup the popup used when selling shares
    */
-  public SharesColumnFactory(ExchangeController exchangeController, PlayerController playerController, SellSharePopup sellSharePopup) {
+  public SharesColumnFactory(ExchangeController exchangeController,
+                             PlayerController playerController, SellSharePopup sellSharePopup) {
     this.exchangeController = exchangeController;
-    this.playerController = playerController;
     this.sellSharePopup = sellSharePopup;
   }
 
@@ -45,17 +43,17 @@ public class SharesColumnFactory extends TableColumnFactory {
   public TableColumn<Share, Number> createQuantityColumn() {
     TableColumn<Share, Number> qtyCol = createTableColumn(
       new TableColumn<>("QTY"),
-      (share, value) -> {
-      },
+        (share, value) -> {
+        },
 
-      (cell, share, quantity) -> {
+        (cell, share, quantity) -> {
 
-      }
+        }
 
     );
 
     qtyCol.setCellValueFactory(cellData ->
-      new SimpleDoubleProperty(cellData.getValue().getQuantity().doubleValue())
+         new SimpleDoubleProperty(cellData.getValue().quantity().doubleValue())
     );
 
     return qtyCol;
@@ -69,17 +67,17 @@ public class SharesColumnFactory extends TableColumnFactory {
   public TableColumn<Share, String> createSymbolColumn() {
     TableColumn<Share, String> symbolCol = createTableColumn(
       new TableColumn<>("Symbol"),
-      (share, value) -> {
-      },
+        (share, value) -> {
+        },
 
-      (cell, share, value) -> {
+        (cell, share, value) -> {
 
-      }
+        }
 
     );
 
     symbolCol.setCellValueFactory(cellData ->
-      new SimpleStringProperty(cellData.getValue().getStock().getSymbol())
+        new SimpleStringProperty(cellData.getValue().stock().getSymbol())
     );
 
     return symbolCol;
@@ -93,16 +91,16 @@ public class SharesColumnFactory extends TableColumnFactory {
   public TableColumn<Share, Number> createPriceColumn() {
     TableColumn<Share, Number> priceCol = createTableColumn(
       new TableColumn<>("Price"),
-      (share, value) -> {
-      },
+        (share, value) -> {
+        },
 
-      (cell, share, value) -> {
-        cell.setText("$" + value);
-      }
+        (cell, share, value) -> {
+          cell.setText("$" + value);
+        }
     );
 
     priceCol.setCellValueFactory(cellData ->
-      new SimpleDoubleProperty(cellData.getValue().getPurchasePrice().doubleValue())
+         new SimpleDoubleProperty(cellData.getValue().purchasePrice().doubleValue())
     );
 
     return priceCol;
@@ -116,16 +114,17 @@ public class SharesColumnFactory extends TableColumnFactory {
   public TableColumn<Share, Number> createChangeColumn() {
     TableColumn<Share, Number> changeCol = createTableColumn(
       new TableColumn<>("Change"),
-      (share, value) -> {
-      },
+        (share, value) -> {
+        },
 
-      (cell, share, value) -> {
-        MillionsStyler.updateChangeStyle((Double) value, cell);
-      }
+        (cell, share, value) -> {
+          MillionsStyler.updateChangeStyle((Double) value, cell);
+        }
     );
 
     changeCol.setCellValueFactory(cellData ->
-      new SimpleDoubleProperty(cellData.getValue().getChangeSincePurchase().setScale(2, RoundingMode.HALF_UP).doubleValue())
+        new SimpleDoubleProperty(cellData.getValue().getChangeSincePurchase()
+          .setScale(2, RoundingMode.HALF_UP).doubleValue())
     );
 
     return changeCol;
@@ -139,27 +138,29 @@ public class SharesColumnFactory extends TableColumnFactory {
   public TableColumn<Share, String> createSellColumn() {
     TableColumn<Share, String> sellColumn = createTableColumn(
       new TableColumn<>(""),
-      (share, value) -> {
+        (share, value) -> {
 
-        sellSharePopup.show(share, request -> {
-          logger.info("Trying to purchase " + share.getStock().getCompany() + " shares");
-          try {
-            exchangeController.sell(request);
-            logger.info("Player [" + request.player().getName() + "] successfully sold [" + request.quantity() + "] shares of [" + share.getStock().getCompany() + "] stock");
-          } catch (NullPointerException | IllegalArgumentException | IllegalStateException e) {
-            logger.severe("Could not continue with sale! " + e.getMessage());
-          }
-        });
-      },
+          sellSharePopup.show(share, request -> {
+            logger.info("Trying to purchase " + share.stock().getCompany() + " shares");
+            try {
+              exchangeController.sell(request);
+              logger.info("Player [" + request.player().getName()
+                  + "] successfully sold [" + request.quantity()
+                  + "] shares of [" + share.stock().getCompany() + "] stock");
+            } catch (NullPointerException | IllegalArgumentException | IllegalStateException e) {
+              logger.severe("Could not continue with sale! " + e.getMessage());
+            }
+          });
+        },
 
-      (cell, share, value) -> {
-        cell.getStyleClass().remove("");
-        cell.getStyleClass().add("sell-cell");
-      }
+        (cell, share, value) -> {
+          cell.getStyleClass().remove("");
+          cell.getStyleClass().add("sell-cell");
+        }
     );
 
     sellColumn.setCellValueFactory(cellData ->
-      new SimpleStringProperty("SELL")
+        new SimpleStringProperty("SELL")
     );
 
     return sellColumn;

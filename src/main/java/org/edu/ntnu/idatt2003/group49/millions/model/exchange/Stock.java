@@ -1,12 +1,10 @@
 package org.edu.ntnu.idatt2003.group49.millions.model.exchange;
 
-import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-
+import org.edu.ntnu.idatt2003.group49.millions.model.calculator.ChangeCalculator;
 
 /**
  * Represents a stock.
@@ -71,6 +69,7 @@ public class Stock {
       this.sector = sector.trim();
     }
   }
+
   /**
    * Returns a string representation of the stock.
    *
@@ -78,14 +77,14 @@ public class Stock {
    */
   @Override
   public String toString() {
-    return "Stock [symbol=" + symbol +
-      ", company=" + company +
-      ", prices=" + getSalesPrice() +
-      ", change=" + getCurrentChange() + "]";
+    return "Stock [symbol=" + symbol
+        + ", company=" + company
+        + ", prices=" + getSalesPrice()
+        + ", change=" + getCurrentChange() + "]";
   }
 
   /**
-   * Returns the Stock symbol
+   * Returns the Stock symbol.
    *
    * @return the stock symbol
    */
@@ -94,7 +93,7 @@ public class Stock {
   }
 
   /**
-   * Returns the company name
+   * Returns the company name.
    *
    * @return the name of the company
    */
@@ -154,7 +153,7 @@ public class Stock {
    * @throws NullPointerException if {@code price} is {@code null}
    * @throws IllegalArgumentException if {@code price} is not positive
    */
-  public void addNewSalesPrice (BigDecimal price) {
+  public void addNewSalesPrice(BigDecimal price) {
     Objects.requireNonNull(price, "price cannot be null");
     if (price.compareTo(BigDecimal.ZERO) <= 0) {
       throw new IllegalArgumentException("price must be greater than zero");
@@ -172,7 +171,7 @@ public class Stock {
   }
 
   /**
-   * returns the highest price for this stock
+   * Returns the highest price for this stock.
    *
    * @return the highest price
    */
@@ -182,7 +181,7 @@ public class Stock {
   }
 
   /**
-   * returns the lowest price for this stock
+   * Returns the lowest price for this stock.
    *
    * @return the lowest price
    */
@@ -191,11 +190,10 @@ public class Stock {
             .orElse(BigDecimal.ZERO);
   }
 
-
   /**
-   * returns the price change since last price update
+   * Returns the price change since last price update.
    *
-   * @return pricechange
+   * @return pricechange the latest price change
    */
   public BigDecimal getLatestPriceChange() {
 

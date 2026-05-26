@@ -60,7 +60,7 @@ public class SellSharePopup extends Popup {
       try {
         BigDecimal quantity = new BigDecimal(quantityField.getText());
 
-        Request request = new Request(share.getStock().getSymbol(), quantity, playerController.getPlayer());
+        Request request = new Request(share.stock().getSymbol(), quantity, playerController.player());
 
         if (onSell != null) {
           onSell.accept(request);
@@ -126,18 +126,18 @@ public class SellSharePopup extends Popup {
     BigDecimal price = new BigDecimal("1");
     this.share = Objects.requireNonNull(share, "share cannot be null");
     this.onSell = Objects.requireNonNull(onSell, "onSell cannot be null");
-    price = share.getStock().getSalesPrice();
+    this.price = share.stock().getSalesPrice();
 
-    setTitle("Sell " + share.getStock().getCompany() + " Shares");
+    setTitle("Sell " + share.stock().getCompany() + " Shares");
     quantityField.clear();
 
     setContent(createContent());
     setPopupSize(300, 350);
 
-    symbolLabel.setText(share.getStock().getSymbol());
+    symbolLabel.setText(share.stock().getSymbol());
     cashLabel.setText(formatMoney(playerController.getMoney()));
     priceLabel.setText(formatMoney(price));
-    quantityLabel.setText(playerController.getSumOfQuantities(share.getStock().getSymbol()).toString());
+    quantityLabel.setText(playerController.getSumOfQuantities(share.stock().getSymbol()).toString());
 
     validateInput();
 
@@ -159,7 +159,7 @@ public class SellSharePopup extends Popup {
 
     VBox identifiers = new VBox(idCompanyLabel, idSymbolLabel, idCashLabel, idPriceLabel, idQuantityLabel, idTotalLabel);
 
-    VBox info = new VBox(new Label(share.getStock().getCompany()), symbolLabel, cashLabel, priceLabel, new Label(request.quantity().toString()), totalLabel);
+    VBox info = new VBox(new Label(share.stock().getCompany()), symbolLabel, cashLabel, priceLabel, new Label(request.quantity().toString()), totalLabel);
 
     HBox infoBox = new HBox(identifiers, info);
     infoBox.getStyleClass().add("info-box");
@@ -238,7 +238,7 @@ public class SellSharePopup extends Popup {
     try {
       BigDecimal quantity = new BigDecimal(quantityField.getText());
       BigDecimal total = new SaleCalculator(
-        new Share(share.getStock(), quantity, share.getStock().getSalesPrice()))
+        new Share(share.stock(), quantity, share.stock().getSalesPrice()))
         .calculateTotal();
 
       totalLabel.setText(formatMoney(total));
@@ -250,7 +250,7 @@ public class SellSharePopup extends Popup {
         return;
       }
 
-      if (quantity.compareTo(playerController.getSumOfQuantities(share.getStock().getSymbol())) > 0) {
+      if (quantity.compareTo(playerController.getSumOfQuantities(share.stock().getSymbol())) > 0) {
         showError("Quantity exceeds total number of shares", errorLabel);
         sellButton.setDisable(true);
         return;

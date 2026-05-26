@@ -1,5 +1,9 @@
 package org.edu.ntnu.idatt2003.group49.millions.controller;
 
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import org.edu.ntnu.idatt2003.group49.millions.controller.filters.TransactionFilterValues;
 import org.edu.ntnu.idatt2003.group49.millions.model.exchange.Share;
 import org.edu.ntnu.idatt2003.group49.millions.model.player.Player;
@@ -8,20 +12,13 @@ import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Purchase;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Sale;
 import org.edu.ntnu.idatt2003.group49.millions.model.transaction.Transaction;
 
-import java.math.BigDecimal;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-
 /**
  * Controller for exposing player-related data to the view layer.
  *
  * <p>The controller delegates to the player model, portfolio, and transaction archive,
  * and provides filtering operations used by player-facing views.</p>
  */
-public class PlayerController {
-  private final Player player;
-
+public record PlayerController(Player player) {
   /**
    * Creates a player controller for the given player.
    *
@@ -37,7 +34,8 @@ public class PlayerController {
    *
    * @return the player
    */
-  public Player getPlayer() {
+  @Override
+  public Player player() {
     return player;
   }
 
@@ -104,7 +102,6 @@ public class PlayerController {
     return player.getPortfolio().getValue();
   }
 
-
   /**
    * Returns the recorded portfolio values by week.
    *
@@ -144,7 +141,7 @@ public class PlayerController {
     List<Share> shares = player.getPortfolio().getShares(symbol);
 
     for (Share share : shares) {
-      sumOfQuantities = sumOfQuantities.add(share.getQuantity());
+      sumOfQuantities = sumOfQuantities.add(share.quantity());
     }
 
     return sumOfQuantities;
@@ -193,19 +190,19 @@ public class PlayerController {
    *
    * @param searchText text to match against stock symbol or company name
    * @param typeFilter the transaction type filter to apply
-   * @param week the week to filter by
+   * @param week       the week to filter by
    * @return transactions matching the given filters
    */
-  public List<Transaction> filterTransactions(String searchText, TransactionFilterValues typeFilter, Integer week) {
+  public List<Transaction> filterTransactions(String searchText,
+                                              TransactionFilterValues typeFilter, Integer week) {
     String normalizedSearch = normalizeText(searchText);
 
     return player.getTransactionArchive().getAllTransactions().stream()
-        .filter(transaction -> matchesSearch(transaction, normalizedSearch))
-        .filter(transaction -> matchesTypeFilter(transaction, typeFilter))
-        .filter(transaction -> matchesWeek(transaction, week))
-        .toList();
+      .filter(transaction -> matchesSearch(transaction, normalizedSearch))
+      .filter(transaction -> matchesTypeFilter(transaction, typeFilter))
+      .filter(transaction -> matchesWeek(transaction, week))
+      .toList();
   }
-
 
   private String normalizeText(String text) {
     if (text == null) {
@@ -217,8 +214,8 @@ public class PlayerController {
 
   private boolean matchesSearch(Transaction transaction, String searchText) {
     return searchText.isEmpty()
-        || transaction.getShare().getStock().getSymbol().toLowerCase().contains(searchText)
-        || transaction.getShare().getStock().getCompany().toLowerCase().contains(searchText);
+        || transaction.getShare().stock().getSymbol().toLowerCase().contains(searchText)
+        || transaction.getShare().stock().getCompany().toLowerCase().contains(searchText);
   }
 
   private boolean matchesTypeFilter(Transaction transaction, TransactionFilterValues typeFilter) {
