@@ -46,9 +46,9 @@ public class BuySharePopup extends Popup {
    * @throws NullPointerException if playerController is null
    */
   public BuySharePopup(PlayerController playerController) {
+    super("Buy Share");
     this.playerController = Objects.requireNonNull(
         playerController, "playerController cannot be null");
-    super("Buy Share");
 
     quantityField.getStyleClass().add("quantity-field");
     errorLabel.getStyleClass().add("error-label");
