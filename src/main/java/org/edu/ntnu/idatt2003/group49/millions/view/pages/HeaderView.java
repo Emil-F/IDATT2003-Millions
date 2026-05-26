@@ -21,6 +21,12 @@ import java.math.RoundingMode;
 import java.util.Map;
 import java.util.Objects;
 
+/**
+ * Header view shown during active gameplay.
+ *
+ * <p>The header provides page navigation, week advancement, end-game navigation,
+ * and live player summary information.</p>
+ */
 public class HeaderView extends MillionsView implements ExchangeObserver {
   private final ExchangeController exchangeController;
   private final Navigator navigator;
@@ -32,10 +38,20 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
   private final Label statusLabel = new Label("NOVICE");
   private final Label playerNameLabel = new Label("Player");
 
+  /**
+   * Creates a header view.
+   *
+   * @param exchangeController the controller used to advance the exchange
+   * @param navigator the navigator used to switch between pages
+   * @param playerController the controller used to retrieve player summary data
+   * @throws NullPointerException if exchangeController, navigator, or playerController is null
+   */
   public HeaderView(ExchangeController exchangeController, Navigator navigator, PlayerController playerController) {
-    this.exchangeController = exchangeController;
-    this.navigator = navigator;
-    this.playerController = playerController;
+    this.exchangeController = Objects.requireNonNull(
+        exchangeController, "exchangeController cannot be null");
+    this.navigator = Objects.requireNonNull(navigator, "navigator cannot be null");
+    this.playerController = Objects.requireNonNull(
+        playerController, "playerController cannot be null");
 
     netWorthLabel.getStyleClass().add("net-worth-label");
     netWorthChangeLabel.getStyleClass().add("net-worth-change");
@@ -53,6 +69,11 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
     updateHeader();
   }
 
+  /**
+   * Builds the header layout.
+   *
+   * @return the pane containing navigation, player summary, and controls
+   */
   @Override
   protected Pane build() {
     VBox title = createTitle();
@@ -183,13 +204,22 @@ public class HeaderView extends MillionsView implements ExchangeObserver {
   }
 
   private void updateHeader() {
-    playerMoneyLabel.setText("$" + ViewUtils.formatNumber(playerController.getMoney().setScale(2, RoundingMode.HALF_UP)));
-    netWorthLabel.setText("$" + ViewUtils.formatNumber(playerController.getNetWorth().setScale(2, RoundingMode.HALF_UP)));
+    playerMoneyLabel.setText("$" + ViewUtils.formatNumber(playerController.getMoney()));
+    netWorthLabel.setText("$" + ViewUtils.formatNumber(playerController.getNetWorth()));
+    netWorthChangeLabel.setText(ViewUtils.formatNumber(playerController.getNetWorthChange()) + "%");
+
     MillionsStyler.updateChangeStyle(playerController.getNetWorthChange().doubleValue(), netWorthChangeLabel);
+
     statusLabel.setText(playerController.getStatus().name());
     playerNameLabel.setText(playerController.getName());
   }
 
+  /**
+   * Refreshes header values when the exchange state changes.
+   *
+   * @param stockMap the updated stock data
+   * @param week the updated exchange week
+   */
   @Override
   public void update(Map<String, Stock> stockMap, int week) {
     updateHeader();
